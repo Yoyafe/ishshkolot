@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>איששכולות — עולמו של יוסי יפה</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --primary-dark:#4A2C18; --accent:#7B9E3F; --bg-page:#FBF7EF; --border-soft:#E4D9C5; --text-main:#2C221E; --text-muted:#6C584C; }
+  * { box-sizing: border-box; }
+  body { font-family:'Rubik',Arial,sans-serif; background:var(--bg-page); color:var(--text-main); margin:0; padding:24px; line-height:1.6; }
+  .container { max-width:980px; margin:0 auto; }
+  header { text-align:center; margin-bottom:36px; }
+  .grape-icon { font-size:3rem; display:block; margin-bottom:6px; }
+  header h1 { margin:0; font-size:2.4rem; color:var(--primary-dark); letter-spacing:1px; }
+  header p.subtitle { margin:6px 0 0; font-size:1.15rem; color:var(--text-muted); }
+  header p.tagline { max-width:640px; margin:18px auto 0; font-size:1.02rem; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:20px; margin-top:10px; }
+  .card { background:#fff; border:1px solid var(--border-soft); border-radius:18px; padding:26px 22px; box-shadow:0 4px 16px rgba(107,66,38,.08); display:flex; flex-direction:column; gap:10px; text-decoration:none; color:inherit; transition:transform .15s ease, box-shadow .15s ease; }
+  a.card:hover { transform:translateY(-3px); box-shadow:0 8px 22px rgba(107,66,38,.14); }
+  .card .icon { font-size:2rem; }
+  .card h2 { margin:0; font-size:1.3rem; color:var(--primary-dark); }
+  .card p { margin:0; font-size:.98rem; color:var(--text-muted); }
+  .card .go { margin-top:auto; font-size:.92rem; font-weight:600; color:var(--accent); }
+  .card.soon { opacity:.72; }
+  .card.soon .go { color:var(--text-muted); }
+  footer { text-align:center; margin-top:48px; padding-top:18px; border-top:1px solid var(--border-soft); font-size:.9rem; color:var(--text-muted); }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <span class="grape-icon">🍇</span>
+    <h1>איששכולות</h1>
+    <p class="subtitle">עולמו של יוסי יפה</p>
+    <p class="tagline">חז"ל קראו ל"איש שהכל בו" — איש אשכולות. כאן מתכנסים, כמו אשכול ענבים, כמה עולמות עיסוק שונים: הוראת תנ"ך, טיולים, מתכונים, ועוד — כל אחד אתר בפני עצמו, וכולם יחד תחת קורת גג אחת.</p>
+  </header>
+  <div class="grid">
+    <a class="card" href="https://sites.google.com/site/yoyafe/home" target="_blank" rel="noopener">
+      <span class="icon">📖</span><h2>כיתתנך</h2>
+      <p>אתר הוראת התנ"ך — נביאים ראשונים, בקיאות, יחידות לימוד ועוד.</p>
+      <span class="go">כניסה לאתר ←</span>
+    </a>
+    <a class="card" href="https://yoyafe.github.io/tzeida/" target="_blank" rel="noopener">
+      <span class="icon">🧭</span><h2>צידה לדרך</h2>
+      <p>אתרי טיולים וסיורים קוליים — ורשה, פראג, ירושלים ועוד יעדים בדרך.</p>
+      <span class="go">כניסה לאתר ←</span>
+    </a>
+    <a class="card" href="https://yoyafe.github.io/MyRecipes/" target="_blank" rel="noopener">
+      <span class="icon">🍲</span><h2>ספר המתכונים</h2>
+      <p>ספר המתכונים הדיגיטלי האישי, הניתן להתקנה כאפליקציה בטלפון ובמחשב.</p>
+      <span class="go">כניסה לאתר ←</span>
+    </a>
+    <div class="card soon">
+      <span class="icon">🌳</span><h2>שורשי משפחת יפה</h2>
+      <p>מחקר האילן המשפחתי — משפחת יפה מגוברניית לומז'ה ועד היום.</p>
+      <span class="go">בעבודה — בקרוב</span>
+    </div>
+  </div>
+  <footer>איששכולות &middot; עודכן לאחרונה דצמבר 2026</footer>
+</div>
+</body>
+</html>
