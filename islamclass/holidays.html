@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>חגים וצומות — כיתתתיסלאם</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<nav class="topbar" aria-label="ניווט מהיר">
+  <div class="nav-inner">
+    <a href="../" class="brand">איששכולות ←</a>
+    <a href="index.html" class="brand">כיתתתיסלאם</a>
+    <div class="links">
+      <a href="index.html" class="nav-link">בית</a>
+      <a href="imperialism.html" class="nav-link">האסלאם האימפריאליסטי</a>
+      <a href="holidays.html" class="nav-link active">חגים וצומות</a>
+      <a href="sunni-shia.html" class="nav-link">סונים-שיעים</a>
+      <a href="prayers.html" class="nav-link">התפילות</a>
+      <a href="judaism-islam.html" class="nav-link">יהדות ואסלאם</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" style="padding:2.4rem 1.5rem 2.8rem;">
+  <div class="hero-inner">
+    <span class="hero-kicker">נושא לימוד</span>
+    <h1 style="font-size:clamp(1.7rem,3.6vw,2.5rem);">חגים וצומות</h1>
+    <p class="subtitle">מועדי האסלאם, מצוותיו, והשוואה ליהדות</p>
+  </div>
+</header>
+
+<main>
+  <section class="card">
+    <h2>סרטון</h2>
+    <div class="embed-wrap">
+      <iframe src="https://www.youtube.com/embed/x9EEfNJwJ_Y" title="סרטון: חגים וצומות" allowfullscreen loading="lazy"></iframe>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>חמשת עמודי האסלאם (מצוות האסלאם)</h2>
+    <p>חמש חובות הדת המרכזיות, המחייבות כל מוסלמי:</p>
+    <div class="steps-grid">
+      <div class="step-box"><strong>1 · שַהאדה</strong>עדות האמונה: "אין אל מלבד אללה, ומוחמד שליחו" — הצהרה המהווה את הכניסה לאסלאם.</div>
+      <div class="step-box"><strong>2 · צַלאת</strong>תפילה — חמש תפילות ביום, בפנייה לכיוון מכה (קיבלה).</div>
+      <div class="step-box"><strong>3 · זַכאת</strong>צדקה — מתן חלק קבוע מהרכוש (כ-2.5%) לנזקקים.</div>
+      <div class="step-box"><strong>4 · צַוְם</strong>צום בחודש רמדאן — הימנעות מאכילה, שתייה ועישון מעלות השחר ועד השקיעה.</div>
+      <div class="step-box"><strong>5 · חג'</strong>עלייה לרגל למכה — חובה לפחות פעם בחיים, למי שמסוגל לכך פיזית וכלכלית.</div>
+    </div>
+  </section>
+
+  <!-- Dynamic RTL Concept Map -->
+  <section class="card mindmap-section" id="concept-map">
+    <h2>מפת מושגים דינמית: אסלאם מול יהדות</h2>
+    <div class="mindmap-toolbar">
+      <p>לחץ על כל ענף כדי לפתוח או לסגור את תתי-המושגים.</p>
+      <div class="mm-btn-group">
+        <button type="button" class="mm-ctrl-btn" onclick="toggleAllBranches(true)">פתח הכול</button>
+        <button type="button" class="mm-ctrl-btn" onclick="toggleAllBranches(false)">סגור הכול</button>
+      </div>
+    </div>
+    <div class="mindmap-tree">
+      <div class="mm-root">
+        <strong>יהדות ואסלאם — זיקות והבדלים</strong>
+        <span>שתי דתות מונותאיסטיות הצומחות ממורשת אברהמית משותפת</span>
+      </div>
+      <div class="mm-branches">
+        <div class="mm-branch open">
+          <button type="button" class="mm-branch-header" onclick="toggleBranch(this)">
+            <span class="mm-branch-title"><span class="mm-num">1</span>ייחוד האל</span>
+            <span class="mm-toggle-icon" aria-hidden="true">−</span>
+          </button>
+          <div class="mm-children">
+            <div class="mm-subgrid">
+              <div class="mm-node"><h4>יהדות</h4><p>"שמע ישראל ה' א-להינו ה' אחד" — איסור מוחלט על פסל ומסכה, איסור עבודה זרה.</p></div>
+              <div class="mm-node"><h4>אסלאם</h4><p>תַוְחִיד — עיקרון ייחוד האל המוחלט; אִסלאם מילולית הוא "הכנעה" לרצון האל.</p></div>
+            </div>
+          </div>
+        </div>
+        <div class="mm-branch">
+          <button type="button" class="mm-branch-header" onclick="toggleBranch(this)">
+            <span class="mm-branch-title"><span class="mm-num">2</span>מקור סמכות וטקסט קדוש</span>
+            <span class="mm-toggle-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="mm-children">
+            <div class="mm-subgrid">
+              <div class="mm-node"><h4>יהדות</h4><p>תורה שבכתב (תנ"ך) ותורה שבעל פה (משנה, תלמוד) כמקורות הלכה מחייבים.</p></div>
+              <div class="mm-node"><h4>אסלאם</h4><p>קוראן כדבר האל המילולי, לצד החדית' (מסורות מעשי הנביא) כמקור שני.</p></div>
+            </div>
+          </div>
+        </div>
+        <div class="mm-branch">
+          <button type="button" class="mm-branch-header" onclick="toggleBranch(this)">
+            <span class="mm-branch-title"><span class="mm-num">3</span>מצוות מעשיות ואורח חיים</span>
+            <span class="mm-toggle-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="mm-children">
+            <div class="mm-subgrid">
+              <div class="mm-node"><h4>יהדות</h4><p>תרי"ג מצוות, שמירת שבת, כשרות (איסורי מאכלים).</p></div>
+              <div class="mm-node"><h4>אסלאם</h4><p>חמשת עמודי האסלאם, היתר (חלאל) ואיסור (חראם), איסור חזיר ואלכוהול.</p></div>
+            </div>
+          </div>
+        </div>
+        <div class="mm-branch">
+          <button type="button" class="mm-branch-header" onclick="toggleBranch(this)">
+            <span class="mm-branch-title"><span class="mm-num">4</span>דמויות וערים משותפות</span>
+            <span class="mm-toggle-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="mm-children">
+            <div class="mm-subgrid">
+              <div class="mm-node"><h4>יהדות</h4><p>אברהם אבינו ויצחק כאבות האומה; ירושלים כעיר הקודש המרכזית.</p></div>
+              <div class="mm-node"><h4>אסלאם</h4><p>אִבְּרָאהִים (אברהם) וישמעאל כאבות מכובדים; מכה, מדינה וירושלים (אל-קֻדְס) כערי קודש.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>חומרים נוספים</h2>
+    <div class="media-grid">
+      <div class="media-card">
+        <div>
+          <span class="badge">פודקאסט</span>
+          <h4>חמש מצוות</h4>
+          <p>האזנה לסיכום קולי של חמש המצוות.</p>
+        </div>
+        <a class="btn" href="https://drive.google.com/file/d/1TNZfeUL7bd5dhmSDwkRJ42vVTITCADM0/view?usp=sharing" target="_blank" rel="noopener">פתיחה ב-Drive</a>
+      </div>
+      <div class="media-card">
+        <div>
+          <span class="badge">NotebookLM</span>
+          <h4>מחברת הנושא</h4>
+          <p>מחברת NotebookLM לשאיבת מוצרי מולטימדיה נוספים.</p>
+        </div>
+        <a class="btn btn-outline" href="https://notebooklm.google.com/notebook/12d30be1-3a51-45e3-9e4c-9d3fc16103ca" target="_blank" rel="noopener">פתיחה</a>
+      </div>
+    </div>
+    <p style="margin-top:0.4rem;">
+      <a class="btn btn-teal" href="https://www.canva.com/design/DAG66TOtJJ8/Fvr7H0V0-p3rQc_mpbEikg/view" target="_blank" rel="noopener">טופס משוב (Canva) ←</a>
+    </p>
+  </section>
+</main>
+
+<script>
+  function toggleBranch(btn) {
+    const branch = btn.closest('.mm-branch');
+    const isOpen = branch.classList.toggle('open');
+    const icon = btn.querySelector('.mm-toggle-icon');
+    if (icon) icon.textContent = isOpen ? '−' : '+';
+  }
+  function toggleAllBranches(openState) {
+    document.querySelectorAll('.mm-branch').forEach(branch => {
+      branch.classList.toggle('open', openState);
+      const icon = branch.querySelector('.mm-toggle-icon');
+      if (icon) icon.textContent = openState ? '−' : '+';
+    });
+  }
+</script>
+
+<footer>כיתתתיסלאם · חלק מ-<a href="../" style="color:inherit;">איששכולות</a> · עודכן לאחרונה דצמבר 2026</footer>
+
+</body>
+</html>
