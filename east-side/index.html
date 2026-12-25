@@ -269,6 +269,80 @@
       display: block;
     }
 
+    /* Flip-book presentation viewer */
+    .flipbook {
+      margin-top: 1rem;
+      background: var(--espresso);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .flipbook-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #130d08;
+      perspective: 2000px;
+      overflow: hidden;
+    }
+    .flipbook-stage img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #fff;
+      backface-visibility: hidden;
+      will-change: transform;
+    }
+    .flipbook-zone {
+      position: absolute;
+      inset: 0 0 0 50%;
+      cursor: w-resize;
+    }
+    .flipbook-zone.next { inset: 0 50% 0 0; cursor: e-resize; }
+    .flipbook-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.7rem 1rem;
+      background: #1c140d;
+    }
+    .flipbook-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--gold);
+      color: #241a10;
+      border: none;
+      border-radius: 8px;
+      padding: 0.5rem 0.9rem;
+      font-family: 'Rubik', sans-serif;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: background 0.15s ease, opacity 0.15s ease;
+    }
+    .flipbook-btn:hover { background: var(--gold-light); }
+    .flipbook-btn:disabled { opacity: 0.35; cursor: default; }
+    .flipbook-counter {
+      color: var(--gold-light);
+      font-size: 0.88rem;
+      font-family: 'Rubik', sans-serif;
+    }
+    .flipbook-source {
+      display: block;
+      text-align: left;
+      margin-top: 0.5rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    @media (max-width: 640px) {
+      .flipbook-bar { padding: 0.55rem 0.7rem; }
+      .flipbook-btn { padding: 0.45rem 0.7rem; font-size: 0.85rem; }
+    }
+
     /* Dynamic RTL Concept Map (Interactive Tree) */
     .mindmap-section {
       background: #fbf7f0;
@@ -805,10 +879,104 @@
       <p>דרכו של זלמן יופה לתאר את האיסט סייד עוברת דרך סיפורם האישי של הוריו, המייצגים שני דגמים שונים של התמודדות עם משבר ההגירה.</p>
 
       <div class="callout">
-        <span class="callout-title">מדיה משולבת: מצגת "שני פנים להגירה" (10 שקפים – PDF)</span>
-        <p style="margin-bottom:0.8rem;">המצגת מנתחת את שני הארכיטיפים של ההגירה תחת "סיר הלחץ" של ניו יורק (8 נפשות ב-3 חדרים, תקציב של דולר אחד ליום ומחיקת הסטטוס מהעולם הישן).</p>
-        <a class="btn" href="https://drive.google.com/file/d/1gEgM6l6-LbLuGASrA9YGlXRp621gNC8t/view?usp=drivesdk" target="_blank" rel="noopener">פתיחת המצגת ב-Google Drive</a>
+        <span class="callout-title">מדיה משולבת: מצגת "שני פנים להגירה" (10 שקפים)</span>
+        <p style="margin-bottom:0;">המצגת מנתחת את שני הארכיטיפים של ההגירה תחת "סיר הלחץ" של ניו יורק (8 נפשות ב-3 חדרים, תקציב של דולר אחד ליום ומחיקת הסטטוס מהעולם הישן).</p>
       </div>
+
+      <div class="flipbook" id="shnei-panim-flipbook" aria-label="דפדוף מצגת: שני פנים להגירה">
+        <div class="flipbook-stage">
+          <img id="fb-img" src="shnei-panim-01.jpg" alt="שקף 1 מתוך 10: שני פנים להגירה" />
+          <div class="flipbook-zone" id="fb-zone-prev" title="השקף הקודם"></div>
+          <div class="flipbook-zone next" id="fb-zone-next" title="השקף הבא"></div>
+        </div>
+        <div class="flipbook-bar">
+          <button class="flipbook-btn" id="fb-prev" type="button">→ הקודם</button>
+          <span class="flipbook-counter" id="fb-counter">שקף 1 מתוך 10</span>
+          <button class="flipbook-btn" id="fb-next" type="button">הבא ←</button>
+        </div>
+      </div>
+      <a class="flipbook-source" href="https://drive.google.com/file/d/1gEgM6l6-LbLuGASrA9YGlXRp621gNC8t/view?usp=drivesdk" target="_blank" rel="noopener">הקובץ המקורי ב-Google Drive ↗</a>
+
+      <script>
+      (function () {
+        var total = 10;
+        var current = 1;
+        var animating = false;
+        var img = document.getElementById('fb-img');
+        var counter = document.getElementById('fb-counter');
+        var btnPrev = document.getElementById('fb-prev');
+        var btnNext = document.getElementById('fb-next');
+        var stage = document.querySelector('#shnei-panim-flipbook .flipbook-stage');
+        var clickSound = new Audio('data:audio/mpeg;base64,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');
+
+        function slideSrc(n) {
+          return 'shnei-panim-' + String(n).padStart(2, '0') + '.jpg';
+        }
+
+        function updateUI() {
+          counter.textContent = 'שקף ' + current + ' מתוך ' + total;
+          btnPrev.disabled = current <= 1;
+          btnNext.disabled = current >= total;
+          img.alt = 'שקף ' + current + ' מתוך ' + total + ': שני פנים להגירה';
+        }
+
+        function playClick() {
+          try {
+            clickSound.currentTime = 0;
+            clickSound.play().catch(function () {});
+          } catch (e) {}
+        }
+
+        function flipTo(newIndex, dir) {
+          if (animating || newIndex < 1 || newIndex > total || newIndex === current) return;
+          animating = true;
+          playClick();
+          var half = 190;
+          var originOut = dir === 'next' ? 'right center' : 'left center';
+          var originIn = dir === 'next' ? 'left center' : 'right center';
+          var outAngle = dir === 'next' ? -92 : 92;
+          var inAngle = dir === 'next' ? 92 : -92;
+          img.style.transformOrigin = originOut;
+          img.style.transition = 'transform ' + half + 'ms cubic-bezier(.4,0,.6,1)';
+          img.style.transform = 'rotateY(' + outAngle + 'deg)';
+          setTimeout(function () {
+            current = newIndex;
+            img.src = slideSrc(current);
+            img.style.transformOrigin = originIn;
+            img.style.transition = 'none';
+            img.style.transform = 'rotateY(' + inAngle + 'deg)';
+            requestAnimationFrame(function () {
+              requestAnimationFrame(function () {
+                img.style.transition = 'transform ' + half + 'ms cubic-bezier(.4,0,.6,1)';
+                img.style.transform = 'rotateY(0deg)';
+              });
+            });
+            updateUI();
+            setTimeout(function () { animating = false; }, half + 30);
+          }, half);
+        }
+
+        btnPrev.addEventListener('click', function () { flipTo(current - 1, 'prev'); });
+        btnNext.addEventListener('click', function () { flipTo(current + 1, 'next'); });
+        document.getElementById('fb-zone-prev').addEventListener('click', function () { flipTo(current - 1, 'prev'); });
+        document.getElementById('fb-zone-next').addEventListener('click', function () { flipTo(current + 1, 'next'); });
+
+        stage.addEventListener('keydown', function () {});
+        stage.setAttribute('tabindex', '0');
+        document.getElementById('shnei-panim-flipbook').addEventListener('keydown', function (e) {
+          if (e.key === 'ArrowLeft') { flipTo(current + 1, 'next'); }
+          if (e.key === 'ArrowRight') { flipTo(current - 1, 'prev'); }
+        });
+
+        // preload remaining slides quietly
+        for (var i = 2; i <= total; i++) {
+          var pre = new Image();
+          pre.src = slideSrc(i);
+        }
+
+        updateUI();
+      })();
+      </script>
 
       <h3>דמות האב: המלומד המתוסכל</h3>
       <p>האב היה צאצא לשושלת רבנים ולמדנים, שהובא מביאליסטוק לעיירתה של האם, יבלונה. באירופה נחשב לעילוי ול"אפיקורוס" כאחד (התרועע עם כומר העיירה וצחצח מגפיים בשבת), ולכן לא מצא עבודה כמלמד. באמריקה ניסה לעבוד בבתי חרושת לטקסטיל, אך נפגע מיחסם של מנהלי העבודה ונטש. בסופו של דבר הפך לרוכל פירות בעגלה – עבודה מפרכת מארבע בבוקר עד עשר בלילה, שהניבה רווח זעום של כדולר אחד ביום.</p>
