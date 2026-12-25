@@ -92,7 +92,7 @@ function labelSprite(text, color){
   const mat = new THREE.SpriteMaterial({ map: tex, transparent:true, depthWrite:false, depthTest:false });
   const sprite = new THREE.Sprite(mat);
   sprite.renderOrder = 999;
-  const scale = 0.11;
+  const scale = 0.22;
   sprite.scale.set(w*scale, h*scale, 1);
   return sprite;
 }
