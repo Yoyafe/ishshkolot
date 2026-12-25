@@ -38,6 +38,17 @@
     { "id": "yb-practice", "title": "למידה אינטראקטיבית — תרגול דברים", "group": "moon-kitatanach", "kind": "page", "val": 6,
       "url": "https://sites.google.com/site/yoyafe/home/כיתה-יב/kyth-y-b/אינטראקטיבי/משחקי-מונחון-דברים", "desc": "לוח משחקים לתרגול ספר דברים, עם מעקב הישגים בגיליון גוגל." },
 
+    { "id": "kyth-t", "title": "כיתה ט'", "group": "moon-kitatanach", "kind": "page", "val": 7,
+      "url": "https://sites.google.com/site/yoyafe/home/כיתה-ט/kyth-t", "desc": "ויקרא ושמואל ב — עם מונחון, לקסיקון ומשחקים." },
+    { "id": "kyth-y", "title": "כיתה י'", "group": "moon-kitatanach", "kind": "page", "val": 7,
+      "url": "https://sites.google.com/site/yoyafe/home/כיתה-י/כיתה-י", "desc": "במדבר, מלכים א, מצבת מישע, ודמויות מופת — אסתר, אלישע, גדעון." },
+    { "id": "kyth-yud-alef", "title": "כיתה י\"א", "group": "moon-kitatanach", "kind": "page", "val": 7,
+      "url": "https://sites.google.com/site/yoyafe/home/כיתה-יא/kyth-y-1", "desc": "בראשית, ישעיה, רות, יונה, מלכים, תהלים — עם הפעלות אינטראקטיביות לכל ספר." },
+    { "id": "kyth-yud-bet", "title": "כיתה י\"ב", "group": "moon-kitatanach", "kind": "page", "val": 7,
+      "url": "https://sites.google.com/site/yoyafe/home/כיתה-יב/kyth-y-b", "desc": "עזרא ונחמיה, ירמיה//יחזקאל, מלכים ב, תורת הגמול — ולוח מתגים לבגרות." },
+    { "id": "resources", "title": "חומרי עזר ותרשימים", "group": "moon-kitatanach", "kind": "page", "val": 5,
+      "url": "https://sites.google.com/site/yoyafe/home/חומרי-עזר/תרשימים-ומצגות", "desc": "תרשימים, מצגות ותכנית הלימודים — חומרי עזר כלליים לכל הכיתות." },
+
     { "id": "warsaw", "title": "טיול לוורשה", "group": "moon-tzeida", "kind": "page", "val": 7,
       "url": "#", "desc": "פורים 2027 — שלושה סיורים קוליים (פלימפססט, מודרניזם, מוראנוב מול פראגה)." },
     { "id": "prague", "title": "טיול לפראג", "group": "moon-tzeida", "kind": "page", "val": 7,
@@ -64,6 +75,11 @@
     { "source": "kitatanach", "target": "maccabees-maps", "kind": "hierarchy" },
     { "source": "kitatanach", "target": "iyov", "kind": "hierarchy" },
     { "source": "kitatanach", "target": "yb-practice", "kind": "hierarchy" },
+    { "source": "kitatanach", "target": "kyth-t", "kind": "hierarchy" },
+    { "source": "kitatanach", "target": "kyth-y", "kind": "hierarchy" },
+    { "source": "kitatanach", "target": "kyth-yud-alef", "kind": "hierarchy" },
+    { "source": "kitatanach", "target": "kyth-yud-bet", "kind": "hierarchy" },
+    { "source": "kitatanach", "target": "resources", "kind": "hierarchy" },
 
     { "source": "tzeida", "target": "warsaw", "kind": "hierarchy" },
     { "source": "tzeida", "target": "prague", "kind": "hierarchy" },
@@ -79,6 +95,10 @@
     { "source": "museums", "target": "warsaw", "kind": "topic", "label": "מוזיאונים אירופיים" },
     { "source": "prague", "target": "warsaw", "kind": "topic", "label": "מורשת יהודית באירופה" },
     { "source": "jerusalem", "target": "museums", "kind": "topic", "label": "ירושלים" },
-    { "source": "yb-practice", "target": "iyov", "kind": "topic", "label": "כיתה יב" }
+    { "source": "yb-practice", "target": "iyov", "kind": "topic", "label": "כיתה יב" },
+    { "source": "kyth-yud-bet", "target": "iyov", "kind": "topic", "label": "כיתה יב" },
+    { "source": "kyth-yud-bet", "target": "yb-practice", "kind": "topic", "label": "כיתה יב" },
+    { "source": "kyth-yud-bet", "target": "bayit-sheni", "kind": "topic", "label": "עזרא-נחמיה" },
+    { "source": "kyth-yud-alef", "target": "bayit-sheni", "kind": "topic", "label": "כיתה יא-יב" }
   ]
 }
