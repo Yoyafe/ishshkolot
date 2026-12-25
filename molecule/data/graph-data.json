@@ -57,8 +57,6 @@
       "url": "https://yoyafe.github.io/tzeida/jerusalem/", "desc": "סיור חשיפה כללי לירושלים, ועכשיו גם סיורים אזוריים כולל העיר העתיקה." },
     { "id": "museums", "title": "מוזיאוני ירושלים", "group": "moon-tzeida", "kind": "page", "val": 6,
       "url": "https://yoyafe.github.io/tzeida/jerusalem/museums.html", "desc": "13 מוזיאונים, בקרוב עם תמונות וקישורי מחירים ושעות." },
-    { "id": "tzeida-apk", "title": "אפליקציית אנדרואיד", "group": "moon-tzeida", "kind": "page", "val": 5,
-      "url": "#", "desc": "tzeida-0.3.0-beta.apk — קובץ להתקנה, לא קישור רשת." },
 
     { "id": "warsaw-library", "title": "ספריית ורשה", "group": "moon-tzeida", "kind": "page", "val": 6,
       "url": "https://yoyafe.github.io/tzeida/warsaw/warsaw-library/", "desc": "רקע והיסטוריה לטיול — קבצי העשרה על ורשה." },
@@ -104,7 +102,6 @@
     { "source": "tzeida", "target": "prague", "kind": "hierarchy" },
     { "source": "tzeida", "target": "jerusalem", "kind": "hierarchy" },
     { "source": "tzeida", "target": "museums", "kind": "hierarchy" },
-    { "source": "tzeida", "target": "tzeida-apk", "kind": "hierarchy" },
     { "source": "warsaw", "target": "warsaw-library", "kind": "hierarchy" },
     { "source": "warsaw", "target": "warsaw-routes", "kind": "hierarchy" },
     { "source": "warsaw", "target": "warsaw-ghetto-tour", "kind": "hierarchy" },
