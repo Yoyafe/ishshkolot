@@ -4,6 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>איששכולות — עולמו של יוסי יפה</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#FBF7EF">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -27,12 +31,13 @@
   .card.soon { opacity:.72; }
   .card.soon .go { color:var(--text-muted); }
   footer { text-align:center; margin-top:48px; padding-top:18px; border-top:1px solid var(--border-soft); font-size:.9rem; color:var(--text-muted); }
+  .logo { display:block; margin:0 auto 8px; border-radius:28px; }
 </style>
 </head>
 <body>
 <div class="container">
   <header>
-    <span class="grape-icon">🍇</span>
+    <img class="logo" src="icons/icon-192.png" alt="אשכול ענבים מעל ספר פתוח" width="140" height="140">
     <h1>איששכולות</h1>
     <p class="subtitle">עולמו של יוסי יפה</p>
     <p class="tagline">חז"ל קראו ל"איש שהכל בו" — איש אשכולות. כאן מתכנסים, כמו אשכול ענבים, כמה עולמות עיסוק שונים: הוראת תנ"ך, טיולים, מתכונים, ועוד — כל אחד אתר בפני עצמו, וכולם יחד תחת קורת גג אחת.</p>
@@ -66,5 +71,8 @@
   </div>
   <footer>איששכולות &middot; עודכן לאחרונה דצמבר 2026</footer>
 </div>
+<script>
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('service-worker.js');
+</script>
 </body>
 </html>
