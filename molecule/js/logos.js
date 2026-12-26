@@ -6,14 +6,18 @@
 // one tiny hook, window.__ishshAddLogo, called once per node from
 // buildNodeObject() in app.js (and the matching surgical patch in bundle.js).
 //
-// It imports its own copy of three.js (same version/CDN as the bundle) rather
-// than reaching into the bundle's internals, which are minified and whose
-// internal variable names are not a stable contract to depend on. Modern
-// three.js identifies objects by `isSprite`/`isObject3D`-style flags rather
-// than `instanceof` against a single shared module instance, so a Sprite built
-// from this separate import still renders correctly inside the bundle's scene.
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.179.1/+esm';
-
+// IMPORTANT: this file does NOT import three.js itself. An earlier version
+// did (`import * as THREE from '.../+esm'`), which is wrong: a dynamic ESM
+// import is asynchronous, and buildNodeObject() runs synchronously as soon as
+// the graph data arrives — on a real page load this hook often isn't defined
+// yet by the time the first nodes are built, so logos silently never appear
+// (observed directly: window.__ishshAddLogo was still "undefined" ~1.5s after
+// navigation on a fresh load). Instead, every node group bundle.js builds
+// already contains a Sprite (the glow) and another Sprite with a CanvasTexture
+// (the label) — this file borrows those exact constructors and the label's
+// already-correct colorSpace value from the node's own group, at the moment
+// the hook fires. That makes this file plain, synchronous, dependency-free
+// JS: no network fetch, no race, nothing to await.
 (function(){
   // duplicated from app.js on purpose (keep in sync) — same reasoning as
   // transport.js's copy of colorFor(): this file must never import from the
@@ -42,7 +46,7 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.179.1/+esm';
   // node (a parent site star and all of its moon children share one texture).
   const textureCache = {};
   const pending = {};
-  function roundLogoTexture(url, onReady){
+  function roundLogoTexture(url, TextureCtor, colorSpace, onReady){
     if (textureCache[url]) { onReady(textureCache[url]); return; }
     if (pending[url]) { pending[url].push(onReady); return; }
     pending[url] = [onReady];
@@ -59,8 +63,9 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.179.1/+esm';
       ctx.clip();
       ctx.drawImage(img, 0, 0, size, size);
       ctx.restore();
-      const tex = new THREE.CanvasTexture(cv);
-      tex.colorSpace = THREE.SRGBColorSpace;
+      const tex = new TextureCtor(cv);
+      tex.needsUpdate = true;
+      if (colorSpace) tex.colorSpace = colorSpace;
       textureCache[url] = tex;
       const waiters = pending[url] || [];
       delete pending[url];
@@ -77,9 +82,18 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.179.1/+esm';
   window.__ishshAddLogo = function(group, node, radius){
     const logoGroup = logoGroupFor(node.group);
     if (!logoGroup) return;
-    roundLogoTexture(LOGO_URLS[logoGroup], function(tex){
-      const mat = new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false });
-      const sprite = new THREE.Sprite(mat);
+    // children at this point, built just above in buildNodeObject: [0] glow
+    // sprite, [1] core mesh, [2] label sprite (with CanvasTexture + colorSpace
+    // already set) — borrow their constructors instead of importing our own
+    const label = group.children[2];
+    if (!label || !label.isSprite || !label.material || !label.material.map) return;
+    const SpriteCtor = label.constructor;
+    const SpriteMaterialCtor = label.material.constructor;
+    const TextureCtor = label.material.map.constructor;
+    const colorSpace = label.material.map.colorSpace;
+    roundLogoTexture(LOGO_URLS[logoGroup], TextureCtor, colorSpace, function(tex){
+      const mat = new SpriteMaterialCtor({ map: tex, transparent: true, depthWrite: false });
+      const sprite = new SpriteCtor(mat);
       const scale = radius * 1.35;
       sprite.scale.set(scale, scale, 1);
       sprite.renderOrder = 2;
