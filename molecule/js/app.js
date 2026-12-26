@@ -248,7 +248,7 @@ btnMolecule.addEventListener('click', () => showView('molecule'));
 btnList.addEventListener('click', () => showView('list'));
 elListFilter.addEventListener('input', () => renderList(window.__nodes || [], elListFilter.value));
 
-fetch('./data/graph-data.json')
+fetch('./data/graph-data.json', { cache: 'no-cache' }) // always revalidate: data changes often and a stale cached copy has bitten us before
   .then(r => r.json())
   .then(data => {
     window.__nodes = data.nodes;
