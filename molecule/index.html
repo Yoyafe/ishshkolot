@@ -31,6 +31,8 @@
       <p id="card-desc"></p>
       <a id="card-link" class="card-btn" href="#" target="_blank" rel="noopener">פתח קישור ↗</a>
     </div>
+
+    <canvas id="transport-canvas"></canvas>
   </section>
 
   <!-- ===== view: alphabetical index ===== -->
@@ -42,6 +44,7 @@
   </section>
 
   <script type="module" src="./js/bundle.js"></script>
+  <script src="./js/transport.js"></script>
 <script>
   // nodes without a page yet: the button does nothing instead of opening a copy of this one
   document.addEventListener('click', e => { if (e.target.closest('a[href="#"]')) e.preventDefault(); });

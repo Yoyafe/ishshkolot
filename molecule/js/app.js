@@ -157,6 +157,9 @@ const KIND_ICON = { portal: '✺', site: '🌐', page: '📄' };
 function iconFor(node){ return KIND_ICON[node.kind] || '📄'; }
 
 function openCard(node){
+  // exposed for molecule/js/transport.js (the "beam me up" effect), which
+  // lives outside this bundle on purpose — see its header comment
+  window.__ishshActiveNode = node;
   elCardTag.textContent = `${iconFor(node)} ${tagFor(node)}`;
   elCardTitle.textContent = node.title;
   elCardDesc.textContent = node.desc || '';
