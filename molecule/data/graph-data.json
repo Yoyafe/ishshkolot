@@ -71,6 +71,10 @@
       "url": "https://yoyafe.github.io/tzeida/prague/library/", "desc": "מאמרי רקע, וחוברות הקומיקס המדופדפות על הגולם ועל קפקא." },
     { "id": "prague-routes", "title": "שלושה מסלולים קוליים עצמאיים בפראג", "group": "moon-tzeida", "kind": "page", "val": 6,
       "url": "https://yoyafe.github.io/tzeida/prague/route-a/", "desc": "הדרך המלכותית, ארט נובו/קוביזם/מודרני, ויוזפוב — הרובע היהודי." },
+    { "id": "prague-tours", "title": "סיורים אזוריים בפראג", "group": "moon-tzeida", "kind": "page", "val": 6,
+      "url": "https://yoyafe.github.io/tzeida/prague/tour-josefov/", "desc": "חמישה סיורים אזוריים: יוזפוב והעיר העתיקה, מהכיכר למוזיאון הלאומי, מאלה סטראנה וקמפה, פטרין והמצודה, וישהראד." },
+    { "id": "prague-sketch", "title": "פראג לרושמים", "group": "moon-tzeida", "kind": "page", "val": 5,
+      "url": "https://yoyafe.github.io/tzeida/prague/library/sketch.html", "desc": "מדריך רישום אורבני בפראג — נקודות, אור ומזג אוויר." },
 
     { "id": "jerusalem-tours", "title": "סיורים אזוריים בירושלים", "group": "moon-tzeida", "kind": "page", "val": 6,
       "url": "https://yoyafe.github.io/tzeida/jerusalem/tour-oldcity/", "desc": "שמונה סיורים אזוריים: העיר העתיקה, ארנונה ורמת רחל, מאה שערים, נחלאות ועוד." },
@@ -108,6 +112,8 @@
     { "source": "warsaw", "target": "warsaw-sketch", "kind": "hierarchy" },
     { "source": "prague", "target": "prague-library", "kind": "hierarchy" },
     { "source": "prague", "target": "prague-routes", "kind": "hierarchy" },
+    { "source": "prague", "target": "prague-tours", "kind": "hierarchy" },
+    { "source": "prague", "target": "prague-sketch", "kind": "hierarchy" },
     { "source": "jerusalem", "target": "jerusalem-tours", "kind": "hierarchy" },
     { "source": "jerusalem", "target": "jerusalem-sketch", "kind": "hierarchy" },
 
@@ -123,6 +129,8 @@
     { "source": "kyth-yud-bet", "target": "iyov", "kind": "topic", "label": "כיתה יב" },
     { "source": "kyth-yud-bet", "target": "yb-practice", "kind": "topic", "label": "כיתה יב" },
     { "source": "kyth-yud-bet", "target": "bayit-sheni", "kind": "topic", "label": "עזרא-נחמיה" },
-    { "source": "kyth-yud-alef", "target": "bayit-sheni", "kind": "topic", "label": "כיתה יא-יב" }
+    { "source": "kyth-yud-alef", "target": "bayit-sheni", "kind": "topic", "label": "כיתה יא-יב" },
+    { "source": "warsaw-sketch", "target": "prague-sketch", "kind": "topic", "label": "סיורי רישום אורבני" },
+    { "source": "prague-sketch", "target": "jerusalem-sketch", "kind": "topic", "label": "סיורי רישום אורבני" }
   ]
 }
