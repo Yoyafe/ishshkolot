@@ -92,11 +92,14 @@
     const TextureCtor = label.material.map.constructor;
     const colorSpace = label.material.map.colorSpace;
     roundLogoTexture(LOGO_URLS[logoGroup], TextureCtor, colorSpace, function(tex){
-      const mat = new SpriteMaterialCtor({ map: tex, transparent: true, depthWrite: false });
+      // depthTest:false matches the label sprite just above: both sit at the
+      // group's own center, i.e. "inside" the opaque core mesh from the
+      // camera's point of view, so without this they're hidden behind it
+      const mat = new SpriteMaterialCtor({ map: tex, transparent: true, depthWrite: false, depthTest: false });
       const sprite = new SpriteCtor(mat);
       const scale = radius * 1.35;
       sprite.scale.set(scale, scale, 1);
-      sprite.renderOrder = 2;
+      sprite.renderOrder = 1; // above the glow (0), below the label (999)
       group.add(sprite);
     });
   };
