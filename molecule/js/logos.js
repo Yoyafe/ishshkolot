@@ -25,6 +25,12 @@
   const PARENT_OF_MOON_GROUP = {
     'moon-kitatanach': 'kitatanach',
     'moon-tzeida': 'tzeida',
+    // these three aren't moon-pages of a separately-hosted site — they're
+    // folders living inside the ishshkolot repo itself, so they count as
+    // "ishshkolot" (the sun) rather than having a designed logo of their own
+    'islam': 'sun',
+    'east-side': 'sun',
+    'ezra-nashim': 'sun',
   };
 
   // Which site groups have a real logo, and where to find it. A group with no
