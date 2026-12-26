@@ -31,6 +31,7 @@
   // entry here (and no moon-parent with an entry) keeps its plain color star,
   // exactly as before.
   const LOGO_URLS = {
+    sun: './assets/logos/ishshkolot.png',
     tzeida: './assets/logos/tzeida.svg',
     recipes: './assets/logos/recipes.png',
     // kitatanach: pending the yeshiva's logo file
