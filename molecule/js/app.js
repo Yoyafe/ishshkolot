@@ -127,6 +127,10 @@ function buildNodeObject(node){
   label.position.set(0, radius * 2.1 + 6, 0);
   group.add(label);
 
+  // exposed for molecule/js/logos.js (per-site logo badges), which lives outside
+  // this bundle on purpose — see its header comment
+  if (window.__ishshAddLogo) window.__ishshAddLogo(group, node, radius);
+
   return group;
 }
 
