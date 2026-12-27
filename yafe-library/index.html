@@ -79,20 +79,25 @@ button.vol:hover .readhint,button.vol:focus-visible .readhint{opacity:1}
 footer{text-align:center;color:#8a7554;font-size:13px;font-weight:300;margin-top:34px}
 @media(max-width:760px){.stage{flex-direction:column;align-items:center}.flap{width:100%}.books{right:18px}.shelf .back{height:280px}.book{height:254px}.gap{height:254px}.table{padding:30px 18px}.case{padding:16px 12px 6px}}
 /* online reader */
-.reader-overlay{position:fixed;inset:0;z-index:100;background:#1c140a;display:flex;flex-direction:column}
+.reader-overlay{position:fixed;inset:0;height:100dvh;z-index:100;background:#1c140a;display:flex;flex-direction:column;overflow:hidden;max-width:100vw}
 .reader-overlay[hidden]{display:none}
-.reader-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;background:linear-gradient(180deg,#3a2a18,#2b1f12);color:#f3e7cf;box-shadow:0 4px 14px rgba(0,0,0,.5);z-index:2}
-.reader-bar h3{font-size:16px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.reader-bar .btn{padding:8px 16px;font-size:14px}
-.reader-close{background:none;border:1px solid rgba(243,231,207,.4);color:#f3e7cf;border-radius:999px;width:36px;height:36px;font-size:18px;cursor:pointer;line-height:1;font-family:inherit}
-.reader-body{position:relative;flex:1;background:#f6ecd6;overflow:hidden}
-#reader-viewer{position:absolute;inset:0}
+.reader-bar{display:flex;align-items:center;gap:8px;padding:10px 12px;background:linear-gradient(180deg,#3a2a18,#2b1f12);color:#f3e7cf;box-shadow:0 4px 14px rgba(0,0,0,.5);z-index:2;flex-wrap:nowrap;min-width:0}
+.reader-bar h3{flex:1 1 auto;min-width:0;font-size:16px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.reader-bar .btn{padding:8px 16px;font-size:14px;flex:0 0 auto;white-space:nowrap}
+.reader-close,.reader-mute{background:none;border:1px solid rgba(243,231,207,.4);color:#f3e7cf;border-radius:999px;width:36px;height:36px;font-size:16px;cursor:pointer;line-height:1;font-family:inherit;flex:0 0 auto}
+.reader-body{position:relative;flex:1;background:#f6ecd6;overflow:hidden;min-height:0;touch-action:pan-y}
+#reader-viewer{position:absolute;inset:0;max-width:100%;transform-origin:center;will-change:transform,opacity}
+#reader-viewer iframe{max-width:100%}
 .reader-loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#7a6547;font-size:15px;background:#f6ecd6}
 .reader-nav{position:absolute;top:0;bottom:0;width:15%;min-width:44px;max-width:90px;background:none;border:0;cursor:pointer;color:rgba(43,28,12,.35);font-size:28px;z-index:3}
 .reader-nav:hover{color:rgba(43,28,12,.65)}
 .reader-nav.prev{right:0}
 .reader-nav.next{left:0}
-@media(max-width:600px){.reader-bar h3{font-size:14px}.reader-bar .btn{padding:7px 12px;font-size:13px}}
+.flip-next{animation:flipNext .28s ease}
+.flip-prev{animation:flipPrev .28s ease}
+@keyframes flipNext{0%{transform:perspective(1200px) rotateY(0deg);opacity:1}45%{transform:perspective(1200px) rotateY(-10deg);opacity:.5}100%{transform:perspective(1200px) rotateY(0deg);opacity:1}}
+@keyframes flipPrev{0%{transform:perspective(1200px) rotateY(0deg);opacity:1}45%{transform:perspective(1200px) rotateY(10deg);opacity:.5}100%{transform:perspective(1200px) rotateY(0deg);opacity:1}}
+@media(max-width:600px){.reader-bar h3{font-size:13px}.reader-bar .btn{padding:7px 10px;font-size:12px}.reader-bar{padding:8px 8px}}
 </style>
 </head>
 <body>
@@ -100,9 +105,10 @@ footer{text-align:center;color:#8a7554;font-size:13px;font-weight:300;margin-top
   <div class="reader-bar">
     <button class="reader-close" id="reader-close" aria-label="סגירת הקריאה">✕</button>
     <h3 id="reader-title"></h3>
+    <button class="reader-mute" id="reader-mute" aria-label="השתקת צליל דפדוף" title="השתקת צליל דפדוף">🔊</button>
     <a class="btn ghost" id="reader-download" href="#" target="_blank" rel="noopener">הורדת EPUB</a>
   </div>
-  <div class="reader-body">
+  <div class="reader-body" id="reader-body">
     <div id="reader-viewer"></div>
     <div class="reader-loading" id="reader-loading">טוען את הספר…</div>
     <button class="reader-nav prev" id="reader-prev" aria-label="הדף הקודם">‹</button>
@@ -169,7 +175,21 @@ function putBack(){
 select('bloch');
 
 /* --- online reader (epub.js) --- */
-let readerBook=null, readerRendition=null;
+let readerBook=null, readerRendition=null, readerMuted=false, resizeTimer=null;
+const flipSound=new Audio('assets/sfx/page-turn.mp3'); flipSound.preload='auto'; flipSound.volume=.55;
+function playFlip(){
+  if(readerMuted) return;
+  try{ flipSound.currentTime=0; flipSound.play().catch(()=>{}); }catch(e){}
+}
+function flipAnim(dir){
+  const v=document.getElementById('reader-viewer');
+  v.classList.remove('flip-next','flip-prev');
+  void v.offsetWidth;
+  v.classList.add(dir==='next'?'flip-next':'flip-prev');
+  setTimeout(()=>v.classList.remove('flip-next','flip-prev'),280);
+}
+function goNext(){ if(!readerRendition) return; playFlip(); flipAnim('next'); readerRendition.next(); }
+function goPrev(){ if(!readerRendition) return; playFlip(); flipAnim('prev'); readerRendition.prev(); }
 function openReader(id){
   const b=BOOKS[id];
   const overlay=document.getElementById('reader-overlay');
@@ -196,13 +216,44 @@ function closeReader(){
   document.getElementById('reader-viewer').innerHTML='';
 }
 document.getElementById('reader-close').onclick=closeReader;
-document.getElementById('reader-prev').onclick=()=>readerRendition&&readerRendition.prev();
-document.getElementById('reader-next').onclick=()=>readerRendition&&readerRendition.next();
+document.getElementById('reader-prev').onclick=goPrev;
+document.getElementById('reader-next').onclick=goNext;
+document.getElementById('reader-mute').onclick=function(){
+  readerMuted=!readerMuted;
+  this.textContent=readerMuted?'🔇':'🔊';
+  this.setAttribute('aria-label',readerMuted?'הפעלת צליל דפדוף':'השתקת צליל דפדוף');
+};
 document.addEventListener('keydown',e=>{
   if(document.getElementById('reader-overlay').hidden) return;
   if(e.key==='Escape') closeReader();
-  else if(e.key==='ArrowRight'&&readerRendition) readerRendition.prev();
-  else if(e.key==='ArrowLeft'&&readerRendition) readerRendition.next();
+  else if(e.key==='ArrowRight') goPrev();
+  else if(e.key==='ArrowLeft') goNext();
+});
+/* swipe navigation (touch) */
+(function(){
+  const body=document.getElementById('reader-body');
+  let sx=null, sy=null;
+  body.addEventListener('touchstart',e=>{
+    const t=e.touches[0]; sx=t.clientX; sy=t.clientY;
+  },{passive:true});
+  body.addEventListener('touchend',e=>{
+    if(sx===null) return;
+    const t=e.changedTouches[0];
+    const dx=t.clientX-sx, dy=t.clientY-sy;
+    sx=null;
+    if(Math.abs(dx)<40||Math.abs(dy)>Math.abs(dx)) return;
+    if(dx<0) goNext(); else goPrev();
+  },{passive:true});
+})();
+/* keep the book sized to the viewport (mobile address-bar changes, rotation) */
+window.addEventListener('resize',()=>{
+  clearTimeout(resizeTimer);
+  resizeTimer=setTimeout(()=>{
+    if(readerRendition){ try{ readerRendition.resize('100%','100%'); }catch(e){} }
+  },150);
+});
+window.addEventListener('orientationchange',()=>{
+  setTimeout(()=>{ if(readerRendition){ try{ readerRendition.resize('100%','100%'); }catch(e){} } },300);
 });
 </script>
 </body>
