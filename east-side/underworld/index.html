@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>מגפילטע פיש לאקדח טומי | העולם התחתון היהודי בלואר איסט סייד</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-paper: #f3ead8;
+      --bg-paper-dark: #e6d7bd;
+      --ink: #241911;
+      --ink-soft: #4e3b2c;
+      --brick: #6e2d24;
+      --brick-dark: #4b1d17;
+      --brass: #b68a3a;
+      --brass-light: #d7b46a;
+      --cream: #fcf7ec;
+      --shadow: 0 12px 32px rgba(36, 25, 17, 0.16);
+      --border: 1px solid rgba(78, 59, 44, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Rubik', sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top right, rgba(182, 138, 58, 0.12), transparent 42%),
+        radial-gradient(circle at bottom left, rgba(110, 45, 36, 0.1), transparent 45%),
+        repeating-linear-gradient(
+          0deg,
+          rgba(78, 59, 44, 0.025) 0px,
+          rgba(78, 59, 44, 0.025) 1px,
+          transparent 1px,
+          transparent 4px
+        ),
+        var(--bg-paper);
+      line-height: 1.65;
+    }
+
+    h1, h2, h3, h4, button, input, select {
+      font-family: 'Rubik', sans-serif;
+    }
+
+    /* Top masthead */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(36, 25, 17, 0.96);
+      color: var(--cream);
+      border-bottom: 3px solid var(--brass);
+      backdrop-filter: blur(8px);
+    }
+
+    .topbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: 0.2px;
+    }
+
+    .brand-badge {
+      background: var(--brick);
+      border: 1px solid var(--brass-light);
+      color: var(--cream);
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--cream);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      border-color: var(--brass-light);
+      background: rgba(215, 180, 106, 0.14);
+      color: var(--brass-light);
+    }
+
+    /* Hero */
+    .hero {
+      max-width: 1200px;
+      margin: 28px auto 0;
+      padding: 0 20px;
+    }
+
+    .hero-card {
+      background: var(--ink);
+      color: var(--cream);
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid var(--brass);
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      min-height: 430px;
+    }
+
+    .hero-content {
+      padding: 40px 38px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      background:
+        linear-gradient(135deg, rgba(110, 45, 36, 0.35), rgba(36, 25, 17, 0.95));
+    }
+
+    .eyebrow {
+      display: inline-block;
+      width: fit-content;
+      color: var(--brass-light);
+      border: 1px solid rgba(215, 180, 106, 0.55);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: clamp(1.9rem, 3.3vw, 2.85rem);
+      line-height: 1.18;
+      font-weight: 900;
+      color: var(--cream);
+    }
+
+    .hero-sub {
+      margin: 0 0 24px;
+      font-size: 1.08rem;
+      color: #e9decb;
+      max-width: 56ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--brass);
+      color: var(--ink);
+    }
+
+    .btn-primary:hover {
+      background: var(--brass-light);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--cream);
+      border-color: rgba(252, 247, 236, 0.45);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--brass-light);
+      color: var(--brass-light);
+    }
+
+    .hero-media {
+      position: relative;
+      background: #1b130d;
+      overflow: hidden;
+    }
+
+    .hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: sepia(0.08) contrast(1.03);
+    }
+
+    .hero-caption {
+      position: absolute;
+      bottom: 0;
+      inset-inline: 0;
+      background: linear-gradient(transparent, rgba(24, 16, 10, 0.88));
+      color: #f4ebd8;
+      padding: 28px 18px 14px;
+      font-size: 0.86rem;
+    }
+
+    /* Stats strip */
+    .stats {
+      max-width: 1200px;
+      margin: 22px auto 0;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .stat-card {
+      background: var(--cream);
+      border: var(--border);
+      border-top: 4px solid var(--brick);
+      border-radius: 10px;
+      padding: 18px 16px;
+      box-shadow: 0 6px 16px rgba(36, 25, 17, 0.08);
+    }
+
+    .stat-num {
+      font-size: 1.85rem;
+      font-weight: 900;
+      color: var(--brick-dark);
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+
+    .stat-label {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--ink);
+    }
+
+    .stat-desc {
+      font-size: 0.82rem;
+      color: var(--ink-soft);
+      margin-top: 4px;
+    }
+
+    /* Sections */
+    .section {
+      max-width: 1200px;
+      margin: 46px auto;
+      padding: 0 20px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--brick);
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .section-head p {
+      margin: 4px 0 0;
+      color: var(--ink-soft);
+      font-size: 0.96rem;
+    }
+
+    /* Flipbook component */
+    .flipbook-panel {
+      background: var(--cream);
+      border: 2px solid rgba(78, 59, 44, 0.35);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .book-tabs {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .book-tab {
+      background: var(--bg-paper-dark);
+      color: var(--ink);
+      border: 1px solid rgba(78, 59, 44, 0.3);
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .book-tab.active {
+      background: var(--brick);
+      color: var(--cream);
+      border-color: var(--brick-dark);
+      box-shadow: 0 4px 12px rgba(75, 29, 23, 0.25);
+    }
+
+    .flipbook-stage {
+      background: #231912;
+      border-radius: 12px;
+      padding: 18px;
+      border: 2px solid var(--brass);
+      position: relative;
+      perspective: 1800px;
+    }
+
+    .page-frame {
+      background: #140e0a;
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 360px;
+      max-height: 76vh;
+      transform-style: preserve-3d;
+      transition: transform 0.32s ease, opacity 0.24s ease;
+      box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.65);
+    }
+
+    .page-frame.turning-next {
+      transform: rotateY(-12deg) scale(0.98);
+      opacity: 0.65;
+    }
+
+    .page-frame.turning-prev {
+      transform: rotateY(12deg) scale(0.98);
+      opacity: 0.65;
+    }
+
+    .page-frame img {
+      max-width: 100%;
+      max-height: 74vh;
+      width: auto;
+      height: auto;
+      display: block;
+      object-fit: contain;
+    }
+
+    .flip-controls {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      color: var(--cream);
+    }
+
+    .flip-btn-group {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .flip-btn {
+      background: var(--brass);
+      color: var(--ink);
+      border: none;
+      padding: 9px 15px;
+      border-radius: 7px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .flip-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .flip-btn.alt {
+      background: rgba(252, 247, 236, 0.14);
+      color: var(--cream);
+      border: 1px solid rgba(215, 180, 106, 0.4);
+    }
+
+    .page-indicator {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--brass-light);
+    }
+
+    .thumbs-row {
+      margin-top: 14px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+    }
+
+    .thumb {
+      flex: 0 0 84px;
+      height: 54px;
+      border-radius: 5px;
+      overflow: hidden;
+      border: 2px solid transparent;
+      cursor: pointer;
+      opacity: 0.65;
+      transition: all 0.2s ease;
+      background: #140e0a;
+    }
+
+    .thumb.active {
+      border-color: var(--brass-light);
+      opacity: 1;
+      transform: translateY(-2px);
+    }
+
+    .thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Videos */
+    .video-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 0.75fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .media-card {
+      background: var(--cream);
+      border: var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 8px 22px rgba(36, 25, 17, 0.1);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .media-card h3 {
+      margin: 0 0 10px;
+      font-size: 1.12rem;
+      color: var(--brick-dark);
+    }
+
+    .embed-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #140e0a;
+      border: 2px solid rgba(78, 59, 44, 0.35);
+    }
+
+    .embed-box.short {
+      aspect-ratio: 9 / 16;
+      max-height: 460px;
+      margin: 0 auto;
+    }
+
+    .embed-box iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    .media-note {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: var(--ink-soft);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .media-note a {
+      color: var(--brick);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .media-note a:hover {
+      text-decoration: underline;
+    }
+
+    /* Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .art-card {
+      background: var(--cream);
+      border: var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 8px 22px rgba(36, 25, 17, 0.1);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .art-card img {
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+      display: block;
+      cursor: zoom-in;
+      border-bottom: 2px solid var(--bg-paper-dark);
+    }
+
+    .art-card-body {
+      padding: 14px 16px;
+    }
+
+    .art-card h3 {
+      margin: 0 0 6px;
+      font-size: 1.05rem;
+      color: var(--brick-dark);
+    }
+
+    .art-card p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--ink-soft);
+    }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--cream);
+      border: var(--border);
+      border-radius: 12px;
+      box-shadow: 0 8px 22px rgba(36, 25, 17, 0.08);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+    }
+
+    thead {
+      background: var(--ink);
+      color: var(--cream);
+    }
+
+    th, td {
+      padding: 13px 16px;
+      text-align: right;
+      border-bottom: 1px solid rgba(78, 59, 44, 0.18);
+      font-size: 0.93rem;
+    }
+
+    tbody tr:hover {
+      background: rgba(182, 138, 58, 0.09);
+    }
+
+    /* Glossary */
+    .glossary-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .word-card {
+      background: var(--cream);
+      border: var(--border);
+      border-right: 5px solid var(--brass);
+      border-radius: 10px;
+      padding: 16px;
+      box-shadow: 0 6px 14px rgba(36, 25, 17, 0.06);
+    }
+
+    .word-term {
+      font-weight: 800;
+      font-size: 1.08rem;
+      color: var(--brick-dark);
+      margin-bottom: 6px;
+    }
+
+    .word-def {
+      font-size: 0.9rem;
+      color: var(--ink-soft);
+      margin: 0;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 10, 7, 0.9);
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 95vw;
+      max-height: 90vh;
+      border-radius: 8px;
+      border: 2px solid var(--brass);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 18px;
+      left: 18px;
+      background: var(--brass);
+      color: var(--ink);
+      border: none;
+      border-radius: 999px;
+      width: 40px;
+      height: 40px;
+      font-size: 1.25rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    footer {
+      background: var(--ink);
+      color: #dfd3be;
+      border-top: 3px solid var(--brass);
+      padding: 28px 20px;
+      text-align: center;
+      margin-top: 56px;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 980px) {
+      .hero-card {
+        grid-template-columns: 1fr;
+      }
+      .stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .video-grid {
+        grid-template-columns: 1fr;
+      }
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+      .glossary-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .stats, .glossary-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-content {
+        padding: 28px 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <img src="../logo.png" alt="לוגו האיסט סייד היהודי" style="width:34px;height:34px;border-radius:50%;object-fit:contain;flex-shrink:0;" />
+        <a href="../" style="color:inherit;text-decoration:none;">האיסט סייד היהודי ←</a>
+        <span class="brand-badge">ניו יורק • 1900–1944</span>
+        <span>מגפילטע פיש לאקדח טומי</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#flipbooks">ספרים מדפדפים</a>
+        <a href="#videos">וידאו ומולטימדיה</a>
+        <a href="#gallery">איורים ואינפוגרפיקה</a>
+        <a href="#figures">טבלת דמויות</a>
+        <a href="#glossary">מילון יידישאי</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-card">
+      <div class="hero-content">
+        <span class="eyebrow">מדוח מחקר • לואר איסט סייד ובראונסוויל</span>
+        <h1>מגפילטע פיש לאקדח טומי</h1>
+        <p class="hero-sub">
+          העולם התחתון היהודי בניו יורק בראשית המאה ה־20: כיצד הפכו נערי רחוב מדירות הטנמנט הצפופות של הלואר איסט סייד את הפשיעה המאורגנת באמריקה לתאגיד משוכלל — ולמה ואקסי גורדון חשב ש־10 דולר מס הכנסה הם סכום הוגן.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#flipbooks">פתיחת הספרים המדפדפים</a>
+          <a class="btn btn-secondary" href="#videos">צפייה בסרטונים</a>
+        </div>
+      </div>
+      <div class="hero-media">
+        <img src="assets/images/urban_sketch_les.png" alt="אורבן סקטצינג של הלואר איסט סייד" />
+        <div class="hero-caption">
+          איור: הלואר איסט סייד במנהטן, סביבות 1910 — מדרגות חירום מברזל, עגלות רוכלים וחממת הכנופיות הראשונות.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats" aria-label="נתוני מפתח">
+    <div class="stat-card">
+      <div class="stat-num">1.6 מיליון</div>
+      <div class="stat-label">ריכוז יהודי בניו יורק</div>
+      <div class="stat-desc">כ־45% מכלל יהודי ארצות הברית בראשית המאה ה־20</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">50%</div>
+      <div class="stat-label">חלק בהברחות היובש</div>
+      <div class="stat-desc">מהמבריחים הגדולים, אף שיהודים היוו פחות מ־4% מהאוכלוסייה</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">$1K–$5K</div>
+      <div class="stat-label">מחירון "רצח בע"מ"</div>
+      <div class="stat-desc">בונוס לחוזה בברוקלין, נוסף על משכורת קבועה</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">$1.62M</div>
+      <div class="stat-label">הכנסות ואקסי גורדון</div>
+      <div class="stat-desc">1930–1931 (מתוכם שילם $10 מס הכנסה בלבד)</div>
+    </div>
+  </section>
+
+  <section class="section" id="flipbooks">
+    <div class="section-head">
+      <div>
+        <h2>ספריית הדפדוף האינטראקטיבית</h2>
+        <p>כל קובץ PDF המחולק לעמודי מצגת, קומיקס או דוח — כספר מדפדף חי.</p>
+      </div>
+    </div>
+
+    <div class="flipbook-panel">
+      <div class="book-tabs" role="tablist">
+        <button class="book-tab active" data-book="comic" role="tab">קומיקס: כשהפשע הפך לתאגיד (5 עמודים)</button>
+        <button class="book-tab" data-book="deck" role="tab">מצגת: מדריך היזם לעולם התחתון (12 שקופיות)</button>
+        <button class="book-tab" data-book="report" role="tab">דוח מחקר היסטורי־כלכלי (3 עמודים)</button>
+      </div>
+
+      <div class="flipbook-stage">
+        <div class="page-frame" id="pageFrame">
+          <img id="bookImage" src="assets/comic/page_01.jpg" alt="עמוד בספר המדפדף" />
+        </div>
+
+        <div class="flip-controls">
+          <div class="flip-btn-group">
+            <button class="flip-btn" id="prevBtn">העמוד הקודם</button>
+            <button class="flip-btn" id="nextBtn">העמוד הבא</button>
+          </div>
+          <div class="page-indicator" id="pageIndicator">עמוד 1 מתוך 5</div>
+          <div class="flip-btn-group">
+            <button class="flip-btn alt" id="zoomBtn">הגדלה למסך מלא</button>
+          </div>
+        </div>
+
+        <div class="thumbs-row" id="thumbsRow"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="videos">
+    <div class="section-head">
+      <div>
+        <h2>יצירות המולטימדיה והווידאו</h2>
+        <p>שני הסרטונים משובצים ישירות באתר, בפורמט רחב ובפורמט Shorts.</p>
+      </div>
+    </div>
+
+    <div class="video-grid">
+      <div class="media-card">
+        <h3>סרטון מרכזי</h3>
+        <div class="embed-box">
+          <iframe
+            src="https://www.youtube.com/embed/5W9CZQjnAsU"
+            title="סרטון מרכזי על העולם התחתון היהודי בניו יורק"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen>
+          </iframe>
+        </div>
+        <div class="media-note">
+          <span>הטמעת YouTube ראשית</span>
+          <a href="https://youtu.be/5W9CZQjnAsU" target="_blank" rel="noopener">פתיחה ישירה ביוטיוב</a>
+        </div>
+      </div>
+
+      <div class="media-card">
+        <h3>סרטון קצר (Shorts)</h3>
+        <div class="embed-box short">
+          <iframe
+            src="https://www.youtube.com/embed/6srrGjSpoH4"
+            title="סרטון Shorts על העולם התחתון היהודי בניו יורק"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen>
+          </iframe>
+        </div>
+        <div class="media-note">
+          <span>הטמעת YouTube Shorts</span>
+          <a href="https://youtube.com/shorts/6srrGjSpoH4" target="_blank" rel="noopener">פתיחה ישירה ביוטיוב</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="gallery">
+    <div class="section-head">
+      <div>
+        <h2>גלריית אורבן סקטצינג ואינפוגרפיקה</h2>
+        <p>לחצו על כל איור להגדלה נוחה.</p>
+      </div>
+    </div>
+
+    <div class="gallery-grid">
+      <article class="art-card">
+        <img src="assets/images/urban_sketch_les.png" alt="הלואר איסט סייד במנהטן, סביבות 1910" data-lightbox="true" />
+        <div class="art-card-body">
+          <h3>הלואר איסט סייד (סביבות 1910)</h3>
+          <p>מדרגות חירום מברזל, עגלות רוכלים וצפיפות ששימשה חממה לכנופיות הרחוב הראשונות.</p>
+        </div>
+      </article>
+
+      <article class="art-card">
+        <img src="assets/images/urban_sketch_gambling_club.png" alt="מועדון הימורים חשאי במנהטן, שנות ה-20" data-lightbox="true" />
+        <div class="art-card-body">
+          <h3>מועדון הימורים חשאי (שנות ה־20)</h3>
+          <p>הזירה שבה הפך ארנולד רוטשטיין את הקלפים, הבייסבול והכסף הגדול למנוע המימון של העולם התחתון.</p>
+        </div>
+      </article>
+
+      <article class="art-card">
+        <img src="assets/images/kosher_nostra_infographic.png" alt="אינפוגרפיקה: קושר נוסטרה" data-lightbox="true" />
+        <div class="art-card-body">
+          <h3>קושר נוסטרה — תמונת מצב</h3>
+          <p>חמש התחנות המרכזיות: מהלואר איסט סייד ורוטשטיין ועד תקופת היובש, לנסקי, סיגל ו"רצח בע"מ".</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="figures">
+    <div class="section-head">
+      <div>
+        <h2>דמויות מפתח ונתונים כלכליים</h2>
+        <p>מתוך הדוח ההיסטורי־כלכלי המצורף.</p>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>דמות / גוף</th>
+            <th>תחום פעילות מרכזי</th>
+            <th>נתון כלכלי מתועד</th>
+            <th>תוצאה / סוף הקריירה</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>ארנולד רוטשטיין</strong></td>
+            <td>מימון הברחות, הימורים, איגרות חוב</td>
+            <td>עסקת איגרות חוב גנובות ב־$1,000,000; חוב קלפים של מאות אלפי דולרים</td>
+            <td>נורה למוות (1928) ללא יום אחד בכלא</td>
+          </tr>
+          <tr>
+            <td><strong>ואקסי גורדון</strong></td>
+            <td>ייצור בירה והברחת אלכוהול</td>
+            <td>הכנסה של $1,616,690 (1930–1931) מול $10 מס הכנסה ששולם</td>
+            <td>קנס $80,000 ו־10 שנות מאסר (1933); מת בכלא (1954)</td>
+          </tr>
+          <tr>
+            <td><strong>דאץ' שולץ</strong></td>
+            <td>בירה בברונקס, הימורים, סחיטת מסעדות</td>
+            <td>שליטה בעסקים לא־חוקיים בשווי &gt;$20,000,000</td>
+            <td>חוסל ב־1935 בהוראת הסינדיקט</td>
+          </tr>
+          <tr>
+            <td><strong>לואיס "לפקה" בוכהלטר</strong></td>
+            <td>סחיטת 8+ ענפי איגודים, סמים, רצח בע"מ</td>
+            <td>סחיטת מיליוני דולרים מענפי הטקסטיל, המאפיות, העופות והמוניות</td>
+            <td>הוצא להורג בכיסא חשמלי בסינג סינג (1944)</td>
+          </tr>
+          <tr>
+            <td><strong>"רצח בע"מ" (Murder, Inc.)</strong></td>
+            <td>זרוע החיסולים של הסינדיקט הארצי</td>
+            <td>משכורת קבועה + $1,000–$5,000 לחיסול; 400–1,000 חיסולים מיוחסים</td>
+            <td>התפרקה ב־1941 בעקבות עדויות אייב רלס</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section" id="glossary">
+    <div class="section-head">
+      <div>
+        <h2>מילון כיס של הרחוב היהודי־ניו יורקי</h2>
+        <p>ז'רגון יידישאי עסיסי מן הלואר איסט סייד.</p>
+      </div>
+    </div>
+
+    <div class="glossary-grid">
+      <div class="word-card">
+        <div class="word-term">שמחה (Simcha)</div>
+        <p class="word-def">כינוי סלנג לסרסור.</p>
+      </div>
+      <div class="word-card">
+        <div class="word-term">שמש (Shamus)</div>
+        <p class="word-def">בלש פרטי או שוטר.</p>
+      </div>
+      <div class="word-card">
+        <div class="word-term">טרומבניק (Trombenik)</div>
+        <p class="word-def">בטלן או נוכל רחוב.</p>
+      </div>
+      <div class="word-card">
+        <div class="word-term">שלאמינג (Schlamming)</div>
+        <p class="word-def">הכאת שובתים או מפירי שביתה באמצעות צינור ברזל עטוף בעיתון.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    מגפילטע פיש לאקדח טומי • אתר תיעודי בסגנון לואר איסט סייד • גופן רוביק (Rubik)
+  </footer>
+
+  <footer style="text-align:center;padding:28px 20px 40px;color:var(--ink-soft);font-size:0.92rem;border-top:1px solid rgba(78,59,44,0.2);margin-top:20px;">
+    <a href="../" style="color:var(--brick);font-weight:600;text-decoration:none;">← חזרה לסקירת האיסט סייד היהודי</a>
+  </footer>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox-close" id="lightboxClose" aria-label="סגירה">×</button>
+    <img id="lightboxImg" src="" alt="תמונה מוגדלת" />
+  </div>
+
+  <script>
+    const BOOKS = {
+      comic: {
+        title: "קומיקס: כשהפשע הפך לתאגיד",
+        pages: Array.from({ length: 5 }, (_, i) => `assets/comic/page_${String(i + 1).padStart(2, '0')}.jpg`)
+      },
+      deck: {
+        title: "מצגת: מדריך היזם לעולם התחתון",
+        pages: Array.from({ length: 12 }, (_, i) => `assets/deck/slide_${String(i + 1).padStart(2, '0')}.jpg`)
+      },
+      report: {
+        title: "דוח מחקר היסטורי־כלכלי",
+        pages: Array.from({ length: 3 }, (_, i) => `assets/report/report_${String(i + 1).padStart(2, '0')}.jpg`)
+      }
+    };
+
+    let currentBook = "comic";
+    let currentPage = 0;
+
+    const flipSound = new Audio("assets/sfx/page-turn.mp3");
+    flipSound.preload = "auto";
+    flipSound.volume = 0.55;
+    function playFlip() {
+      try { flipSound.currentTime = 0; flipSound.play().catch(() => {}); } catch (e) {}
+    }
+
+    const bookImage = document.getElementById("bookImage");
+    const pageFrame = document.getElementById("pageFrame");
+    const pageIndicator = document.getElementById("pageIndicator");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const zoomBtn = document.getElementById("zoomBtn");
+    const thumbsRow = document.getElementById("thumbsRow");
+    const tabs = document.querySelectorAll(".book-tab");
+
+    function renderThumbs() {
+      const pages = BOOKS[currentBook].pages;
+      thumbsRow.innerHTML = "";
+      pages.forEach((src, idx) => {
+        const div = document.createElement("div");
+        div.className = "thumb" + (idx === currentPage ? " active" : "");
+        const img = document.createElement("img");
+        img.src = src;
+        img.alt = `תצוגה מקדימה ${idx + 1}`;
+        div.appendChild(img);
+        div.addEventListener("click", () => goToPage(idx));
+        thumbsRow.appendChild(div);
+      });
+    }
+
+    function updateView(direction = null) {
+      const pages = BOOKS[currentBook].pages;
+      if (direction) {
+        pageFrame.classList.add(direction === "next" ? "turning-next" : "turning-prev");
+        setTimeout(() => {
+          bookImage.src = pages[currentPage];
+          pageFrame.classList.remove("turning-next", "turning-prev");
+        }, 120);
+      } else {
+        bookImage.src = pages[currentPage];
+      }
+
+      pageIndicator.textContent = `עמוד ${currentPage + 1} מתוך ${pages.length}`;
+      prevBtn.disabled = currentPage === 0;
+      nextBtn.disabled = currentPage === pages.length - 1;
+
+      const thumbEls = thumbsRow.querySelectorAll(".thumb");
+      thumbEls.forEach((el, idx) => el.classList.toggle("active", idx === currentPage));
+    }
+
+    function goToPage(idx) {
+      const pages = BOOKS[currentBook].pages;
+      if (idx < 0 || idx >= pages.length) return;
+      const dir = idx > currentPage ? "next" : "prev";
+      currentPage = idx;
+      playFlip();
+      updateView(dir);
+    }
+
+    tabs.forEach(tab => {
+      tab.addEventListener("click", () => {
+        tabs.forEach(t => t.classList.remove("active"));
+        tab.classList.add("active");
+        currentBook = tab.dataset.book;
+        currentPage = 0;
+        renderThumbs();
+        updateView();
+      });
+    });
+
+    prevBtn.addEventListener("click", () => goToPage(currentPage - 1));
+    nextBtn.addEventListener("click", () => goToPage(currentPage + 1));
+
+    // Keyboard navigation
+    document.addEventListener("keydown", (e) => {
+      if (lightbox.classList.contains("open")) {
+        if (e.key === "Escape") closeLightbox();
+        return;
+      }
+      if (e.key === "ArrowLeft") goToPage(currentPage + 1);
+      if (e.key === "ArrowRight") goToPage(currentPage - 1);
+    });
+
+    // Lightbox
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightboxImg");
+    const lightboxClose = document.getElementById("lightboxClose");
+
+    function openLightbox(src) {
+      lightboxImg.src = src;
+      lightbox.classList.add("open");
+      lightbox.setAttribute("aria-hidden", "false");
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove("open");
+      lightbox.setAttribute("aria-hidden", "true");
+    }
+
+    zoomBtn.addEventListener("click", () => openLightbox(BOOKS[currentBook].pages[currentPage]));
+    bookImage.addEventListener("click", () => openLightbox(BOOKS[currentBook].pages[currentPage]));
+    document.querySelectorAll("[data-lightbox='true']").forEach(img => {
+      img.addEventListener("click", () => openLightbox(img.src));
+    });
+    lightboxClose.addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+
+    renderThumbs();
+    updateView();
+  </script>
+</body>
+</html>
