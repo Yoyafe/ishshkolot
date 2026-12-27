@@ -191,6 +191,13 @@ for(const [id,b] of Object.entries(BOOKS)){
   }
   if(bottomOverlap()>4){
     authorEl.remove();
+  }else{
+    const margin=6;
+    const overflow=authorEl.getBoundingClientRect().bottom-(btn.getBoundingClientRect().bottom-margin);
+    if(overflow>0){
+      const curBottom=parseFloat(getComputedStyle(authorEl).bottom)||28;
+      authorEl.style.bottom=(curBottom+overflow)+'px';
+    }
   }
 }
 for(const shelfId of ['kodesh','history','chochma']){
