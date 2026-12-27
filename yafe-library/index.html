@@ -40,6 +40,11 @@ header p{color:#6d5a40;font-weight:300;font-size:17px}
 .closed{flex:0 0 auto;width:min(300px,62vw);perspective:1100px}
 .closed .vol{position:relative;transform:rotateY(-14deg) rotateX(2deg);transform-style:preserve-3d;transition:transform .6s cubic-bezier(.2,.8,.25,1)}
 .closed:hover .vol{transform:rotateY(-7deg) rotateX(1deg)}
+button.vol{border:0;background:none;padding:0;cursor:pointer;display:block;width:100%;font:inherit}
+button.vol:focus-visible{outline:3px solid var(--brass);outline-offset:4px;border-radius:6px}
+.closed .readhint{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .25s;pointer-events:none}
+.closed .readhint span{background:rgba(43,28,12,.82);color:#f6ecd6;font-size:14px;font-weight:600;padding:9px 18px;border-radius:999px;box-shadow:0 6px 16px rgba(0,0,0,.5)}
+button.vol:hover .readhint,button.vol:focus-visible .readhint{opacity:1}
 .closed img.cover{width:100%;display:block;border-radius:4px 8px 8px 4px;box-shadow:26px 34px 44px -12px rgba(0,0,0,.75)}
 .closed .pages{position:absolute;top:5px;bottom:5px;left:-13px;width:13px;background:repeating-linear-gradient(180deg,#f4ecd9 0 2px,#ddd0b4 2px 3px);transform:rotateY(38deg);transform-origin:right;border-radius:2px}
 .closed .spineedge{position:absolute;top:0;bottom:0;right:0;width:14px;background:linear-gradient(90deg,rgba(0,0,0,.45),rgba(255,255,255,.14),rgba(0,0,0,.25));border-radius:0 4px 4px 0}
@@ -73,9 +78,37 @@ header p{color:#6d5a40;font-weight:300;font-size:17px}
 @media(max-width:760px){.fig-kodesh{left:2%;height:140px;width:73px;bottom:-6px}.fig-history{left:12%;height:140px;width:112px;bottom:-7px}.fig-chochma{left:56%;height:140px;width:102px;bottom:-3px}.fig-muzi{height:126px;width:84px;bottom:-35px}}
 footer{text-align:center;color:#8a7554;font-size:13px;font-weight:300;margin-top:34px}
 @media(max-width:760px){.stage{flex-direction:column;align-items:center}.flap{width:100%}.books{right:18px}.shelf .back{height:206px}.book{height:184px}.gap{height:184px}.table{padding:30px 18px}.case{padding:16px 12px 6px}}
+/* online reader */
+.reader-overlay{position:fixed;inset:0;z-index:100;background:#1c140a;display:flex;flex-direction:column}
+.reader-overlay[hidden]{display:none}
+.reader-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;background:linear-gradient(180deg,#3a2a18,#2b1f12);color:#f3e7cf;box-shadow:0 4px 14px rgba(0,0,0,.5);z-index:2}
+.reader-bar h3{font-size:16px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.reader-bar .btn{padding:8px 16px;font-size:14px}
+.reader-close{background:none;border:1px solid rgba(243,231,207,.4);color:#f3e7cf;border-radius:999px;width:36px;height:36px;font-size:18px;cursor:pointer;line-height:1;font-family:inherit}
+.reader-body{position:relative;flex:1;background:#f6ecd6;overflow:hidden}
+#reader-viewer{position:absolute;inset:0}
+.reader-loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#7a6547;font-size:15px;background:#f6ecd6}
+.reader-nav{position:absolute;top:0;bottom:0;width:15%;min-width:44px;max-width:90px;background:none;border:0;cursor:pointer;color:rgba(43,28,12,.35);font-size:28px;z-index:3}
+.reader-nav:hover{color:rgba(43,28,12,.65)}
+.reader-nav.prev{right:0}
+.reader-nav.next{left:0}
+@media(max-width:600px){.reader-bar h3{font-size:14px}.reader-bar .btn{padding:7px 12px;font-size:13px}}
 </style>
 </head>
 <body>
+<div class="reader-overlay" id="reader-overlay" hidden role="dialog" aria-modal="true" aria-label="קריאה מקוונת">
+  <div class="reader-bar">
+    <button class="reader-close" id="reader-close" aria-label="סגירת הקריאה">✕</button>
+    <h3 id="reader-title"></h3>
+    <a class="btn ghost" id="reader-download" href="#" target="_blank" rel="noopener">הורדת EPUB</a>
+  </div>
+  <div class="reader-body">
+    <div id="reader-viewer"></div>
+    <div class="reader-loading" id="reader-loading">טוען את הספר…</div>
+    <button class="reader-nav prev" id="reader-prev" aria-label="הדף הקודם">‹</button>
+    <button class="reader-nav next" id="reader-next" aria-label="הדף הבא">›</button>
+  </div>
+</div>
 <div class="wrap">
 <header>
 <h1>יפה – הוצאה לאור</h1>
@@ -88,13 +121,15 @@ footer{text-align:center;color:#8a7554;font-size:13px;font-weight:300;margin-top
 <div class="shelf"><div class="back"><div class="books" id="shelf-history"></div></div><div class="figwrap fig-history" role="img" aria-label="פסלון פיקסרי של אביר קורא, יושב על מדף היסטוריה ורגליו משתלשלות" style="--fig:url(assets/figurines/fig-history.png)"><div class="layer legs" style="clip-path:inset(65% 0 0 0)"></div><div class="layer" style="clip-path:inset(0 0 33% 0)"></div></div><div class="plank"><span class="plaque">היסטוריה</span></div></div>
 <div class="shelf"><div class="back"><div class="books" id="shelf-chochma"></div></div><div class="figwrap fig-chochma" role="img" aria-label="פסלון פיקסרי של פנדה חכם קורא, יושב על מדף חכמה ורגליו משתלשלות" style="--fig:url(assets/figurines/fig-chochma.png)"><div class="layer legs" style="clip-path:inset(79% 0 0 0)"></div><div class="layer" style="clip-path:inset(0 0 19% 0)"></div></div><div class="plank"><span class="plaque">חכמה</span></div></div>
 </section>
-<p class="hint">לחיצה על שדרה שולפת את הספר מן המדף ומניחה אותו על השולחן</p>
+<p class="hint">לחיצה על שדרה שולפת את הספר מן המדף · לחיצה על הכריכה על השולחן פותחת אותו לקריאה מקוונת</p>
 
 <section class="table" aria-label="שולחן הקריאה">
 <div class="figwrap fig-muzi" role="img" aria-label="פסלון פיקסרי של מוזי, יושב על קצה השולחן ורגליו משתלשלות" style="--fig:url(assets/figurines/fig-muzi.png)"><div class="layer legs" style="clip-path:inset(62% 0 0 0)"></div><div class="layer" style="clip-path:inset(0 0 36% 0)"></div></div><div class="stage" id="stage"></div>
 </section>
 <footer>דמו · יפה – הוצאה לאור · הספרים נשמרים בתיקיית הדרייב של ההוצאה</footer>
 </div>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/epubjs@0.3.93/dist/epub.min.js"></script>
 <script src="books.js"></script>
 <script>
 const BOOKS=window.BOOKS;
@@ -116,10 +151,10 @@ function select(id){
     document.getElementById('gap-'+k).classList.toggle('show',k===id);
   }
   document.getElementById('stage').innerHTML=
-   '<div class="closed fade"><div class="vol"><img class="cover" src="'+b.cover+'" alt="כריכת הספר '+b.title+'"><div class="pages"></div><div class="spineedge"></div></div></div>'
+   '<div class="closed fade"><button class="vol" onclick="openReader(\''+id+'\')" aria-label="פתיחת הספר '+b.title+' לקריאה מקוונת"><img class="cover" src="'+b.cover+'" alt="כריכת הספר '+b.title+'"><div class="pages"></div><div class="spineedge"></div><div class="readhint"><span>לקריאה מקוונת ›</span></div></button></div>'
   +'<article class="flap fade"><div class="kicker">מן הדש</div><h2>'+b.title+'</h2><div class="author">'+b.author+'</div><div class="sub">'+b.sub+'</div>'
   + b.flap.map(p=>'<p>'+p+'</p>').join('')
-  +'<div class="actions"><a class="btn" href="'+b.epub+'" target="_blank" rel="noopener">הורדת EPUB</a>'
+  +'<div class="actions"><button class="btn" onclick="openReader(\''+id+'\')">קריאה מקוונת</button><a class="btn ghost" href="'+b.epub+'" target="_blank" rel="noopener">הורדת EPUB</a>'
   +(b.pdf?'<a class="btn ghost" href="'+b.pdf+'" target="_blank" rel="noopener">הורדת PDF</a>':'<button class="btn ghost" disabled title="קובץ PDF טרם הופק לספר זה">PDF בהכנה</button>')
   +'<button class="btn ghost" onclick="putBack()">החזרה למדף</button></div></article>';
 }
@@ -132,6 +167,43 @@ function putBack(){
   document.getElementById('stage').innerHTML='<article class="flap fade" style="text-align:center"><div class="kicker">שולחן הקריאה</div><h2>השולחן פנוי</h2><p style="text-align:center">בחר ספר מן המדפים שלמעלה, והוא יונח כאן סגור, ולידו תוכן הדש שלו.</p></article>';
 }
 select('bloch');
+
+/* --- online reader (epub.js) --- */
+let readerBook=null, readerRendition=null;
+function openReader(id){
+  const b=BOOKS[id];
+  const overlay=document.getElementById('reader-overlay');
+  const viewer=document.getElementById('reader-viewer');
+  const loading=document.getElementById('reader-loading');
+  document.getElementById('reader-title').textContent=b.title+' · '+b.author;
+  document.getElementById('reader-download').href=b.epub;
+  viewer.innerHTML='';
+  loading.style.display='flex';
+  overlay.hidden=false;
+  document.body.style.overflow='hidden';
+  if(readerBook){ try{ readerBook.destroy(); }catch(e){} }
+  readerBook=ePub(b.epub);
+  readerRendition=readerBook.renderTo('reader-viewer',{width:'100%',height:'100%',spread:'auto'});
+  readerRendition.display().then(()=>{ loading.style.display='none'; });
+  readerRendition.on('rendered',()=>{ loading.style.display='none'; });
+}
+function closeReader(){
+  const overlay=document.getElementById('reader-overlay');
+  overlay.hidden=true;
+  document.body.style.overflow='';
+  if(readerRendition){ try{ readerRendition.destroy(); }catch(e){} readerRendition=null; }
+  if(readerBook){ try{ readerBook.destroy(); }catch(e){} readerBook=null; }
+  document.getElementById('reader-viewer').innerHTML='';
+}
+document.getElementById('reader-close').onclick=closeReader;
+document.getElementById('reader-prev').onclick=()=>readerRendition&&readerRendition.prev();
+document.getElementById('reader-next').onclick=()=>readerRendition&&readerRendition.next();
+document.addEventListener('keydown',e=>{
+  if(document.getElementById('reader-overlay').hidden) return;
+  if(e.key==='Escape') closeReader();
+  else if(e.key==='ArrowRight'&&readerRendition) readerRendition.prev();
+  else if(e.key==='ArrowLeft'&&readerRendition) readerRendition.next();
+});
 </script>
 </body>
 </html>
