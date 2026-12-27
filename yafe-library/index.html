@@ -22,11 +22,15 @@ header p{color:#6d5a40;font-weight:300;font-size:17px}
 .shelf .back{position:relative;height:330px;border-radius:4px;background:linear-gradient(180deg,rgba(20,12,5,.72),rgba(35,22,11,.55) 55%,rgba(15,9,4,.78));box-shadow:inset 0 18px 28px rgba(0,0,0,.65),inset 0 -6px 14px rgba(0,0,0,.5);overflow:hidden}
 .shelf .back::before{content:"";position:absolute;inset:0;background:radial-gradient(90% 60% at 50% -10%,rgba(255,214,150,.28),transparent 60%)}
 .books{position:absolute;bottom:0;right:44px;display:flex;align-items:flex-end;gap:5px;height:100%}
-.book{position:relative;border:0;background:none;cursor:pointer;padding:0;height:300px;transition:transform .35s cubic-bezier(.2,.8,.25,1),opacity .3s;filter:drop-shadow(-6px 8px 8px rgba(0,0,0,.55))}
-.book img{height:100%;width:auto;display:block;border-radius:3px 3px 1px 1px}
-.book::after{content:"";position:absolute;inset:0;border-radius:3px;background:linear-gradient(90deg,rgba(255,255,255,.20),transparent 22%,transparent 78%,rgba(0,0,0,.34));pointer-events:none}
+.book{position:relative;border:0;background:none;cursor:pointer;padding:0;width:84px;height:300px;transition:transform .35s cubic-bezier(.2,.8,.25,1),opacity .3s;filter:drop-shadow(-6px 8px 8px rgba(0,0,0,.55))}
+.book::after{content:"";position:absolute;inset:0;border-radius:3px;background:linear-gradient(90deg,rgba(255,255,255,.20),transparent 22%,transparent 78%,rgba(0,0,0,.34));pointer-events:none;z-index:2}
 .book:hover,.book:focus-visible{transform:translateY(-10px) rotate(-.6deg);outline:none}
 .book.taken{opacity:0;transform:translateY(-26px);pointer-events:none}
+.spine-face{position:absolute;inset:0;border-radius:3px 3px 1px 1px;background:linear-gradient(180deg,var(--c1),var(--c2));box-shadow:inset 0 0 0 1px rgba(216,185,122,.4),inset 0 2px 5px rgba(255,255,255,.14),inset 0 -3px 10px rgba(0,0,0,.45);overflow:hidden}
+.spine-rule{position:absolute;right:12%;left:12%;height:0;border-top:2px solid #d9b96a;box-shadow:0 2px 0 rgba(0,0,0,.35)}
+.spine-rule.top{top:20px}
+.spine-rule.bottom{bottom:20px}
+.spine-title{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-90deg);transform-origin:center;white-space:nowrap;font-family:Rubik,system-ui,sans-serif;font-weight:800;color:#f3e6c4;letter-spacing:.5px;text-shadow:0 1px 2px rgba(0,0,0,.55)}
 .gap{width:52px;height:300px;border-radius:3px;background:linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,.25));box-shadow:inset 0 0 24px rgba(0,0,0,.8);display:none}
 .gap.show{display:block}
 .bookend{width:16px;height:150px;border-radius:3px;background:linear-gradient(90deg,#8a6a2c,#d9b96a 45%,#7c5e24);box-shadow:-4px 6px 10px rgba(0,0,0,.5);margin-inline-start:10px}
@@ -34,30 +38,27 @@ header p{color:#6d5a40;font-weight:300;font-size:17px}
 .plaque{position:absolute;top:50%;right:50%;transform:translate(50%,-50%);background:linear-gradient(180deg,#e3c57c,#a97f33);color:#3d2c10;font-weight:700;font-size:15px;letter-spacing:2px;padding:3px 22px;border-radius:3px;box-shadow:0 2px 5px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.65);border:1px solid #7c5e24}
 .hint{text-align:center;color:#7a6547;font-size:14px;margin:14px 0 30px;font-weight:300}
 /* table */
-.table{position:relative;border-radius:12px;padding:44px 34px 38px;background:linear-gradient(180deg,rgba(255,232,190,.20),rgba(0,0,0,.30) 70%),url(assets/textures/wood.webp) center/900px repeat;box-shadow:0 34px 60px -20px rgba(43,28,12,.7),inset 0 2px 0 rgba(255,225,180,.4),inset 0 0 70px rgba(0,0,0,.45)}
+.table{position:relative;border-radius:12px;padding:50px 34px 42px;background:linear-gradient(180deg,rgba(255,232,190,.20),rgba(0,0,0,.30) 70%),url(assets/textures/wood.webp) center/900px repeat;box-shadow:0 34px 60px -20px rgba(43,28,12,.7),inset 0 2px 0 rgba(255,225,180,.4),inset 0 0 70px rgba(0,0,0,.45);min-height:360px}
 .table::before{content:"";position:absolute;inset:14px;border:1px solid rgba(255,220,170,.22);border-radius:8px;pointer-events:none}
-.stage{display:flex;gap:40px;align-items:flex-start;position:relative}
-.closed{flex:0 0 auto;width:min(300px,62vw);perspective:1100px}
+.stage{display:flex;justify-content:center;align-items:center;position:relative;min-height:320px}
+.placeholder{text-align:center;color:#f3e3c4}
+.placeholder .kicker{color:var(--brass);font-weight:700;letter-spacing:3px;font-size:13px;margin-bottom:10px}
+.placeholder h2{font-size:26px;font-weight:800}
+.placeholder p{font-size:15px;color:#cdb98e;font-weight:300;margin-top:6px}
+.closed-wrap{text-align:center}
+.closed{flex:0 0 auto;width:min(340px,70vw);perspective:1100px;margin:0 auto}
 .closed .vol{position:relative;transform:rotateY(-14deg) rotateX(2deg);transform-style:preserve-3d;transition:transform .6s cubic-bezier(.2,.8,.25,1)}
 .closed:hover .vol{transform:rotateY(-7deg) rotateX(1deg)}
 button.vol{border:0;background:none;padding:0;cursor:pointer;display:block;width:100%;font:inherit}
 button.vol:focus-visible{outline:3px solid var(--brass);outline-offset:4px;border-radius:6px}
-.closed .readhint{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .25s;pointer-events:none}
-.closed .readhint span{background:rgba(43,28,12,.82);color:#f6ecd6;font-size:14px;font-weight:600;padding:9px 18px;border-radius:999px;box-shadow:0 6px 16px rgba(0,0,0,.5)}
-button.vol:hover .readhint,button.vol:focus-visible .readhint{opacity:1}
 .closed img.cover{width:100%;display:block;border-radius:4px 8px 8px 4px;box-shadow:26px 34px 44px -12px rgba(0,0,0,.75)}
 .closed .pages{position:absolute;top:5px;bottom:5px;left:-13px;width:13px;background:repeating-linear-gradient(180deg,#f4ecd9 0 2px,#ddd0b4 2px 3px);transform:rotateY(38deg);transform-origin:right;border-radius:2px}
 .closed .spineedge{position:absolute;top:0;bottom:0;right:0;width:14px;background:linear-gradient(90deg,rgba(0,0,0,.45),rgba(255,255,255,.14),rgba(0,0,0,.25));border-radius:0 4px 4px 0}
-.flap{flex:1;background:linear-gradient(180deg,#fdf8ec,#f6ecd6);border-radius:6px;padding:28px 30px;box-shadow:0 22px 40px -14px rgba(0,0,0,.65),inset 0 0 0 1px rgba(150,118,66,.35);position:relative}
-.flap::before{content:"";position:absolute;inset:8px;border:1px solid rgba(150,118,66,.35);border-radius:4px;pointer-events:none}
-.flap .kicker{color:var(--brass);font-weight:700;letter-spacing:3px;font-size:13px;margin-bottom:8px}
-.flap h2{font-size:32px;font-weight:800;line-height:1.2}
-.flap .author{font-size:19px;color:#6d5a40;margin:4px 0 2px}
-.flap .sub{font-size:14px;color:#97835f;font-weight:300;margin-bottom:16px}
-.flap p{font-size:16.5px;line-height:1.85;font-weight:300;margin-bottom:12px;text-align:justify}
-.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.opencap{color:#e8d6ac;font-size:15px;font-weight:500;margin-top:22px}
+.stageActions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;justify-content:center}
 .btn{font-family:inherit;font-size:15px;font-weight:600;padding:11px 22px;border-radius:999px;border:1px solid #7c5e24;background:linear-gradient(180deg,#e3c57c,#b08d3e);color:#33260e;cursor:pointer;text-decoration:none;box-shadow:0 6px 14px -6px rgba(0,0,0,.6)}
 .btn.ghost{background:rgba(255,252,244,.75);color:#5d4a2c}
+.btn.small{padding:8px 16px;font-size:13px}
 .btn[disabled]{opacity:.45;cursor:not-allowed}
 .fade{animation:fade .55s ease both}
 @keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
@@ -77,14 +78,24 @@ button.vol:hover .readhint,button.vol:focus-visible .readhint{opacity:1}
 .fig-muzi .legs{animation-delay:-.4s}
 @media(max-width:760px){.fig-kodesh{left:2%;height:140px;width:73px;bottom:-6px}.fig-history{left:12%;height:140px;width:112px;bottom:-7px}.fig-chochma{left:56%;height:140px;width:102px;bottom:-3px}.fig-muzi{height:126px;width:84px;bottom:-35px}}
 footer{text-align:center;color:#8a7554;font-size:13px;font-weight:300;margin-top:34px}
-@media(max-width:760px){.stage{flex-direction:column;align-items:center}.flap{width:100%}.books{right:18px}.shelf .back{height:280px}.book{height:254px}.gap{height:254px}.table{padding:30px 18px}.case{padding:16px 12px 6px}}
+@media(max-width:760px){.books{right:18px}.shelf .back{height:280px}.book{height:254px;width:72px}.gap{height:254px}.table{padding:34px 16px}.case{padding:16px 12px 6px}}
 /* online reader */
 .reader-overlay{position:fixed;inset:0;height:100dvh;z-index:100;background:#1c140a;display:flex;flex-direction:column;overflow:hidden;max-width:100vw}
 .reader-overlay[hidden]{display:none}
-.reader-bar{display:flex;align-items:center;gap:8px;padding:10px 12px;background:linear-gradient(180deg,#3a2a18,#2b1f12);color:#f3e7cf;box-shadow:0 4px 14px rgba(0,0,0,.5);z-index:2;flex-wrap:nowrap;min-width:0}
+.reader-bar{display:flex;align-items:center;gap:6px;padding:10px 12px;background:linear-gradient(180deg,#3a2a18,#2b1f12);color:#f3e7cf;box-shadow:0 4px 14px rgba(0,0,0,.5);z-index:2;flex-wrap:nowrap;min-width:0}
 .reader-bar h3{flex:1 1 auto;min-width:0;font-size:16px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .reader-bar .btn{padding:8px 16px;font-size:14px;flex:0 0 auto;white-space:nowrap}
-.reader-close,.reader-mute{background:none;border:1px solid rgba(243,231,207,.4);color:#f3e7cf;border-radius:999px;width:36px;height:36px;font-size:16px;cursor:pointer;line-height:1;font-family:inherit;flex:0 0 auto}
+.reader-close,.reader-mute,.reader-font,.reader-toc{background:none;border:1px solid rgba(243,231,207,.4);color:#f3e7cf;border-radius:999px;width:36px;height:36px;font-size:16px;cursor:pointer;line-height:1;font-family:inherit;flex:0 0 auto}
+.reader-font{font-size:13px;font-weight:700}
+.reader-toc{width:auto;padding:0 12px;font-size:13px}
+.reader-toc-panel{position:absolute;inset:0;z-index:5;background:rgba(28,20,10,.92);overflow-y:auto;padding:18px}
+.reader-toc-panel[hidden]{display:none}
+.reader-toc-panel h4{color:#f3e7cf;font-size:16px;margin-bottom:14px;text-align:center}
+.reader-toc-panel ul{list-style:none;max-width:460px;margin:0 auto}
+.reader-toc-panel li{border-bottom:1px solid rgba(243,231,207,.18)}
+.reader-toc-panel button{width:100%;text-align:right;background:none;border:0;color:#f0e3c4;font-family:inherit;font-size:15px;padding:12px 8px;cursor:pointer}
+.reader-toc-panel button:hover{color:#fff;background:rgba(255,255,255,.06)}
+.reader-toc-close{display:block;margin:16px auto 0}
 .reader-body{position:relative;flex:1;background:#f6ecd6;overflow:hidden;min-height:0;touch-action:pan-y}
 #reader-viewer{position:absolute;inset:0;max-width:100%;transform-origin:center;will-change:transform,opacity}
 #reader-viewer iframe{max-width:100%}
@@ -97,22 +108,30 @@ footer{text-align:center;color:#8a7554;font-size:13px;font-weight:300;margin-top
 .flip-prev{animation:flipPrev .28s ease}
 @keyframes flipNext{0%{transform:perspective(1200px) rotateY(0deg);opacity:1}45%{transform:perspective(1200px) rotateY(-10deg);opacity:.5}100%{transform:perspective(1200px) rotateY(0deg);opacity:1}}
 @keyframes flipPrev{0%{transform:perspective(1200px) rotateY(0deg);opacity:1}45%{transform:perspective(1200px) rotateY(10deg);opacity:.5}100%{transform:perspective(1200px) rotateY(0deg);opacity:1}}
-@media(max-width:600px){.reader-bar h3{font-size:13px}.reader-bar .btn{padding:7px 10px;font-size:12px}.reader-bar{padding:8px 8px}}
+@media(max-width:600px){.reader-bar h3{font-size:12px}.reader-bar .btn{padding:6px 10px;font-size:11px}.reader-bar{padding:7px 6px;gap:4px}.reader-close,.reader-mute,.reader-font,.reader-toc{width:30px;height:30px;font-size:13px}.reader-font{font-size:11px}.reader-toc{padding:0 7px;font-size:11px}}
 </style>
 </head>
 <body>
 <div class="reader-overlay" id="reader-overlay" hidden role="dialog" aria-modal="true" aria-label="קריאה מקוונת">
   <div class="reader-bar">
-    <button class="reader-close" id="reader-close" aria-label="סגירת הקריאה">✕</button>
+    <button class="reader-close" id="reader-close" aria-label="חזרה למדף" title="חזרה למדף">✕</button>
     <h3 id="reader-title"></h3>
+    <button class="reader-toc" id="reader-toc-btn" aria-label="תוכן העניינים" title="תוכן העניינים">☰ תוכן</button>
+    <button class="reader-font" id="reader-font-dn" aria-label="הקטנת אותיות" title="הקטנת אותיות">א-</button>
+    <button class="reader-font" id="reader-font-up" aria-label="הגדלת אותיות" title="הגדלת אותיות">א+</button>
     <button class="reader-mute" id="reader-mute" aria-label="השתקת צליל דפדוף" title="השתקת צליל דפדוף">🔊</button>
-    <a class="btn ghost" id="reader-download" href="#" target="_blank" rel="noopener">הורדת EPUB</a>
+    <a class="btn ghost" id="reader-download" href="#" target="_blank" rel="noopener">EPUB</a>
   </div>
   <div class="reader-body" id="reader-body">
     <div id="reader-viewer"></div>
     <div class="reader-loading" id="reader-loading">טוען את הספר…</div>
     <button class="reader-nav prev" id="reader-prev" aria-label="הדף הקודם">‹</button>
     <button class="reader-nav next" id="reader-next" aria-label="הדף הבא">›</button>
+    <div class="reader-toc-panel" id="reader-toc-panel" hidden>
+      <h4>תוכן העניינים</h4>
+      <ul id="reader-toc-list"></ul>
+      <button class="btn ghost small reader-toc-close" id="reader-toc-close">סגירה</button>
+    </div>
   </div>
 </div>
 <div class="wrap">
@@ -144,8 +163,10 @@ for(const [id,b] of Object.entries(BOOKS)){
   const shelf=document.getElementById('shelf-'+b.shelf);
   const gap=document.createElement('div');gap.className='gap';gap.id='gap-'+id;
   const btn=document.createElement('button');btn.className='book';btn.id='book-'+id;
+  btn.style.setProperty('--c1',b.spineColor1);
+  btn.style.setProperty('--c2',b.spineColor2);
   btn.setAttribute('aria-label',b.title+' מאת '+b.author);
-  btn.innerHTML='<img src="'+b.spine+'" alt="שדרת הספר '+b.title+'">';
+  btn.innerHTML='<div class="spine-face"><span class="spine-rule top"></span><span class="spine-title" style="font-size:'+b.spineSize+'px">'+b.title+'</span><span class="spine-rule bottom"></span></div>';
   btn.onclick=()=>select(id);
   const end=document.createElement('div');end.className='bookend';
   shelf.append(gap,btn,end);
@@ -157,12 +178,10 @@ function select(id){
     document.getElementById('gap-'+k).classList.toggle('show',k===id);
   }
   document.getElementById('stage').innerHTML=
-   '<div class="closed fade"><button class="vol" onclick="openReader(\''+id+'\')" aria-label="פתיחת הספר '+b.title+' לקריאה מקוונת"><img class="cover" src="'+b.cover+'" alt="כריכת הספר '+b.title+'"><div class="pages"></div><div class="spineedge"></div><div class="readhint"><span>לקריאה מקוונת ›</span></div></button></div>'
-  +'<article class="flap fade"><div class="kicker">מן הדש</div><h2>'+b.title+'</h2><div class="author">'+b.author+'</div><div class="sub">'+b.sub+'</div>'
-  + b.flap.map(p=>'<p>'+p+'</p>').join('')
-  +'<div class="actions"><button class="btn" onclick="openReader(\''+id+'\')">קריאה מקוונת</button><a class="btn ghost" href="'+b.epub+'" target="_blank" rel="noopener">הורדת EPUB</a>'
-  +(b.pdf?'<a class="btn ghost" href="'+b.pdf+'" target="_blank" rel="noopener">הורדת PDF</a>':'<button class="btn ghost" disabled title="קובץ PDF טרם הופק לספר זה">PDF בהכנה</button>')
-  +'<button class="btn ghost" onclick="putBack()">החזרה למדף</button></div></article>';
+   '<div class="closed-wrap fade"><div class="closed"><button class="vol" onclick="openReader(\''+id+'\')" aria-label="פתיחת הספר '+b.title+' לקריאה מקוונת"><img class="cover" src="'+b.cover+'" alt="כריכת הספר '+b.title+'"><div class="pages"></div><div class="spineedge"></div></button></div>'
+  +'<p class="opencap">לחץ על הכריכה לפתיחת הספר</p>'
+  +'<div class="stageActions"><a class="btn ghost small" href="'+b.epub+'" target="_blank" rel="noopener">הורדת EPUB</a>'
+  +'<button class="btn ghost small" onclick="putBack()">חזרה למדף</button></div></div>';
 }
 function putBack(){
   current=null;
@@ -170,9 +189,9 @@ function putBack(){
     document.getElementById('book-'+k).classList.remove('taken');
     document.getElementById('gap-'+k).classList.remove('show');
   }
-  document.getElementById('stage').innerHTML='<article class="flap fade" style="text-align:center"><div class="kicker">שולחן הקריאה</div><h2>השולחן פנוי</h2><p style="text-align:center">בחר ספר מן המדפים שלמעלה, והוא יונח כאן סגור, ולידו תוכן הדש שלו.</p></article>';
+  document.getElementById('stage').innerHTML='<div class="placeholder"><div class="kicker">שולחן הקריאה</div><h2>השולחן פנוי</h2><p>בחר ספר מן המדפים שלמעלה</p></div>';
 }
-select('bloch');
+putBack();
 
 /* --- online reader (epub.js) --- */
 let readerBook=null, readerRendition=null, readerMuted=false, resizeTimer=null;
@@ -190,6 +209,7 @@ function flipAnim(dir){
 }
 function goNext(){ if(!readerRendition) return; playFlip(); flipAnim('next'); readerRendition.next(); }
 function goPrev(){ if(!readerRendition) return; playFlip(); flipAnim('prev'); readerRendition.prev(); }
+let readerFontPct=100;
 function openReader(id){
   const b=BOOKS[id];
   const overlay=document.getElementById('reader-overlay');
@@ -197,6 +217,9 @@ function openReader(id){
   const loading=document.getElementById('reader-loading');
   document.getElementById('reader-title').textContent=b.title+' · '+b.author;
   document.getElementById('reader-download').href=b.epub;
+  document.getElementById('reader-toc-panel').hidden=true;
+  document.getElementById('reader-toc-list').innerHTML='';
+  readerFontPct=100;
   viewer.innerHTML='';
   loading.style.display='flex';
   overlay.hidden=false;
@@ -206,6 +229,21 @@ function openReader(id){
   readerRendition=readerBook.renderTo('reader-viewer',{width:'100%',height:'100%',spread:'none'});
   readerRendition.display().then(()=>{ loading.style.display='none'; });
   readerRendition.on('rendered',()=>{ loading.style.display='none'; });
+  readerBook.loaded.navigation.then(nav=>{
+    const list=document.getElementById('reader-toc-list');
+    list.innerHTML='';
+    (nav.toc||[]).forEach(item=>{
+      const li=document.createElement('li');
+      const btn=document.createElement('button');
+      btn.textContent=item.label.trim();
+      btn.onclick=()=>{
+        readerRendition.display(item.href);
+        document.getElementById('reader-toc-panel').hidden=true;
+      };
+      li.appendChild(btn);
+      list.appendChild(li);
+    });
+  }).catch(()=>{});
 }
 function closeReader(){
   const overlay=document.getElementById('reader-overlay');
@@ -214,6 +252,7 @@ function closeReader(){
   if(readerRendition){ try{ readerRendition.destroy(); }catch(e){} readerRendition=null; }
   if(readerBook){ try{ readerBook.destroy(); }catch(e){} readerBook=null; }
   document.getElementById('reader-viewer').innerHTML='';
+  putBack();
 }
 document.getElementById('reader-close').onclick=closeReader;
 document.getElementById('reader-prev').onclick=goPrev;
@@ -222,6 +261,23 @@ document.getElementById('reader-mute').onclick=function(){
   readerMuted=!readerMuted;
   this.textContent=readerMuted?'🔇':'🔊';
   this.setAttribute('aria-label',readerMuted?'הפעלת צליל דפדוף':'השתקת צליל דפדוף');
+};
+document.getElementById('reader-font-up').onclick=function(){
+  if(!readerRendition) return;
+  readerFontPct=Math.min(160,readerFontPct+20);
+  readerRendition.themes.fontSize(readerFontPct+'%');
+};
+document.getElementById('reader-font-dn').onclick=function(){
+  if(!readerRendition) return;
+  readerFontPct=Math.max(80,readerFontPct-20);
+  readerRendition.themes.fontSize(readerFontPct+'%');
+};
+document.getElementById('reader-toc-btn').onclick=function(){
+  const panel=document.getElementById('reader-toc-panel');
+  panel.hidden=!panel.hidden;
+};
+document.getElementById('reader-toc-close').onclick=function(){
+  document.getElementById('reader-toc-panel').hidden=true;
 };
 document.addEventListener('keydown',e=>{
   if(document.getElementById('reader-overlay').hidden) return;
