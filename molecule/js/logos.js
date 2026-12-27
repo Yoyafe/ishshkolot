@@ -25,11 +25,14 @@
   const PARENT_OF_MOON_GROUP = {
     'moon-kitatanach': 'kitatanach',
     'moon-tzeida': 'tzeida',
-    // these three aren't moon-pages of a separately-hosted site — they're
+    // east-side grew its own sub-site (the Lower East Side hub, with its own
+    // fedora logo) on 2026-12-27, so its moon-pages now point at that logo
+    // instead of the sun's — see 'east-side' in LOGO_URLS below.
+    'moon-east-side': 'east-side',
+    // these two aren't moon-pages of a separately-hosted site — they're
     // folders living inside the ishshkolot repo itself, so they count as
     // "ishshkolot" (the sun) rather than having a designed logo of their own
     'islam': 'sun',
-    'east-side': 'sun',
     'ezra-nashim': 'sun',
   };
 
@@ -41,6 +44,7 @@
     tzeida: './assets/logos/tzeida.svg',
     recipes: './assets/logos/recipes.png',
     'yafe-library': './assets/logos/yafe-library.png',
+    'east-side': './assets/logos/east-side.png',
     // kitatanach: pending the yeshiva's logo file
   };
 
