@@ -40,6 +40,7 @@
     sun: './assets/logos/ishshkolot.png',
     tzeida: './assets/logos/tzeida.svg',
     recipes: './assets/logos/recipes.png',
+    'yafe-library': './assets/logos/yafe-library.png',
     // kitatanach: pending the yeshiva's logo file
   };
 
@@ -109,5 +110,14 @@
       sprite.renderOrder = 1; // above the glow (0), below the label (999)
       group.add(sprite);
     });
+  };
+
+  // Same LOGO_URLS/logoGroupFor lookup, exposed for the plain-HTML A-Z index
+  // list (bundle.js's FB() calls this instead of its default kind-emoji when
+  // it's defined) — no textures or three.js involved here, just a URL string
+  // for an <img src>, so it's trivial compared to __ishshAddLogo above.
+  window.__ishshListIconUrl = function(node){
+    const logoGroup = logoGroupFor(node.group);
+    return logoGroup ? LOGO_URLS[logoGroup] : null;
   };
 })();
