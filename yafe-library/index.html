@@ -19,15 +19,15 @@ header p{color:#6d5a40;font-weight:300;font-size:17px}
 /* bookcase */
 .case{position:relative;border-radius:10px;padding:26px 26px 10px;background:linear-gradient(180deg,rgba(0,0,0,.18),rgba(0,0,0,.42)),url(assets/textures/wood.webp) center/760px repeat;box-shadow:0 30px 60px -18px rgba(43,28,12,.65),inset 0 2px 0 rgba(255,220,170,.35),inset 0 0 0 6px rgba(30,18,8,.55),inset 0 0 90px rgba(0,0,0,.55)}
 .shelf{position:relative;margin-bottom:8px}
-.shelf .back{position:relative;height:236px;border-radius:4px;background:linear-gradient(180deg,rgba(20,12,5,.72),rgba(35,22,11,.55) 55%,rgba(15,9,4,.78));box-shadow:inset 0 18px 28px rgba(0,0,0,.65),inset 0 -6px 14px rgba(0,0,0,.5);overflow:hidden}
+.shelf .back{position:relative;height:330px;border-radius:4px;background:linear-gradient(180deg,rgba(20,12,5,.72),rgba(35,22,11,.55) 55%,rgba(15,9,4,.78));box-shadow:inset 0 18px 28px rgba(0,0,0,.65),inset 0 -6px 14px rgba(0,0,0,.5);overflow:hidden}
 .shelf .back::before{content:"";position:absolute;inset:0;background:radial-gradient(90% 60% at 50% -10%,rgba(255,214,150,.28),transparent 60%)}
 .books{position:absolute;bottom:0;right:44px;display:flex;align-items:flex-end;gap:5px;height:100%}
-.book{position:relative;border:0;background:none;cursor:pointer;padding:0;height:212px;transition:transform .35s cubic-bezier(.2,.8,.25,1),opacity .3s;filter:drop-shadow(-6px 8px 8px rgba(0,0,0,.55))}
+.book{position:relative;border:0;background:none;cursor:pointer;padding:0;height:300px;transition:transform .35s cubic-bezier(.2,.8,.25,1),opacity .3s;filter:drop-shadow(-6px 8px 8px rgba(0,0,0,.55))}
 .book img{height:100%;width:auto;display:block;border-radius:3px 3px 1px 1px}
 .book::after{content:"";position:absolute;inset:0;border-radius:3px;background:linear-gradient(90deg,rgba(255,255,255,.20),transparent 22%,transparent 78%,rgba(0,0,0,.34));pointer-events:none}
 .book:hover,.book:focus-visible{transform:translateY(-10px) rotate(-.6deg);outline:none}
 .book.taken{opacity:0;transform:translateY(-26px);pointer-events:none}
-.gap{width:52px;height:212px;border-radius:3px;background:linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,.25));box-shadow:inset 0 0 24px rgba(0,0,0,.8);display:none}
+.gap{width:52px;height:300px;border-radius:3px;background:linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,.25));box-shadow:inset 0 0 24px rgba(0,0,0,.8);display:none}
 .gap.show{display:block}
 .bookend{width:16px;height:150px;border-radius:3px;background:linear-gradient(90deg,#8a6a2c,#d9b96a 45%,#7c5e24);box-shadow:-4px 6px 10px rgba(0,0,0,.5);margin-inline-start:10px}
 .plank{height:26px;border-radius:3px;background:linear-gradient(180deg,rgba(255,225,180,.30),rgba(0,0,0,.05) 35%,rgba(0,0,0,.55)),url(assets/textures/wood.webp) center/760px repeat;box-shadow:0 14px 22px -6px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,230,190,.5);position:relative}
@@ -77,7 +77,7 @@ button.vol:hover .readhint,button.vol:focus-visible .readhint{opacity:1}
 .fig-muzi .legs{animation-delay:-.4s}
 @media(max-width:760px){.fig-kodesh{left:2%;height:140px;width:73px;bottom:-6px}.fig-history{left:12%;height:140px;width:112px;bottom:-7px}.fig-chochma{left:56%;height:140px;width:102px;bottom:-3px}.fig-muzi{height:126px;width:84px;bottom:-35px}}
 footer{text-align:center;color:#8a7554;font-size:13px;font-weight:300;margin-top:34px}
-@media(max-width:760px){.stage{flex-direction:column;align-items:center}.flap{width:100%}.books{right:18px}.shelf .back{height:206px}.book{height:184px}.gap{height:184px}.table{padding:30px 18px}.case{padding:16px 12px 6px}}
+@media(max-width:760px){.stage{flex-direction:column;align-items:center}.flap{width:100%}.books{right:18px}.shelf .back{height:280px}.book{height:254px}.gap{height:254px}.table{padding:30px 18px}.case{padding:16px 12px 6px}}
 /* online reader */
 .reader-overlay{position:fixed;inset:0;z-index:100;background:#1c140a;display:flex;flex-direction:column}
 .reader-overlay[hidden]{display:none}
@@ -183,7 +183,7 @@ function openReader(id){
   document.body.style.overflow='hidden';
   if(readerBook){ try{ readerBook.destroy(); }catch(e){} }
   readerBook=ePub(b.epub);
-  readerRendition=readerBook.renderTo('reader-viewer',{width:'100%',height:'100%',spread:'auto'});
+  readerRendition=readerBook.renderTo('reader-viewer',{width:'100%',height:'100%',spread:'none'});
   readerRendition.display().then(()=>{ loading.style.display='none'; });
   readerRendition.on('rendered',()=>{ loading.style.display='none'; });
 }
