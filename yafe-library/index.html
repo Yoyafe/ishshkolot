@@ -27,19 +27,19 @@ header p{color:#6d5a40;font-weight:300;font-size:17px}
 .book{position:relative;border:0;background:none;cursor:pointer;padding:0;width:var(--w,84px);height:300px;transition:transform .35s cubic-bezier(.2,.8,.25,1),opacity .3s;filter:drop-shadow(-6px 8px 8px rgba(0,0,0,.55))}
 .book::after{content:"";position:absolute;inset:0;border-radius:3px;background:linear-gradient(90deg,rgba(255,255,255,.20),transparent 22%,transparent 78%,rgba(0,0,0,.34));pointer-events:none;z-index:2}
 .book:hover,.book:focus-visible{transform:translateY(-10px) rotate(-.6deg);outline:none}
-.book:last-of-type{transform:rotate(-3deg)}
-.book:last-of-type:hover,.book:last-of-type:focus-visible{transform:translateY(-10px) rotate(-3.6deg)}
+.book:last-of-type{transform:rotate(6deg)}
+.book:last-of-type:hover,.book:last-of-type:focus-visible{transform:translateY(-10px) rotate(6.6deg)}
 .book:last-of-type.taken{opacity:0;transform:translateY(-26px);pointer-events:none}
 .book.taken{opacity:0;transform:translateY(-26px);pointer-events:none}
 .spine-face{position:absolute;inset:0;border-radius:3px 3px 1px 1px;background:linear-gradient(180deg,var(--c1),var(--c2));box-shadow:inset 0 0 0 1px rgba(216,185,122,.4),inset 0 2px 5px rgba(255,255,255,.14),inset 0 -3px 10px rgba(0,0,0,.45);overflow:hidden}
 .spine-rule{position:absolute;right:12%;left:12%;height:0;border-top:2px solid #d9b96a;box-shadow:0 2px 0 rgba(0,0,0,.35)}
-.spine-rule.top{top:20px}
-.spine-rule.bottom{bottom:20px}
-.spine-title{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-90deg);transform-origin:center;white-space:nowrap;font-family:Rubik,system-ui,sans-serif;font-weight:800;color:#f3e6c4;letter-spacing:.5px;text-shadow:0 1px 2px rgba(0,0,0,.55)}
+.spine-rule.top{top:18px}
+.spine-rule.top2{top:25px}
+.spine-title{position:absolute;top:43%;left:50%;transform:translate(-50%,-50%) rotate(-90deg);transform-origin:center;white-space:nowrap;font-family:Rubik,system-ui,sans-serif;font-weight:800;color:#f3e6c4;letter-spacing:.5px;text-shadow:0 1px 2px rgba(0,0,0,.55)}
 .spine-author{position:absolute;left:50%;bottom:28px;transform:translateX(-50%) rotate(-90deg);transform-origin:center;white-space:nowrap;font-family:Rubik,system-ui,sans-serif;font-weight:500;font-size:10px;letter-spacing:.5px;color:#d9b96a;text-shadow:0 1px 2px rgba(0,0,0,.5)}
 .gap{width:52px;height:300px;border-radius:3px;background:linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,.25));box-shadow:inset 0 0 24px rgba(0,0,0,.8);display:none}
 .gap.show{display:block}
-.bookend{width:16px;height:150px;border-radius:3px;background:linear-gradient(90deg,#8a6a2c,#d9b96a 45%,#7c5e24);box-shadow:-4px 6px 10px rgba(0,0,0,.5);margin-inline-start:10px}
+.bookend{width:16px;height:150px;border-radius:3px;background:linear-gradient(90deg,#8a6a2c,#d9b96a 45%,#7c5e24);box-shadow:-4px 6px 10px rgba(0,0,0,.5);margin-inline-start:0}
 .plank{height:26px;border-radius:3px;background:linear-gradient(180deg,rgba(255,225,180,.30),rgba(0,0,0,.05) 35%,rgba(0,0,0,.55)),url(assets/textures/wood.webp) center/760px repeat;box-shadow:0 14px 22px -6px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,230,190,.5);position:relative}
 .plaque{position:absolute;top:50%;right:50%;transform:translate(50%,-50%);background:linear-gradient(180deg,#e3c57c,#a97f33);color:#3d2c10;font-weight:700;font-size:15px;letter-spacing:2px;padding:3px 22px;border-radius:3px;box-shadow:0 2px 5px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.65);border:1px solid #7c5e24}
 .hint{text-align:center;color:#7a6547;font-size:14px;margin:14px 0 30px;font-weight:300}
@@ -178,16 +178,18 @@ for(const [id,b] of Object.entries(BOOKS)){
   btn.style.setProperty('--c2',b.spineColor2);
   btn.style.setProperty('--w',(b.spineWidth||84)+'px');
   btn.setAttribute('aria-label',b.title+' מאת '+b.author);
-  btn.innerHTML='<div class="spine-face"><span class="spine-rule top"></span><span class="spine-title" style="font-size:'+b.spineSize+'px">'+b.title+'</span><span class="spine-author">'+b.author+'</span><span class="spine-rule bottom"></span></div>';
+  btn.innerHTML='<div class="spine-face"><span class="spine-rule top"></span><span class="spine-rule top2"></span><span class="spine-title" style="font-size:'+b.spineSize+'px">'+b.title+'</span><span class="spine-author">'+b.author+'</span></div>';
   btn.onclick=()=>select(id);
   shelf.append(gap,btn);
-  const titleEl=btn.querySelector('.spine-title'),authorEl=btn.querySelector('.spine-author');
-  let size=b.spineSize,overlap=()=>titleEl.getBoundingClientRect().bottom-authorEl.getBoundingClientRect().top;
-  while(overlap()>4&&size>12){
+  const titleEl=btn.querySelector('.spine-title'),authorEl=btn.querySelector('.spine-author'),ruleTop2=btn.querySelector('.spine-rule.top2');
+  let size=b.spineSize;
+  const bottomOverlap=()=>titleEl.getBoundingClientRect().bottom-authorEl.getBoundingClientRect().top;
+  const topGap=()=>titleEl.getBoundingClientRect().top-ruleTop2.getBoundingClientRect().bottom;
+  while((bottomOverlap()>4||topGap()<4)&&size>12){
     size-=1;
     titleEl.style.fontSize=size+'px';
   }
-  if(overlap()>4){
+  if(bottomOverlap()>4){
     authorEl.remove();
   }
 }
