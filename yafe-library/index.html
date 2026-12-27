@@ -303,8 +303,31 @@ function closeReader(){
   putBack();
 }
 document.getElementById('reader-close').onclick=closeReader;
-document.getElementById('reader-prev').onclick=goPrev;
-document.getElementById('reader-next').onclick=goNext;
+function hitTestReaderLink(e){
+  const iframe=document.querySelector('#reader-viewer iframe');
+  if(!iframe) return null;
+  try{
+    const idoc=iframe.contentDocument;
+    if(!idoc) return null;
+    const r=iframe.getBoundingClientRect();
+    const x=e.clientX-r.left, y=e.clientY-r.top;
+    let el=idoc.elementFromPoint(x,y);
+    while(el && el!==idoc.body){
+      if(el.tagName==='A' && el.getAttribute('href')) return el;
+      el=el.parentElement;
+    }
+  }catch(err){}
+  return null;
+}
+function navZoneClick(dir){
+  return function(e){
+    const link=hitTestReaderLink(e);
+    if(link){ link.click(); return; }
+    if(dir==='prev') goPrev(); else goNext();
+  };
+}
+document.getElementById('reader-prev').onclick=navZoneClick('prev');
+document.getElementById('reader-next').onclick=navZoneClick('next');
 document.getElementById('reader-mute').onclick=function(){
   readerMuted=!readerMuted;
   this.textContent=readerMuted?'🔇':'🔊';
