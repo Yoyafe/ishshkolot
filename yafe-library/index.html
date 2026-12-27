@@ -22,7 +22,7 @@ header p{color:#6d5a40;font-weight:300;font-size:17px}
 .shelf .back{position:relative;height:330px;border-radius:4px;background:linear-gradient(180deg,rgba(20,12,5,.72),rgba(35,22,11,.55) 55%,rgba(15,9,4,.78));box-shadow:inset 0 18px 28px rgba(0,0,0,.65),inset 0 -6px 14px rgba(0,0,0,.5);overflow:hidden}
 .shelf .back::before{content:"";position:absolute;inset:0;background:radial-gradient(90% 60% at 50% -10%,rgba(255,214,150,.28),transparent 60%)}
 .books{position:absolute;bottom:0;right:44px;display:flex;align-items:flex-end;gap:5px;height:100%}
-.book{position:relative;border:0;background:none;cursor:pointer;padding:0;width:84px;height:300px;transition:transform .35s cubic-bezier(.2,.8,.25,1),opacity .3s;filter:drop-shadow(-6px 8px 8px rgba(0,0,0,.55))}
+.book{position:relative;border:0;background:none;cursor:pointer;padding:0;width:var(--w,84px);height:300px;transition:transform .35s cubic-bezier(.2,.8,.25,1),opacity .3s;filter:drop-shadow(-6px 8px 8px rgba(0,0,0,.55))}
 .book::after{content:"";position:absolute;inset:0;border-radius:3px;background:linear-gradient(90deg,rgba(255,255,255,.20),transparent 22%,transparent 78%,rgba(0,0,0,.34));pointer-events:none;z-index:2}
 .book:hover,.book:focus-visible{transform:translateY(-10px) rotate(-.6deg);outline:none}
 .book.taken{opacity:0;transform:translateY(-26px);pointer-events:none}
@@ -78,16 +78,17 @@ button.vol:focus-visible{outline:3px solid var(--brass);outline-offset:4px;borde
 .fig-muzi .legs{animation-delay:-.4s}
 @media(max-width:760px){.fig-kodesh{left:2%;height:140px;width:73px;bottom:-6px}.fig-history{left:12%;height:140px;width:112px;bottom:-7px}.fig-chochma{left:56%;height:140px;width:102px;bottom:-3px}.fig-muzi{height:126px;width:84px;bottom:-35px}}
 footer{text-align:center;color:#8a7554;font-size:13px;font-weight:300;margin-top:34px}
-@media(max-width:760px){.books{right:18px}.shelf .back{height:280px}.book{height:254px;width:72px}.gap{height:254px}.table{padding:34px 16px}.case{padding:16px 12px 6px}}
+@media(max-width:760px){.books{right:18px}.shelf .back{height:280px}.book{height:254px;width:calc(var(--w,84px) * .857)}.gap{height:254px}.table{padding:34px 16px}.case{padding:16px 12px 6px}}
 /* online reader */
 .reader-overlay{position:fixed;inset:0;height:100dvh;z-index:100;background:#1c140a;display:flex;flex-direction:column;overflow:hidden;max-width:100vw}
 .reader-overlay[hidden]{display:none}
 .reader-bar{display:flex;align-items:center;gap:6px;padding:10px 12px;background:linear-gradient(180deg,#3a2a18,#2b1f12);color:#f3e7cf;box-shadow:0 4px 14px rgba(0,0,0,.5);z-index:2;flex-wrap:nowrap;min-width:0}
 .reader-bar h3{flex:1 1 auto;min-width:0;font-size:16px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .reader-bar .btn{padding:8px 16px;font-size:14px;flex:0 0 auto;white-space:nowrap}
-.reader-close,.reader-mute,.reader-font,.reader-toc{background:none;border:1px solid rgba(243,231,207,.4);color:#f3e7cf;border-radius:999px;width:36px;height:36px;font-size:16px;cursor:pointer;line-height:1;font-family:inherit;flex:0 0 auto}
+.reader-close,.reader-mute,.reader-font,.reader-toc{background:linear-gradient(180deg,#f3e9cf,#e3c57c);border:1px solid #a97f33;color:#3d2c10;border-radius:999px;width:36px;height:36px;font-size:16px;cursor:pointer;line-height:1;font-family:inherit;flex:0 0 auto;box-shadow:0 2px 6px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.6)}
+.reader-close:hover,.reader-mute:hover,.reader-font:hover,.reader-toc:hover{background:linear-gradient(180deg,#f8f0dc,#eecf8e)}
 .reader-font{font-size:13px;font-weight:700}
-.reader-toc{width:auto;padding:0 12px;font-size:13px}
+.reader-toc{width:auto;padding:0 14px;font-size:13px;font-weight:600}
 .reader-toc-panel{position:absolute;inset:0;z-index:5;background:rgba(28,20,10,.92);overflow-y:auto;padding:18px}
 .reader-toc-panel[hidden]{display:none}
 .reader-toc-panel h4{color:#f3e7cf;font-size:16px;margin-bottom:14px;text-align:center}
@@ -96,10 +97,12 @@ footer{text-align:center;color:#8a7554;font-size:13px;font-weight:300;margin-top
 .reader-toc-panel button{width:100%;text-align:right;background:none;border:0;color:#f0e3c4;font-family:inherit;font-size:15px;padding:12px 8px;cursor:pointer}
 .reader-toc-panel button:hover{color:#fff;background:rgba(255,255,255,.06)}
 .reader-toc-close{display:block;margin:16px auto 0}
-.reader-body{position:relative;flex:1;background:#f6ecd6;overflow:hidden;min-height:0;touch-action:pan-y}
-#reader-viewer{position:absolute;inset:0;max-width:100%;transform-origin:center;will-change:transform,opacity}
-#reader-viewer iframe{max-width:100%}
-.reader-loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#7a6547;font-size:15px;background:#f6ecd6}
+.reader-body{position:relative;flex:1;background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.8)),url(assets/textures/wood.webp) center/760px repeat;overflow:hidden;min-height:0;touch-action:pan-y}
+.reader-page-frame{position:absolute;top:18px;bottom:18px;left:18px;right:18px;max-width:1000px;margin:0 auto;background:#f8f0dc;border-radius:10px;padding:18px;display:flex;flex-direction:column;box-shadow:inset 0 0 0 2px #d9b96a,inset 0 0 0 10px #f8f0dc,inset 0 0 0 12px #d9b96a,0 30px 70px -18px rgba(0,0,0,.75)}
+#reader-viewer{position:relative;flex:1;min-height:0;min-width:0;transform-origin:center;will-change:transform,opacity;border-radius:3px;overflow:hidden}
+#reader-viewer iframe{max-width:100%;height:100% !important}
+.reader-loading{position:absolute;inset:18px;display:flex;align-items:center;justify-content:center;color:#7a6547;font-size:15px;background:#f8f0dc;border-radius:3px}
+@media(max-width:600px){.reader-page-frame{top:10px;bottom:10px;left:10px;right:10px;padding:10px;box-shadow:inset 0 0 0 2px #d9b96a,inset 0 0 0 7px #f8f0dc,inset 0 0 0 9px #d9b96a,0 20px 44px -14px rgba(0,0,0,.75)}.reader-loading{inset:10px}}
 .reader-nav{position:absolute;top:0;bottom:0;width:15%;min-width:44px;max-width:90px;background:none;border:0;cursor:pointer;color:rgba(43,28,12,.35);font-size:28px;z-index:3}
 .reader-nav:hover{color:rgba(43,28,12,.65)}
 .reader-nav.prev{right:0}
@@ -115,16 +118,18 @@ footer{text-align:center;color:#8a7554;font-size:13px;font-weight:300;margin-top
 <div class="reader-overlay" id="reader-overlay" hidden role="dialog" aria-modal="true" aria-label="קריאה מקוונת">
   <div class="reader-bar">
     <button class="reader-close" id="reader-close" aria-label="חזרה למדף" title="חזרה למדף">✕</button>
-    <h3 id="reader-title"></h3>
     <button class="reader-toc" id="reader-toc-btn" aria-label="תוכן העניינים" title="תוכן העניינים">☰ תוכן</button>
+    <h3 id="reader-title"></h3>
     <button class="reader-font" id="reader-font-dn" aria-label="הקטנת אותיות" title="הקטנת אותיות">א-</button>
     <button class="reader-font" id="reader-font-up" aria-label="הגדלת אותיות" title="הגדלת אותיות">א+</button>
     <button class="reader-mute" id="reader-mute" aria-label="השתקת צליל דפדוף" title="השתקת צליל דפדוף">🔊</button>
     <a class="btn ghost" id="reader-download" href="#" target="_blank" rel="noopener">EPUB</a>
   </div>
   <div class="reader-body" id="reader-body">
-    <div id="reader-viewer"></div>
-    <div class="reader-loading" id="reader-loading">טוען את הספר…</div>
+    <div class="reader-page-frame" id="reader-page-frame">
+      <div id="reader-viewer"></div>
+      <div class="reader-loading" id="reader-loading">טוען את הספר…</div>
+    </div>
     <button class="reader-nav prev" id="reader-prev" aria-label="הדף הקודם">‹</button>
     <button class="reader-nav next" id="reader-next" aria-label="הדף הבא">›</button>
     <div class="reader-toc-panel" id="reader-toc-panel" hidden>
@@ -165,6 +170,7 @@ for(const [id,b] of Object.entries(BOOKS)){
   const btn=document.createElement('button');btn.className='book';btn.id='book-'+id;
   btn.style.setProperty('--c1',b.spineColor1);
   btn.style.setProperty('--c2',b.spineColor2);
+  btn.style.setProperty('--w',(b.spineWidth||84)+'px');
   btn.setAttribute('aria-label',b.title+' מאת '+b.author);
   btn.innerHTML='<div class="spine-face"><span class="spine-rule top"></span><span class="spine-title" style="font-size:'+b.spineSize+'px">'+b.title+'</span><span class="spine-rule bottom"></span></div>';
   btn.onclick=()=>select(id);
@@ -227,6 +233,12 @@ function openReader(id){
   if(readerBook){ try{ readerBook.destroy(); }catch(e){} }
   readerBook=ePub(b.epub);
   readerRendition=readerBook.renderTo('reader-viewer',{width:'100%',height:'100%',spread:'none'});
+  readerRendition.themes.register('parchment',{
+    'body':{'background':'#f8f0dc !important','color':'#2b2118 !important'},
+    'img':{'max-width':'100% !important'}
+  });
+  readerRendition.themes.select('parchment');
+  readerRendition.themes.fontSize('100%');
   readerRendition.display().then(()=>{ loading.style.display='none'; });
   readerRendition.on('rendered',()=>{ loading.style.display='none'; });
   readerBook.loaded.navigation.then(nav=>{
