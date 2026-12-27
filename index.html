@@ -33,6 +33,16 @@
   .card.soon .go { color:var(--text-muted); }
   footer { text-align:center; margin-top:48px; padding-top:18px; border-top:1px solid var(--border-soft); font-size:.9rem; color:var(--text-muted); }
   .logo { display:block; margin:0 auto 8px; border-radius:28px; }
+  details.card { cursor:default; }
+  details.card summary { cursor:pointer; list-style:none; display:flex; flex-direction:column; gap:10px; }
+  details.card summary::-webkit-details-marker, details.card summary::marker { display:none; content:''; }
+  details.card summary .go::before { content:'לחצו לפתיחה '; }
+  details.card[open] summary .go::before { content:'לחצו לסגירה '; }
+  details.card[open] summary { margin-bottom:4px; }
+  .card-sub-items { margin-top:4px; padding-top:14px; border-top:1px solid var(--border-soft); display:flex; flex-direction:column; gap:6px; }
+  .card-sub-items a { color:var(--primary-dark); text-decoration:none; font-size:.94rem; font-weight:500; padding:8px 10px; border-radius:10px; transition:background .15s ease; }
+  .card-sub-items a:hover { background:#f6efe0; }
+  .card-sub-items a span.sub-go { color:var(--accent); font-weight:600; font-size:.88rem; }
 </style>
 </head>
 <body>
@@ -59,11 +69,17 @@
       <p>ספר המתכונים הדיגיטלי האישי, הניתן להתקנה כאפליקציה בטלפון ובמחשב.</p>
       <span class="go">כניסה לאתר ←</span>
     </a>
-    <a class="card" href="east-side/">
-      <img class="icon-img" src="icons/east-side.png" alt="לוגו האיסט סייד היהודי"><h2>האיסט סייד היהודי</h2>
-      <p>מגטו מרצון להשפעה תרבותית על ניו יורק — מאמר, מפת מושגים, פודקאסט, וסיפור העולם התחתון היהודי.</p>
-      <span class="go">כניסה לאתר ←</span>
-    </a>
+    <details class="card">
+      <summary>
+        <img class="icon-img" src="icons/east-side.png" alt="לוגו לואר איסט סייד"><h2>לואר איסט סייד</h2>
+        <p>שכונת היהודים בניו יורק — מגטו מרצון להשפעה תרבותית ועד עולמה התחתון. יתרחב בהמשך ליעדים נוספים (כגון אליס איילנד).</p>
+        <span class="go"></span>
+      </summary>
+      <div class="card-sub-items">
+        <a href="east-side/">שקיעתו של האיסט סייד <span class="sub-go">←</span></a>
+        <a href="east-side/underworld/">העולם התחתון היהודי <span class="sub-go">←</span></a>
+      </div>
+    </details>
     <a class="card" href="islamclass/">
       <span class="icon">🕌</span><h2>כיתתתיסלאם</h2>
       <p>אתר הוראת האסלאם — האימפריאליזם המוסלמי, חגים וצומות, סונים-שיעים, התפילות, וזיקת יהדות-אסלאם.</p>
