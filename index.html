@@ -31,6 +31,13 @@
   .card .go { margin-top:auto; font-size:.92rem; font-weight:600; color:var(--accent); }
   .card.soon { opacity:.72; }
   .card.soon .go { color:var(--text-muted); }
+  .card.featured { grid-column:1 / -1; flex-direction:row; align-items:center; gap:22px; background:linear-gradient(135deg,#4A2C18,#6C4327); border-color:#4A2C18; box-shadow:0 6px 22px rgba(74,44,24,.28); }
+  .card.featured .icon { font-size:3rem; }
+  .card.featured h2, .card.featured p { color:#fff; }
+  .card.featured p { color:#EADFD0; }
+  .card.featured .go { color:#F3C969; }
+  .card.featured:hover { transform:translateY(-3px); box-shadow:0 10px 28px rgba(74,44,24,.36); }
+  @media (max-width:560px){ .card.featured { flex-direction:column; align-items:flex-start; } }
   footer { text-align:center; margin-top:48px; padding-top:18px; border-top:1px solid var(--border-soft); font-size:.9rem; color:var(--text-muted); }
   .logo { display:block; margin:0 auto 8px; border-radius:28px; }
   details.card { cursor:default; }
@@ -54,6 +61,11 @@
     <p class="tagline">חז"ל קראו ל"איש שהכל בו" — איש אשכולות. כאן מתכנסים, כמו אשכול ענבים, כמה עולמות עיסוק שונים: הוראת תנ"ך, טיולים, מתכונים, ועוד — כל אחד אתר בפני עצמו, וכולם יחד תחת קורת גג אחת.</p>
   </header>
   <div class="grid">
+    <a class="card featured" href="molecule/">
+      <span class="icon">🪐</span><h2>מולקולת הפורטל</h2>
+      <p>מפה תלת־ממדית של כל האשכולות והקשרים ביניהם.</p>
+      <span class="go">כניסה למפה ←</span>
+    </a>
     <a class="card" href="https://sites.google.com/site/yoyafe/home" target="_blank" rel="noopener">
       <span class="icon">📖</span><h2>כיתתנך</h2>
       <p>אתר הוראת התנ"ך — נביאים ראשונים, בקיאות, יחידות לימוד ועוד.</p>
@@ -89,11 +101,6 @@
       <span class="icon">📜</span><h2>נשים נכריות בעזרא ונחמיה</h2>
       <p>גישת המחקר לפרשת גירוש הנשים הנכריות בימי שיבת ציון.</p>
       <span class="go">כניסה לדף ←</span>
-    </a>
-    <a class="card" href="molecule/">
-      <span class="icon">🪐</span><h2>מולקולת הפורטל</h2>
-      <p>מפה תלת־ממדית של כל האשכולות והקשרים ביניהם.</p>
-      <span class="go">כניסה למפה ←</span>
     </a>
     <a class="card" href="yafe-library/">
       <img class="icon-img" src="icons/yafe-library.png" alt="יפה – הוצאה לאור"><h2>יפה – הוצאה לאור</h2>
