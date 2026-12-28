@@ -17,6 +17,7 @@
     <div class="view-switch" id="view-switch" role="tablist">
       <button class="vs-btn active" id="btn-molecule" data-view="molecule" role="tab" aria-selected="true">מולקולה</button>
       <button class="vs-btn" id="btn-list" data-view="list" role="tab" aria-selected="false">אינדקס א-ב</button>
+      <button class="vs-btn" id="btn-categories" data-view="categories" role="tab" aria-selected="false">קטגוריות</button>
     </div>
   </header>
 
@@ -45,9 +46,18 @@
     </div>
   </section>
 
+  <!-- ===== view: categories ===== -->
+  <section id="view-categories" class="view">
+    <div class="list-wrap">
+      <input id="cat-filter" class="list-filter" type="search" placeholder="חיפוש נושא…" autocomplete="off">
+      <div id="cat-body" class="list-body"></div>
+    </div>
+  </section>
+
   <script src="./js/logos.js"></script>
   <script type="module" src="./js/bundle.js"></script>
   <script src="./js/transport.js"></script>
+  <script src="./js/categories.js"></script>
 <script>
   // nodes without a page yet: the button does nothing instead of opening a copy of this one
   document.addEventListener('click', e => { if (e.target.closest('a[href="#"]')) e.preventDefault(); });
