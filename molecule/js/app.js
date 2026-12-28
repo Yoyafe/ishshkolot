@@ -11,6 +11,7 @@ const COLORS = {
   genealogy:        { core: '#f0d9a6', glow: '#d2a953' },
   'east-side':      { core: '#ffcf8a', glow: '#e08a2e' },
   'ezra-nashim':    { core: '#e8c9a0', glow: '#b9825a' },
+  drawing:          { core: '#e0a85c', glow: '#c9862e' },
 };
 const PARENT_OF_MOON_GROUP = {
   'moon-kitatanach': 'kitatanach',

@@ -1,0 +1,2756 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="kiln">
+  <title>מחברת שדה: צבע, אור ורישום עירוני</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/logo.svg">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Rubik:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Kiln palette: warm unbleached linen sketchbook paper & sumi ink */
+      --background: #f4f1ea;
+      --surface-container-low: #ebe6db;
+      --surface-container: #e3ddd0;
+      --surface-container-high: #d9d1c2;
+
+      /* Ink */
+      --on-surface: #1c1b18;
+      --on-surface-variant: #5e5a51;
+
+      /* Rules */
+      --outline: #1c1b18;
+      --outline-variant: #d2cbbd;
+
+      /* Accents */
+      --primary: #1c1b18;
+      --on-primary: #f4f1ea;
+      --primary-container: #ebe6db;
+      --on-primary-container: #1c1b18;
+      --secondary: #4a5d46;
+      --tertiary: #9e3b2b;
+      --error: #9e2a22;
+      --on-error: #f4f1ea;
+
+      /* Data series */
+      --data-1: #4a5d46;
+      --data-2: #9e3b2b;
+      --data-3: #1c1b18;
+      --data-4: #8a6f48;
+      --data-context: #c7bfb0;
+
+      /* 2. User-requested font: Rubik (+ IBM Plex Mono for numeric/scientific units) */
+      --font-headline: 'Rubik', sans-serif;
+      --font-body: 'Rubik', sans-serif;
+      --font-label: 'Rubik', sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.125rem;
+
+      /* Style effects */
+      --rule-sumi-left: 2px solid var(--outline);
+      --rule-sumi: 1px solid var(--outline);
+      --rule-linen: 1px solid var(--outline-variant);
+
+      /* 3. Shared semantic, focus, type scale, spacing & motion tokens */
+      --positive: #3b6340;
+      --warning: #9c6b21;
+      --focus: #9e3b2b;
+
+      --display-size: clamp(2.15rem, 1.35rem + 3vw, 3.65rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.25rem);
+      --subhead-size: clamp(1.15rem, 1.02rem + 0.5vw, 1.4rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.85rem);
+
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+
+      /* 4. Named Urban Sketching pigment & light tokens (no inline hex in body) */
+      --pigment-paper-light: #faf7f0;
+      --pigment-ochre: #d69f3a;
+      --pigment-ochre-wash: #e8c97a;
+      --pigment-sienna: #b6532c;
+      --pigment-umber: #5c4332;
+      --pigment-cobalt: #2d5c9a;
+      --pigment-ultramarine: #2e437f;
+      --pigment-sky: #9ab9d1;
+      --pigment-sky-pale: #cfe0eb;
+      --pigment-cadmium-yellow: #e5c12b;
+      --pigment-cadmium-red: #c9332b;
+      --pigment-alizarin: #9c2442;
+      --pigment-cyan: #1886a8;
+      --pigment-magenta: #b8296e;
+      --pigment-orange: #db6c28;
+      --pigment-green: #387d4b;
+      --pigment-olive: #6c7c48;
+      --pigment-violet: #684682;
+      --pigment-shadow-cool: #687b92;
+      --pigment-shadow-warm: #7a6254;
+      --pigment-grey-neutral: #8c8982;
+      --pigment-golden-light: #f2be68;
+      --pigment-blue-light: #2b59a8;
+      --pigment-mud: #5f584d;
+
+      /* 5. Per-chapter accent colors (tab bar + chapter badges) */
+      --ch-1: #9e3b2b;
+      --ch-2: #8a6f48;
+      --ch-3: #2d5c9a;
+      --ch-4: #684682;
+      --ch-5: #4a5d46;
+      --ch-6: #b6532c;
+      --ch-7: #5e5a51;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography helpers (strictly letter-spacing: 0 on Hebrew text) */
+    h1, h2, h3, h4, p, ul, ol, figure { margin: 0; }
+
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 1.12;
+      letter-spacing: 0;
+      color: var(--on-surface);
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.2;
+      letter-spacing: 0;
+      color: var(--on-surface);
+    }
+
+    .subhead-moss {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      line-height: 1.4;
+      color: var(--secondary);
+      margin-top: var(--space-sm);
+      max-width: 60ch;
+    }
+
+    .prose {
+      max-width: 65ch;
+      color: var(--on-surface);
+    }
+
+    .prose-muted {
+      max-width: 65ch;
+      color: var(--on-surface-variant);
+      font-size: 0.95rem;
+    }
+
+    .kicker {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      letter-spacing: 0;
+      margin-bottom: var(--space-xs);
+    }
+
+    .mono-latin {
+      font-family: var(--font-mono);
+      direction: ltr;
+      unicode-bidi: isolate;
+      letter-spacing: 0.04em;
+      font-size: 0.85em;
+    }
+
+    /* Header & Kiln vertical seal stamp */
+    .hero-header {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-lg);
+      align-items: start;
+      padding-bottom: var(--space-lg);
+      border-bottom: var(--rule-sumi);
+    }
+
+    .brand-mark {
+      display: grid;
+      justify-items: center;
+      gap: var(--space-xs);
+    }
+
+    .brand-logo {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: var(--rule-sumi);
+      background: var(--pigment-paper-light);
+      display: block;
+    }
+
+    .seal-stamp {
+      border: 1px solid var(--tertiary);
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      letter-spacing: 0;
+      padding: var(--space-sm) var(--space-xs);
+      writing-mode: vertical-rl;
+      text-align: center;
+      background: var(--pigment-paper-light);
+      user-select: none;
+    }
+
+    /* --- Chapter tab bar (replaces the old scroll-to-anchor nav) --- */
+    .tab-bar-shell {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: var(--background);
+      padding-top: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      margin-top: calc(var(--space-sm) * -1);
+    }
+
+    .chapter-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .nav-pill {
+      --ch-color: var(--on-surface);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: var(--rule-linen);
+      border-bottom: 3px solid transparent;
+      border-radius: var(--rounded) var(--rounded) 0 0;
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: var(--label-size);
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+    .nav-pill .nav-icon {
+      width: 16px;
+      height: 16px;
+      flex: none;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      opacity: 0.75;
+    }
+    .nav-pill:hover {
+      background: var(--surface-container-high);
+    }
+    .nav-pill.is-active {
+      background: var(--surface-container-high);
+      border-color: var(--outline-variant);
+      border-bottom-color: var(--ch-color);
+      color: var(--ch-color);
+      font-weight: 700;
+    }
+    .nav-pill.is-active .nav-icon { opacity: 1; }
+
+    .chapter-progress {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .chapter-progress .dots {
+      display: flex;
+      gap: 5px;
+    }
+    .chapter-progress .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--outline-variant);
+      transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+    .chapter-progress .dot.is-active {
+      background: var(--tertiary);
+      transform: scale(1.35);
+    }
+
+    /* Section & Divider rhythm */
+    .chapter-section {
+      display: none;
+      gap: var(--space-lg);
+    }
+    .chapter-section.is-active {
+      display: grid;
+      animation: chapterIn var(--dur-long) var(--ease-out);
+    }
+    @keyframes chapterIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-head {
+      display: grid;
+      gap: var(--space-xs);
+      padding-inline-start: var(--space-md);
+      border-inline-start: 3px solid var(--ch-accent, var(--tertiary));
+    }
+
+    .chapter-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ch-accent, var(--tertiary));
+      letter-spacing: 0.02em;
+    }
+    .chapter-badge .dash { opacity: 0.45; }
+
+    /* Kiln Washi-stone cards with RTL inline-start 2px sumi spine */
+    .washi-card {
+      background: var(--surface-container-low);
+      border-inline-start: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+
+    .washi-card.accent-cinnabar {
+      border-inline-start: 2px solid var(--tertiary);
+    }
+
+    .washi-card.accent-moss {
+      border-inline-start: 2px solid var(--secondary);
+    }
+
+    .washi-value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.35rem, 1.1rem + 0.9vw, 1.9rem);
+      color: var(--on-surface);
+      line-height: 1.2;
+    }
+
+    .washi-note {
+      color: var(--secondary);
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    /* Asymmetric split layout for text + interactive studio */
+    .studio-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .studio-split.reverse {
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.25fr);
+    }
+
+    /* Sketchbook Frame & Illustrations */
+    .sketch-plate {
+      background: var(--pigment-paper-light);
+      border: var(--rule-sumi);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .sketch-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      border: var(--rule-linen);
+      background: var(--pigment-paper-light);
+    }
+
+    figcaption {
+      border-top: var(--rule-sumi);
+      padding-top: var(--space-sm);
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+      display: grid;
+      gap: var(--space-xs);
+    }
+    figcaption .cap-title {
+      font-weight: 600;
+      color: var(--on-surface);
+      font-size: var(--label-size);
+    }
+
+    /* Buttons & Interactive Controls */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--rule-sumi);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--tertiary);
+      border-color: var(--tertiary);
+      color: var(--on-primary);
+    }
+
+    .btn.is-active {
+      background: var(--secondary);
+      border-color: var(--secondary);
+      color: var(--on-primary);
+    }
+
+    .btn-cinnabar.is-active {
+      background: var(--tertiary);
+      border-color: var(--tertiary);
+      color: var(--on-primary);
+    }
+
+    /* Animated Canvas Player */
+    .player-shell {
+      background: var(--surface-container-low);
+      border: var(--rule-sumi);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .canvas-stage {
+      position: relative;
+      background: var(--pigment-paper-light);
+      border: var(--rule-linen);
+      width: 100%;
+      min-height: 400px;
+    }
+
+    .canvas-stage canvas {
+      width: 100%;
+      height: 400px;
+      display: block;
+    }
+
+    .player-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      justify-content: space-between;
+      padding-top: var(--space-xs);
+      border-top: var(--rule-linen);
+    }
+
+    .step-dots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .step-btn {
+      min-height: 44px;
+      min-width: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      background: var(--pigment-paper-light);
+      color: var(--on-surface);
+      font-weight: 500;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .step-btn:hover {
+      background: var(--surface-container-high);
+    }
+    .step-btn.is-active {
+      background: var(--on-surface);
+      color: var(--on-primary);
+      border-color: var(--on-surface);
+    }
+
+    .narration-strip {
+      background: var(--pigment-paper-light);
+      border-inline-start: 3px solid var(--tertiary);
+      padding: var(--space-sm) var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Inputs & Form controls */
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .text-input, .select-input {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: var(--rule-sumi);
+      border-radius: var(--rounded);
+      background: var(--pigment-paper-light);
+      color: var(--on-surface);
+      width: 100%;
+    }
+    .select-input {
+      padding-inline-end: var(--space-xl);
+    }
+
+    .input-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+
+    .range-control {
+      width: 100%;
+      accent-color: var(--tertiary);
+      min-height: 44px;
+      cursor: pointer;
+    }
+
+    /* Tips Interactive Explorer & Checklist */
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .tip-card {
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-inline-start: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+
+    .tip-card.is-done {
+      background: var(--surface-container);
+      border-inline-start-color: var(--positive);
+    }
+
+    .tip-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .tip-num {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: var(--tertiary);
+      background: var(--pigment-paper-light);
+      border: var(--rule-linen);
+      padding: 2px 8px;
+      direction: ltr;
+    }
+
+    .tip-tag {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--secondary);
+    }
+
+    .tip-check-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      background: var(--pigment-paper-light);
+      color: var(--on-surface);
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      margin-top: var(--space-xs);
+      justify-self: start;
+    }
+    .tip-check-btn:hover {
+      border-color: var(--outline);
+    }
+    .tip-card.is-done .tip-check-btn {
+      background: var(--positive);
+      border-color: var(--positive);
+      color: var(--on-primary);
+    }
+
+    /* Mixing Swatches & 60-30-10 Bar */
+    .swatch-pair {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+      align-items: stretch;
+    }
+
+    .swatch-box {
+      border: var(--rule-sumi);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      background: var(--pigment-paper-light);
+      display: grid;
+      gap: var(--space-xs);
+      text-align: center;
+    }
+
+    .swatch-color {
+      height: 64px;
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+    }
+
+    .ratio-bar {
+      display: flex;
+      height: 36px;
+      width: 100%;
+      border: var(--rule-sumi);
+      overflow: hidden;
+      border-radius: var(--rounded);
+    }
+    .ratio-seg {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 600;
+      transition: width var(--dur-short) var(--ease-in-out), background-color var(--dur-short) var(--ease-in-out);
+    }
+
+    /* Table — Kiln rules: top/bottom sumi on header, horizontal linen only */
+    .table-wrap {
+      overflow-x: auto;
+      width: 100%;
+    }
+    table.kiln-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: right;
+      font-size: 0.94rem;
+    }
+    .kiln-table thead th {
+      border-top: var(--rule-sumi);
+      border-bottom: var(--rule-sumi);
+      padding: var(--space-sm) var(--space-md);
+      font-weight: 600;
+      color: var(--on-surface);
+      background: var(--surface-container-low);
+      white-space: nowrap;
+    }
+    .kiln-table tbody td {
+      border-bottom: var(--rule-linen);
+      padding: var(--space-sm) var(--space-md);
+      vertical-align: top;
+      color: var(--on-surface);
+    }
+
+    /* Collapsible details */
+    details.studio-drawer {
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-inline-start: var(--rule-sumi-left);
+      padding: var(--space-sm) var(--space-md);
+    }
+    details.studio-drawer summary {
+      cursor: pointer;
+      font-weight: 600;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--on-surface);
+    }
+    details.studio-drawer[open] summary {
+      margin-bottom: var(--space-sm);
+      border-bottom: var(--rule-linen);
+      padding-bottom: var(--space-xs);
+    }
+
+    /* Glossary chapter cards */
+    .glossary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .glossary-card {
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+    .glossary-term {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.02rem;
+      color: var(--on-surface);
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-xs);
+      flex-wrap: wrap;
+    }
+
+    /* Status & inline messages */
+    .status-note {
+      font-size: 0.88rem;
+      color: var(--secondary);
+      font-weight: 500;
+      min-height: 1.4em;
+    }
+    .status-note.is-warning {
+      color: var(--warning);
+    }
+    .status-note.is-error {
+      color: var(--error);
+    }
+
+    /* Footer */
+    .sources-footer {
+      border-top: var(--rule-sumi);
+      padding-top: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      color: var(--on-surface-variant);
+      font-size: 0.88rem;
+    }
+
+    /* Responsive breakpoints */
+    @media (max-width: 860px) {
+      .studio-split,
+      .studio-split.reverse {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-sm) var(--space-2xl);
+        gap: var(--space-lg);
+      }
+      .hero-header {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .brand-mark {
+        justify-items: start;
+        grid-auto-flow: column;
+        align-items: center;
+      }
+      .seal-stamp {
+        writing-mode: horizontal-tb;
+        justify-self: start;
+        padding: var(--space-xs) var(--space-sm);
+      }
+      .input-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .swatch-pair {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .canvas-stage {
+        min-height: 300px;
+      }
+      .canvas-stage canvas {
+        height: 300px;
+      }
+      .nav-pill span.nav-label { display: none; }
+      .nav-pill { padding: var(--space-xs) var(--space-sm); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- HEADER -->
+    <header class="hero-header">
+      <div>
+        <div class="kicker">מדריך שדה אינטראקטיבי · תורת הצבע, תפיסה חזותית ואורבן סקטצ'ינג</div>
+        <h1 class="display">מחברת שדה: צבע, אור ורישום עירוני</h1>
+        <p class="subhead-moss">
+          למה ציורים נהיים "בוציים", מדוע ערכי בהירות חשובים יותר מהצבע עצמו, ואיך בונים סקיצת רחוב חיה ומוארת — משלב הקו הראשוני ועד להברקה האחרונה.
+        </p>
+      </div>
+      <div class="brand-mark">
+        <img class="brand-logo" src="./assets/logo.svg" alt="סמל מחברת השדה: מכחול וטיפת צבע" width="52" height="52">
+        <div class="seal-stamp" aria-label="חותמת מחברת השדה">מחברת שדה · אורבן סקטצ'ינג</div>
+      </div>
+    </header>
+
+    <!-- TAB BAR (7 chapters, one visible at a time) -->
+    <div class="tab-bar-shell">
+      <nav class="chapter-nav" aria-label="ניווט בין פרקי המדריך" role="tablist" id="chapter-tabs"></nav>
+      <div class="chapter-progress">
+        <span id="chapter-progress-label">פרק 1 מתוך 7</span>
+        <span class="dots" id="chapter-dots"></span>
+      </div>
+    </div>
+
+    <!-- HERO PANORAMIC URBAN SKETCHING SVG -->
+    <section id="sec-intro" class="chapter-section" style="--ch-accent: var(--ch-1);" role="tabpanel">
+      <div class="chapter-badge"><span>פרק 01</span><span class="dash">/</span><span>פתיחה ומיקוד</span></div>
+      <div class="studio-split">
+        <figure class="sketch-plate">
+          <svg class="sketch-svg" viewBox="0 0 760 440" role="img" aria-label="איור אורבן סקטצ'ינג של סמטת בית קפה בשעת הזהב עם הדגשת אור, צל קר ונקודת מיקוד">
+            <defs>
+              <linearGradient id="skyWash" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="var(--pigment-sky)" stop-opacity="0.55" />
+                <stop offset="100%" stop-color="var(--pigment-golden-light)" stop-opacity="0.32" />
+              </linearGradient>
+              <linearGradient id="goldWallWash" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="var(--pigment-golden-light)" stop-opacity="0.72" />
+                <stop offset="100%" stop-color="var(--pigment-ochre-wash)" stop-opacity="0.52" />
+              </linearGradient>
+              <linearGradient id="coolShadowWash" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="var(--pigment-shadow-cool)" stop-opacity="0.48" />
+                <stop offset="100%" stop-color="var(--pigment-ultramarine)" stop-opacity="0.28" />
+              </linearGradient>
+            </defs>
+
+            <rect x="0" y="0" width="760" height="440" fill="var(--pigment-paper-light)" />
+            <path d="M22,26 Q220,18 410,24 T736,22 L732,414 Q490,420 260,415 T24,418 Z"
+                  fill="url(#skyWash)" stroke="none" />
+
+            <polygon points="465,68 722,52 722,345 465,332" fill="url(#goldWallWash)" />
+            <polygon points="465,68 585,38 722,52 722,68" fill="var(--pigment-sienna)" fill-opacity="0.42" />
+
+            <polygon points="36,84 285,112 285,335 36,356" fill="url(#coolShadowWash)" />
+            <polygon points="36,84 165,58 285,112" fill="var(--pigment-shadow-cool)" fill-opacity="0.55" />
+
+            <polygon points="285,165 465,165 465,332 285,332" fill="var(--pigment-ochre-wash)" fill-opacity="0.32" />
+            <polygon points="36,356 285,332 465,332 722,345 735,416 25,416" fill="var(--pigment-ochre-wash)" fill-opacity="0.38" />
+
+            <polygon points="36,356 285,332 510,368 415,415 25,415" fill="var(--pigment-shadow-cool)" fill-opacity="0.44" />
+
+            <path d="M312,326 C305,250 315,170 330,115 C346,170 354,248 345,326 Z"
+                  fill="var(--pigment-green)" fill-opacity="0.58" />
+            <path d="M326,326 C322,250 326,180 332,124 C338,180 342,248 338,326 Z"
+                  fill="var(--pigment-olive)" fill-opacity="0.55" />
+
+            <polygon points="482,228 652,216 668,258 468,266" fill="var(--pigment-cadmium-red)" fill-opacity="0.72" />
+            <circle cx="545" cy="322" r="22" fill="var(--pigment-ochre)" fill-opacity="0.65" />
+            <rect x="536" y="302" width="12" height="11" rx="2" fill="var(--pigment-paper-light)" />
+
+            <g fill="none" stroke="var(--on-surface)" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M465,334 L465,68 L722,52 L722,348" stroke-width="2" />
+              <path d="M463,69 L586,38 L724,52" stroke-width="1.6" />
+              <path d="M36,356 L36,84 L285,112 L285,332" stroke-width="2" />
+              <path d="M34,85 L164,58 L286,112" stroke-width="1.5" />
+
+              <path d="M510,192 L510,118 Q536,98 562,118 L562,190" stroke-width="1.6" />
+              <path d="M608,188 L608,112 Q634,92 660,112 L660,186" stroke-width="1.6" />
+              <path d="M500,334 L500,262 Q550,238 602,262 L602,338" stroke-width="1.9" />
+              <path d="M482,228 L652,216 L668,258 L468,266 Z" stroke-width="1.8" />
+              <path d="M518,226 L512,264 M558,223 L556,262 M598,220 L602,260 M632,218 L640,258" stroke-width="1" />
+
+              <path d="M88,195 L88,136 L138,142 L138,200 Z" stroke-width="1.5" />
+              <path d="M182,208 L182,150 L226,156 L226,212 Z" stroke-width="1.5" />
+              <path d="M46,120 L76,124 M46,132 L72,135 M46,144 L68,147 M46,255 L110,252 M46,268 L98,265" stroke-width="0.9" opacity="0.65" />
+
+              <path d="M285,332 L465,332 M338,332 L338,236 Q374,205 412,236 L412,332" stroke-width="1.5" />
+              <path d="M285,180 Q375,168 465,172" stroke-width="1.1" stroke-dasharray="5 3" />
+
+              <ellipse cx="546" cy="316" rx="26" ry="7" stroke-width="1.8" />
+              <path d="M546,323 L546,368 M532,370 L560,368" stroke-width="1.8" />
+              <path d="M582,308 L594,308 L590,365 M575,336 L598,336" stroke-width="1.5" />
+              <circle cx="595" cy="282" r="9" stroke-width="1.6" />
+              <path d="M592,292 C580,304 574,326 576,338 M590,304 L564,312" stroke-width="1.6" />
+
+              <path d="M314,326 C308,248 316,174 330,114 C344,174 352,250 344,326" stroke-width="1.5" />
+              <path d="M36,102 Q250,152 465,86" stroke-width="0.9" />
+            </g>
+
+            <g font-family="Rubik, sans-serif" font-size="13" font-weight="600" direction="rtl" unicode-bidi="plaintext">
+              <line x1="634" y1="92" x2="608" y2="34" stroke="var(--on-surface)" stroke-width="1.2" />
+              <circle cx="634" cy="92" r="3" fill="var(--tertiary)" />
+              <rect x="444" y="10" width="212" height="26" rx="3" fill="var(--pigment-paper-light)" stroke="var(--on-surface)" stroke-width="1.2" />
+              <text x="550" y="27" text-anchor="middle" fill="var(--on-surface)">בניין לבן בשעת הזהב: חום זהוב</text>
+
+              <line x1="158" y1="295" x2="178" y2="380" stroke="var(--on-surface)" stroke-width="1.2" />
+              <circle cx="158" cy="295" r="3" fill="var(--pigment-cobalt)" />
+              <rect x="46" y="382" width="228" height="26" rx="3" fill="var(--pigment-paper-light)" stroke="var(--on-surface)" stroke-width="1.2" />
+              <text x="160" y="399" text-anchor="middle" fill="var(--on-surface)">צל קר: כחול־אפור, לא שחור שטוח</text>
+
+              <line x1="556" y1="248" x2="556" y2="394" stroke="var(--tertiary)" stroke-width="1.4" />
+              <circle cx="556" cy="248" r="4" fill="var(--tertiary)" />
+              <rect x="436" y="394" width="242" height="26" rx="3" fill="var(--tertiary)" />
+              <text x="557" y="411" text-anchor="middle" fill="var(--on-primary)">נקודת מיקוד: ניגוד חד ב־10% צבע חם</text>
+
+              <line x1="330" y1="165" x2="225" y2="52" stroke="var(--secondary)" stroke-width="1.2" />
+              <circle cx="330" cy="165" r="3" fill="var(--secondary)" />
+              <rect x="92" y="26" width="232" height="26" rx="3" fill="var(--pigment-paper-light)" stroke="var(--secondary)" stroke-width="1.2" />
+              <text x="208" y="43" text-anchor="middle" fill="var(--secondary)">משיכות כלליות לפני פרטי עט דקים</text>
+            </g>
+          </svg>
+          <figcaption>
+            <span class="cap-title">איור 1 · קריאת שטח באורבן סקטצ'ינג</span>
+            <span>הסוד של סקיצה עירונית משכנעת אינו מספר הפרטים באבן, אלא ההפרדה המודעת בין גוון האור החם, הצל הקר, ונקודת מיקוד ברורה אחת.</span>
+          </figcaption>
+        </figure>
+
+        <div style="display: grid; gap: var(--space-lg); align-content: start;">
+          <div class="washi-card accent-cinnabar">
+            <div class="kicker">עיקרון מפתח · תמרה ברלין ונירית סגל</div>
+            <div class="washi-value">משפט מיקוד אחד בקול רם</div>
+            <p class="prose">
+              כשמציירים מהתבוננות בחוץ, הרחוב מוצף בפרטים יפים שקשה לבחור מתוכם. אמירה מפורשת של משפט אחד לפני הנחת המכחול מגדירה מהו העניין המרכזי — וכל מה שאינו שייך אליו נשאר מחוץ לדף.
+            </p>
+          </div>
+
+          <div class="washi-card">
+            <div class="kicker">מעבדת משפט המיקוד</div>
+            <div class="btn-row" role="group" aria-label="בחירת משפט מיקוד לדוגמה">
+              <button type="button" class="btn is-active" onclick="selectFocusPreset(0, this)">הר שמצל על בית</button>
+              <button type="button" class="btn" onclick="selectFocusPreset(1, this)">אישה בבית קפה</button>
+              <button type="button" class="btn" onclick="selectFocusPreset(2, this)">קערת תותים בין ערביים</button>
+            </div>
+            <div id="focus-preset-output" class="narration-strip">
+              <strong id="focus-sentence-display">"עכשיו אני מציירת הר שמצל על בית"</strong>
+              <span id="focus-guidance-display" class="prose-muted">
+                מה נשאר בפנים: מסת ההר הכהה, צל קריר על הגג, וקו האור המפריד. מה נשאר בחוץ: שלטים מיותרים, עמודי תאורה ופרטי חלונות רחוקים.
+              </span>
+            </div>
+            <div class="field-group">
+              <label for="custom-focus-input" class="field-label">כתבו משפט מיקוד משלכם לציור הבא (נשמר במחברת):</label>
+              <div class="input-row">
+                <input id="custom-focus-input" class="text-input" type="text" placeholder="למשל: עכשיו אני מציירת דלת כחולה בצל עמוק">
+                <button type="button" class="btn btn-primary" onclick="saveCustomFocus()">שמירת מיקוד</button>
+              </div>
+              <div id="focus-save-status" class="status-note" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: ANIMATED VIDEO-LIKE DEMONSTRATION -->
+    <section id="sec-animation" class="chapter-section" style="--ch-accent: var(--ch-2);" role="tabpanel">
+      <div class="section-head">
+        <div class="chapter-badge"><span>פרק 02</span><span class="dash">/</span><span>סרטון הדגמה: מהדף הלבן לציור</span></div>
+        <h2 class="section-title">מכללי לפרטים: מהדף הלבן אל סקיצת רחוב שלמה</h2>
+        <p class="prose">
+          "כדאי לבנות ציור מכללי לפרטים, כמו פירמידה" (טיפ 9). הריצו את ההדגמה המונפשת כדי לצפות בחמשת השלבים מציור לציור, והחליפו בין שיטת <strong>האקוורל (בהיר אל כהה)</strong> לשיטת <strong>הגואש והשמן (כהה ובינוני אל בהיר בסוף)</strong>.
+        </p>
+      </div>
+
+      <div class="player-shell">
+        <div class="player-bar">
+          <div class="btn-row">
+            <button type="button" id="anim-play-btn" class="btn btn-primary" onclick="toggleAnimationPlay()">הפעל סרטון הדגמה</button>
+            <button type="button" class="btn" onclick="stepAnimation(-1)">שלב קודם</button>
+            <button type="button" class="btn" onclick="stepAnimation(1)">שלב הבא</button>
+            <button type="button" class="btn" onclick="resetAnimation()">התחל מחדש</button>
+          </div>
+          <div class="btn-row" role="group" aria-label="בחירת מדיום להדגמת סדר השכבות">
+            <button type="button" id="mode-wc-btn" class="btn btn-cinnabar is-active" onclick="setAnimMedium('watercolor')">שיטת אקוורל: בהיר ← כהה</button>
+            <button type="button" id="mode-go-btn" class="btn btn-cinnabar" onclick="setAnimMedium('gouache')">שיטת גואש ושמן: כהה ← בהיר</button>
+          </div>
+        </div>
+
+        <div class="canvas-stage">
+          <canvas id="sketch-anim-canvas" aria-label="אנימציה של בניית סקיצה עירונית בחמישה שלבים"></canvas>
+        </div>
+
+        <div class="step-dots" role="tablist" aria-label="שלבי הסרטון המונפש">
+          <button type="button" class="step-btn is-active" data-step="0" onclick="jumpAnimStep(0)">1. סקיצה מקדימה</button>
+          <button type="button" class="step-btn" data-step="1" onclick="jumpAnimStep(1)">2. אנדרפיינטינג</button>
+          <button type="button" class="step-btn" data-step="2" onclick="jumpAnimStep(2)">3. בניית גוונים</button>
+          <button type="button" class="step-btn" data-step="3" onclick="jumpAnimStep(3)">4. דיו ונקודת מיקוד</button>
+          <button type="button" class="step-btn" data-step="4" onclick="jumpAnimStep(4)">5. פרטים והברקות</button>
+        </div>
+
+        <div class="narration-strip" aria-live="polite">
+          <strong id="anim-step-title">שלב 1 מתוך 5 — רישום מקדים (<span class="mono-latin">Thumbnail Sketch</span>)</strong>
+          <span id="anim-step-desc">לפני שנוגעים בצבע, רישום קטן של 3 דקות מסדר את הקומפוזיציה ואת חלוקת הבהיר והכהה ומונע תקלות בהמשך.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: PHYSICS OF COLOR, SPECTRUM & COLOR CONSTANCY -->
+    <section id="sec-physics" class="chapter-section" style="--ch-accent: var(--ch-3);" role="tabpanel">
+      <div class="section-head">
+        <div class="chapter-badge"><span>פרק 03</span><span class="dash">/</span><span>פיזיקה ותפיסת אור</span></div>
+        <h2 class="section-title">צבע אינו נמצא בתוך השפופרת — הוא נוצר במפגש שבין האור, המשטח והמוח</h2>
+        <p class="prose">
+          פיגמנטים אינם מייצרים אור אלא מסננים אותו: משטח צבוע בולע חלק מאורכי הגל של הספקטרום הנראה (380–740 ננומטר) ומחזיר רק את השאר. העין האנושית מתרגמת את הגירוי לשלושה סוגי מדוכים (<span class="mono-latin">S / M / L</span>) ולשלושה ערוצים מנוגדים במוח — אדום–ירוק, כחול–צהוב ושחור–לבן — המאפשרים להבחין בכ־10 מיליון גוונים.
+        </p>
+      </div>
+
+      <div class="studio-split">
+        <div class="sketch-plate">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+            <strong>סימולטור אור חוזר: איך תאורת הסביבה משנה פיגמנטים</strong>
+            <div class="btn-row" role="group" aria-label="בחירת תאורה">
+              <button type="button" class="btn is-active" onclick="setLightingScene('daylight', this)">אור יום לבן</button>
+              <button type="button" class="btn" onclick="setLightingScene('golden', this)">שעת הזהב (חם)</button>
+              <button type="button" class="btn" onclick="setLightingScene('blue', this)">תאורה כחולה</button>
+            </div>
+          </div>
+
+          <svg id="lighting-svg" class="sketch-svg" viewBox="0 0 600 310" role="img" aria-label="הדגמת החזרת אור מפיגמנט אדום, אוכרה צהובה, כחול וקיר לבן בתנאי תאורה שונים">
+            <defs>
+              <linearGradient id="visibleSpectrum" x1="1" y1="0" x2="0" y2="0">
+                <stop offset="0%" stop-color="var(--pigment-violet)" />
+                <stop offset="22%" stop-color="var(--pigment-cobalt)" />
+                <stop offset="44%" stop-color="var(--pigment-green)" />
+                <stop offset="62%" stop-color="var(--pigment-cadmium-yellow)" />
+                <stop offset="80%" stop-color="var(--pigment-orange)" />
+                <stop offset="100%" stop-color="var(--pigment-cadmium-red)" />
+              </linearGradient>
+            </defs>
+
+            <rect x="0" y="0" width="600" height="310" fill="var(--pigment-paper-light)" />
+            <rect x="30" y="16" width="540" height="18" rx="2" fill="url(#visibleSpectrum)" stroke="var(--on-surface)" stroke-width="1" />
+            <g font-family="Rubik, sans-serif" font-size="11" font-weight="500" direction="rtl" unicode-bidi="plaintext">
+              <text x="565" y="48" text-anchor="start" fill="var(--on-surface-variant)">סגול 400–450 נ״מ</text>
+              <text x="300" y="48" text-anchor="middle" fill="var(--on-surface-variant)">ירוק–צהוב 490–590 נ״מ</text>
+              <text x="35" y="48" text-anchor="end" fill="var(--on-surface-variant)">אדום 630–700 נ״מ</text>
+            </g>
+
+            <rect id="light-ambient-bg" x="30" y="64" width="540" height="224" fill="var(--pigment-paper-light)" stroke="var(--on-surface)" stroke-width="1.5" />
+
+            <g id="swatch-white-wall">
+              <rect x="442" y="88" width="110" height="135" fill="var(--pigment-paper-light)" stroke="var(--on-surface)" stroke-width="1.5" />
+              <path d="M460,120 L534,120 M460,145 L534,145" stroke="var(--on-surface)" stroke-width="1" opacity="0.35" />
+            </g>
+            <g id="swatch-red-paint">
+              <rect x="310" y="88" width="110" height="135" fill="var(--pigment-cadmium-red)" stroke="var(--on-surface)" stroke-width="1.5" />
+            </g>
+            <g id="swatch-ochre-paint">
+              <rect x="178" y="88" width="110" height="135" fill="var(--pigment-ochre)" stroke="var(--on-surface)" stroke-width="1.5" />
+            </g>
+            <g id="swatch-blue-paint">
+              <rect x="46" y="88" width="110" height="135" fill="var(--pigment-cobalt)" stroke="var(--on-surface)" stroke-width="1.5" />
+            </g>
+
+            <g font-family="Rubik, sans-serif" font-size="13" font-weight="600" direction="rtl" unicode-bidi="plaintext">
+              <text x="497" y="246" text-anchor="middle" fill="var(--on-surface)">קיר טיח לבן</text>
+              <text x="365" y="246" text-anchor="middle" fill="var(--on-surface)">צבע אדום</text>
+              <text x="233" y="246" text-anchor="middle" fill="var(--on-surface)">אוכרה צהובה</text>
+              <text x="101" y="246" text-anchor="middle" fill="var(--on-surface)">כחול קובלט</text>
+
+              <text id="light-note-white" x="497" y="268" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">מחזיר כל אורך גל</text>
+              <text id="light-note-red" x="365" y="268" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">מחזיר אדום בלבד</text>
+              <text id="light-note-ochre" x="233" y="268" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">מחזיר צהוב וכתום</text>
+              <text id="light-note-blue" x="101" y="268" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">מחזיר כחול</text>
+            </g>
+          </svg>
+          <p id="lighting-explanation" class="prose-muted">
+            באור יום מאוזן (לבן מלא), כל פיגמנט מחזיר את אורכי הגל האופייניים לו. עברו לתאורה כחולה או לשעת הזהב כדי לראות את הבליעה בפעולה.
+          </p>
+        </div>
+
+        <div class="sketch-plate">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+            <strong>אשליית קביעות הצבע (יחסיות בפלטה מצומצמת)</strong>
+            <button type="button" id="constancy-toggle-btn" class="btn" onclick="toggleConstancyBridge()">חשוף השוואה ישירה</button>
+          </div>
+          <p class="prose-muted">
+            בפלטה מצומצמת של אדום, צהוב, שחור ולבן — המוח משלים את הצבע החסר בגלגל: אפור ניטרלי נתפס פתאום ככחלחל קריר מול הסביבה החמה. שני הריבועים האפורים במרכז זהים לחלוטין.
+          </p>
+
+          <svg class="sketch-svg" viewBox="0 0 540 260" role="img" aria-label="אשליית קביעות צבע: אותו אפור ניטרלי נראה כחלחל על רקע חם וחמים על רקע קר">
+            <rect x="0" y="0" width="540" height="260" fill="var(--pigment-paper-light)" />
+            <rect x="282" y="20" width="236" height="190" fill="var(--pigment-sienna)" fill-opacity="0.88" stroke="var(--on-surface)" stroke-width="1.5" />
+            <path d="M282,155 L518,125 L518,210 L282,210 Z" fill="var(--pigment-ochre)" fill-opacity="0.72" />
+            <rect x="22" y="20" width="236" height="190" fill="var(--pigment-cobalt)" fill-opacity="0.82" stroke="var(--on-surface)" stroke-width="1.5" />
+            <path d="M22,155 L258,125 L258,210 L22,210 Z" fill="var(--pigment-green)" fill-opacity="0.58" />
+
+            <rect x="368" y="84" width="64" height="64" fill="var(--pigment-grey-neutral)" stroke="var(--on-surface)" stroke-width="1" />
+            <rect x="108" y="84" width="64" height="64" fill="var(--pigment-grey-neutral)" stroke="var(--on-surface)" stroke-width="1" />
+
+            <rect id="constancy-bridge" x="172" y="102" width="196" height="28" fill="var(--pigment-grey-neutral)" opacity="0" />
+
+            <g font-family="Rubik, sans-serif" font-size="13" font-weight="600" direction="rtl" unicode-bidi="plaintext">
+              <text x="400" y="236" text-anchor="middle" fill="var(--on-surface)">סביבה חמה: האפור נראה כחלחל</text>
+              <text x="140" y="236" text-anchor="middle" fill="var(--on-surface)">סביבה קרה: האפור נראה חמים</text>
+            </g>
+          </svg>
+          <div class="washi-card accent-moss">
+            <span class="washi-note">תובנה מטיפ 7 של תמרה</span>
+            <span>ציור מוצלח בנוי על <strong>היחסים בין הצבעים</strong>, לא על התאמה של גוון בודד מהשפופרת.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="washi-card">
+        <div class="kicker">תוספת: למה השמיים כחולים ולמה שעת הזהב אדמדמה</div>
+        <p class="prose-muted">
+          תופעת <strong>פיזור ריילי</strong> (<span class="mono-latin">Rayleigh scattering</span>) מפזרת אורכי גל קצרים (כחול־סגול) חזק יותר מאורכי גל ארוכים (אדום־כתום) כשהאור חוצה את האטמוספרה. בצהריים, כשהשמש גבוהה והאור חוצה שכבת אוויר דקה יחסית, הכחול המפוזר שולט בשמיים. לקראת שקיעה וזריחה האור חוצה מרחק אטמוספרי ארוך בהרבה — רוב הכחול מתפזר בדרך והחוצה, ומגיע אלינו בעיקר הצהוב-כתום-אדום ששרד. זו הסיבה הפיזיקלית לחום הזהוב שמככב בשעת הזהב שבאיור הפתיחה.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 4: COLOR WHEEL, CHROMA & CLEAN PALETTE LAB -->
+    <section id="sec-wheel" class="chapter-section" style="--ch-accent: var(--ch-4);" role="tabpanel">
+      <div class="section-head">
+        <div class="chapter-badge"><span>פרק 04</span><span class="dash">/</span><span>גלגל הצבעים והפלטה הנקייה</span></div>
+        <h2 class="section-title">למה הפלטה נהיית "בוצית", ואיך מערבבים צל חי בעזרת צבע משלים</h2>
+        <p class="prose">
+          גלגל הצבעים מארגן את צבעי היסוד, המשנה והשלישוניים (כמו אדום־כתום וכחול־ירוק). ככל שמתקרבים למרכז הגלגל הצבעים מתבהרים, וככל שמתרחקים מכרומה גבוהה ("צבעי קשת" נדירים בטבע) לכרומה בינונית ונמוכה — מתקבלים הגוונים האמינים שמרכיבים נופים ודיוקנאות.
+        </p>
+      </div>
+
+      <div class="studio-split reverse">
+        <div class="washi-card" style="gap: var(--space-md);">
+          <div class="kicker">מעבדת הפלטה הנקייה (טיפ 2 וערכי כרומה)</div>
+          <div class="btn-row" role="group" aria-label="בחירת מודל צבע">
+            <button type="button" id="wheel-ryb-btn" class="btn is-active" onclick="setWheelModel('ryb')">גלגל ציור מסורתי (<span class="mono-latin">RYB</span>)</button>
+            <button type="button" id="wheel-cmy-btn" class="btn" onclick="setWheelModel('cmyk')">גלגל מודרני (<span class="mono-latin">RGB / CMYK</span>)</button>
+          </div>
+
+          <div class="card-grid" style="gap: var(--space-sm);">
+            <div class="field-group">
+              <label for="pigment-a-select" class="field-label">פיגמנט ראשון (מהפלטה):</label>
+              <select id="pigment-a-select" class="select-input" onchange="updatePigmentMix()">
+                <option value="cobalt">כחול קובלט</option>
+                <option value="cadRed">אדום קדמיום</option>
+                <option value="cadYellow">צהוב קדמיום</option>
+                <option value="alizarin">אליזרין קרימזון (מג'נטה)</option>
+                <option value="ochre">אוכרה צהובה (PY43)</option>
+                <option value="sienna">סיינה שרופה (PR102)</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="pigment-b-select" class="field-label">פיגמנט שני (לערבוב):</label>
+              <select id="pigment-b-select" class="select-input" onchange="updatePigmentMix()">
+                <option value="sienna">סיינה שרופה (חום־כתום)</option>
+                <option value="green">ירוק (כחול + צהוב)</option>
+                <option value="cadYellow">צהוב קדמיום</option>
+                <option value="cobalt">כחול קובלט</option>
+                <option value="umber">אומברה טרייה (חום אדמה)</option>
+                <option value="alizarin">אליזרין קרימזון</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" id="dirty-palette-btn" class="btn" onclick="toggleDirtyPalette()">דמה פלטה לא נקייה (שאריות מים ופיגמנט)</button>
+          </div>
+
+          <div class="swatch-pair">
+            <div class="swatch-box">
+              <div id="mix-swatch-a" class="swatch-color"></div>
+              <strong id="mix-label-a">כחול קובלט</strong>
+            </div>
+            <div class="swatch-box">
+              <div id="mix-swatch-b" class="swatch-color"></div>
+              <strong id="mix-label-b">סיינה שרופה</strong>
+            </div>
+            <div class="swatch-box" style="border-width: 2px;">
+              <div id="mix-swatch-result" class="swatch-color"></div>
+              <strong id="mix-label-result">אפור־צל טבעי</strong>
+            </div>
+          </div>
+
+          <div id="mix-explanation" class="narration-strip">
+            שילוב משלים נקי של כחול קר עם סיינה שרופה חמה מנטרל את הרוויה ויוצר אפור עמוק וצלול לצללים אורבניים — בלי לגעת בשחור שטוח.
+          </div>
+        </div>
+
+        <figure class="sketch-plate">
+          <svg id="color-wheel-svg" class="sketch-svg" viewBox="0 0 460 440" role="img" aria-label="גלגל צבעים אינטראקטיבי עם שלוש טבעות כרומה וצבעים משלימים">
+            <rect x="0" y="0" width="460" height="440" fill="var(--pigment-paper-light)" />
+            <g id="wheel-segments-group" transform="translate(230, 206)"></g>
+            <g font-family="Rubik, sans-serif" font-size="13" font-weight="600" direction="rtl" unicode-bidi="plaintext">
+              <text id="wheel-model-heading" x="230" y="28" text-anchor="middle" fill="var(--on-surface)">גלגל מסורתי לציור (RYB) · לחצו על גוון לבדיקת המשלים שלו</text>
+              <text id="wheel-ring-caption" x="230" y="402" text-anchor="middle" fill="var(--secondary)">טבעת חיצונית: כרומה גבוהה · אמצעית: בינונית (שטח ונוף) · פנימית: מרוככת</text>
+              <text id="wheel-pair-readout" x="230" y="424" text-anchor="middle" fill="var(--tertiary)">צמד משלימים מודגש: כחול מול כתום</text>
+            </g>
+          </svg>
+          <figcaption>
+            <span class="cap-title">איור 2 · גלגל הצבעים ושלוש רמות הכרומה</span>
+            <span>הנחת צבעים משלימים זה לצד זה יוצרת שיא של ניגוד וחיות; ערבובם זה בזה מנטרל אותם ליצירת צללים טבעיים.</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- SECTION 5: VALUE OVER HUE & 60-30-10 COMPOSITION -->
+    <section id="sec-value" class="chapter-section" style="--ch-accent: var(--ch-5);" role="tabpanel">
+      <div class="section-head">
+        <div class="chapter-badge"><span>פרק 05</span><span class="dash">/</span><span>ערך ו־60/30/10 ברחוב</span></div>
+        <h2 class="section-title">"זה לא הצבע, זה הגוון!" — מבחן הערכים והקומפוזיציה של הרחוב</h2>
+        <p class="prose">
+          אפילו אם תצבעו שמיים בצהוב־חרדל או קיר בסגול, הציור יישאר משכנע כל עוד <strong>ערכי הבהירות (<span class="mono-latin">Values</span>)</strong> ומבנה <strong>60% רקע דומיננטי — 30% נושא — 10% אקסנט</strong> נשמרים. בדקו זאת בזמן אמת על סקיצת בית המגורים שמתחת.
+        </p>
+      </div>
+
+      <div class="studio-split">
+        <div class="player-shell">
+          <div class="btn-row" style="justify-content:space-between;">
+            <div class="btn-row">
+              <button type="button" id="value-gray-btn" class="btn btn-primary" onclick="toggleValueGrayscale()">הפעל בדיקת גווני אפור (Value Check)</button>
+              <button type="button" class="btn" onclick="resetCompositionLab()">איפוס ברירת מחדל</button>
+            </div>
+            <div class="btn-row" role="group" aria-label="בחירת הרכב 60-30-10">
+              <button type="button" class="btn is-active" onclick="setCompositionScheme('classic', this)">איזון 60/30/10</button>
+              <button type="button" class="btn" onclick="setCompositionScheme('merged', this)">היטמעות הנושא</button>
+              <button type="button" class="btn" onclick="setCompositionScheme('mono', this)">מונוכרום אורבני</button>
+            </div>
+          </div>
+
+          <div class="canvas-stage" style="min-height: 360px;">
+            <canvas id="value-comp-canvas" style="height: 360px;" aria-label="הדגמה אינטראקטיבית של בדיקת ערכי בהירות וקומפוזיציית 60-30-10"></canvas>
+          </div>
+
+          <div class="field-group">
+            <label for="hue-shift-slider" class="field-label">
+              הסטת גוון צבעי הנושא והרקע (תוך שמירת ערכי הבהירות): <span id="hue-shift-label" class="mono-latin">0°</span>
+            </label>
+            <input id="hue-shift-slider" class="range-control" type="range" min="-150" max="150" value="0" oninput="onHueShiftInput(this.value)">
+          </div>
+        </div>
+
+        <div style="display:grid; gap: var(--space-md); align-content: start;">
+          <div class="washi-card accent-cinnabar">
+            <div class="kicker">חלוקת הקומפוזיציה בצבע (מתקופת הבארוק ועד הופר)</div>
+            <div class="ratio-bar" aria-label="סרגל חלוקת 60 30 10">
+              <div id="bar-60" class="ratio-seg" style="width: 60%; background: var(--pigment-sky); color: var(--on-surface);">60% רקע</div>
+              <div id="bar-30" class="ratio-seg" style="width: 30%; background: var(--pigment-ochre); color: var(--on-surface);">30% נושא</div>
+              <div id="bar-10" class="ratio-seg" style="width: 10%; background: var(--tertiary); color: var(--on-primary);">10%</div>
+            </div>
+            <p id="comp-scheme-desc" class="prose-muted" style="margin-top: var(--space-xs);">
+              <strong>מצב מאוזן (60/30/10):</strong> השמיים והכביש (הדומיננט, 60%) נשארים רגועים כדי לתמוך בבית המואר (הטוניק, 30%), בעוד הסוכך האדום (האקסנט, 10%) מושך את העין אל המוקד.
+            </p>
+          </div>
+
+          <div class="washi-card">
+            <div class="kicker">טיפ הזהב מס' 6 + הפרדת אור וצל</div>
+            <p class="prose-muted">
+              במבט מהמוזיאון, הצופה זוכר את ה־30% (הבית או הדמות). כאשר משווים בין אזור מואר לאזור מוצל, <strong>לא מערבבים פשוט שחור ולבן לתוך אותו צבע</strong> — האור והצל הם שני צבעים שונים בטמפרטורה שונה (למשל קיר בצבע אוכרה חם מול צל ירקרק־סגלגל קריר).
+            </p>
+          </div>
+
+          <div class="washi-card accent-moss">
+            <div class="kicker">למה לבדוק בגווני אפור?</div>
+            <p class="prose-muted">
+              כאשר עוברים למצב אפור (<span class="mono-latin">Value Check</span>), מיד רואים אם הבית בולט מול הרקע או נבלע בתוכו — ללא קשר לצבעוניות שבחרתם.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: 10 GOLDEN TIPS & STUDIO FIELD KIT -->
+    <section id="sec-tips" class="chapter-section" style="--ch-accent: var(--ch-6);" role="tabpanel">
+      <div class="section-head">
+        <div class="chapter-badge"><span>פרק 06</span><span class="dash">/</span><span>10 עצות הזהב וציוד שטח</span></div>
+        <h2 class="section-title">10 עצות הזהב לציור בצבע — ומדריך ציוד מעשי לשטח ולסטודיו</h2>
+        <p class="prose">
+          סמנו את העקרונות שכבר תרגלתם בסקיצות שלכם, והשוו בין מדיומי הציור המרכזיים לפני היציאה לרחוב.
+        </p>
+      </div>
+
+      <div class="player-bar" style="border-top: none; padding-top: 0;">
+        <div class="btn-row" role="group" aria-label="סינון עצות הזהב לפי שלב">
+          <button type="button" class="btn is-active" onclick="filterTips('all', this)">כל 10 העצות</button>
+          <button type="button" class="btn" onclick="filterTips('prep', this)">הכנה והתבוננות</button>
+          <button type="button" class="btn" onclick="filterTips('build', this)">בנייה ומוקד</button>
+          <button type="button" class="btn" onclick="filterTips('color', this)">צבע, ערך ופלטה</button>
+        </div>
+        <div class="btn-row">
+          <span id="tips-progress-text" class="washi-note">תורגלו: 0 מתוך 10</span>
+          <button type="button" id="reset-tips-btn" class="btn" onclick="resetTipsProgress(this)">איפוס סימונים</button>
+        </div>
+      </div>
+
+      <div id="tips-grid" class="tips-grid"></div>
+
+      <div style="display:grid; gap: var(--space-md); margin-top: var(--space-md);">
+        <h3 class="subhead-moss" style="color: var(--on-surface); font-weight: 700;">השוואת מדיומים ופלטות לעבודה בשטח ובסטודיו</h3>
+        <div class="table-wrap">
+          <table class="kiln-table">
+            <thead>
+              <tr>
+                <th>מדיום</th>
+                <th>כיוון העבודה (שכבות)</th>
+                <th>פלטה מומלצת וייבוש</th>
+                <th>המלצת מתחילים ושטח</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>אקוורל (צבעי מים)</strong></td>
+                <td>מהבהיר אל הכהה — שומרים על לבן הנייר</td>
+                <td>צלחת חרסינה לבנה או אפורה (לא פלסטיק סופג)</td>
+                <td>אידיאלי לאורבן סקטצ'ינג מהיר על בלוק מים עבה</td>
+              </tr>
+              <tr>
+                <td><strong>גואש / אקריליק</strong></td>
+                <td>מתחילים בבינוניים וכהים, הבהרות בסוף</td>
+                <td>אקריליק מתייבש מהר מאוד — עובדים בשכבות</td>
+                <td>ידידותי לניסויים ראשונים על נייר או קנבס</td>
+              </tr>
+              <tr>
+                <td><strong>צבעי שמן</strong></td>
+                <td>מהכהה אל הבהיר, משכבות דלות ושקופות למעלה</td>
+                <td>זכוכית או חרסינה בגוון אפור (לעולם לא עץ סופג)</td>
+                <td>פלטה של 5–12 צבעים; 70% שמן פשתן + 30% דמר ורניש</td>
+              </tr>
+              <tr>
+                <td><strong>פסטל יבש / שמן</strong></td>
+                <td>בינוניים וכהים תחילה, הדגשות אור בסוף</td>
+                <td>אין צורך במים; נדרש מגוון רחב יותר של גירי פסטל</td>
+                <td>מצוין ללימוד טמפרטורה וערכים על נייר פסטל</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card-grid">
+          <div class="washi-card">
+            <div class="kicker">כלל ברזל למכחולים</div>
+            <strong>אל תיתנו לצבע לעבור את האמצע</strong>
+            <p class="prose-muted">
+              למתחילים מספיקים 3 גדלים מכל צורה (גדול, בינוני וקטן — שטוח, עגול ופילברט) ומכחול דיוק אחד. ניקוי מידי ואי־חדירת צבע לבסיס השערות שומרים על המכחול חי גם 20 שנה.
+            </p>
+          </div>
+          <div class="washi-card accent-moss">
+            <div class="kicker">ציוד בסיסי בלי הפרזה</div>
+            <strong>התחילו על דפים לפני קנבס</strong>
+            <p class="prose-muted">
+              סט פתיחה מאוזן כולל סקצ'בוק, עיפרון רישום, מחק, 2–3 מכחולים, ופלטה מצומצמת של שלושת צבעי היסוד, חום אדמה ולבן (וממנה מרחיבים בהדרגה עד 12 שפופרות).
+            </p>
+          </div>
+          <div class="washi-card accent-cinnabar">
+            <div class="kicker">רשימת שטח מהירה לפני היציאה</div>
+            <strong>5 פריטים שלא שווה לצאת בלעדיהם</strong>
+            <p class="prose-muted">
+              סקצ'בוק + קליפ לדפים ברוח, פלטה מצומצמת וסמרטוט/טישו למגבת, כוסית מים ניתנת לסגירה, כיסא מתקפל או מרופד נמוך, וכובע/משקפי שמש — שעת הזהב מסנוורת בדיוק כשהאור הכי טוב.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 7 (NEW): GLOSSARY & DEEPER PERCEPTION PRINCIPLES -->
+    <section id="sec-glossary" class="chapter-section" style="--ch-accent: var(--ch-7);" role="tabpanel">
+      <div class="section-head">
+        <div class="chapter-badge"><span>פרק 07</span><span class="dash">/</span><span>מילון מונחים ועקרונות עומק</span></div>
+        <h2 class="section-title">מעבר לעצות: שפת היסוד של תורת הצבע והתפיסה החזותית</h2>
+        <p class="prose">
+          שבעה מונחים ועקרונות שכדאי להכיר בעל־פה — הם חוזרים בכל אחד מהפרקים הקודמים, וכדאי שתהיה להם הגדרה אחת ברורה וקבועה בראש.
+        </p>
+      </div>
+
+      <div class="glossary-grid">
+        <div class="glossary-card">
+          <div class="glossary-term">גוון <span class="mono-latin">(Hue)</span></div>
+          <p class="prose-muted">שם משפחת הצבע עצמו — אדום, כחול, צהוב, ירוק וכדומה. זהו הציר שעליו בנוי גלגל הצבעים בפרק 4.</p>
+        </div>
+        <div class="glossary-card">
+          <div class="glossary-term">ערך <span class="mono-latin">(Value)</span></div>
+          <p class="prose-muted">מידת הבהירות או הכהות של הצבע, ללא קשר לגוון עצמו. פרק 5 מראה שזהו לרוב המרכיב החשוב ביותר לקריאות הציור — לא הצבע.</p>
+        </div>
+        <div class="glossary-card">
+          <div class="glossary-term">כרומה / רוויה <span class="mono-latin">(Chroma)</span></div>
+          <p class="prose-muted">עד כמה הגוון טהור ועז לעומת מרוכך ואפרפר. הטבע ברובו מאופק יחסית, ולכן פלטה מוצלחת משתמשת ברוויה גבוהה רק בנקודת המיקוד (ראו "10%" בפרק 5).</p>
+        </div>
+        <div class="glossary-card">
+          <div class="glossary-term">טמפרטורת צבע: חם מול קר</div>
+          <p class="prose-muted">צבעים "חמים" (אדום, כתום, צהוב) נתפסים כמתקדמים וקרובים; "קרים" (כחול, ירוק, סגול) נתפסים כנסוגים ורחוקים. האור ושעת היום משנים אילו משטחים ייראו חמים ואילו קרים (פרק 3).</p>
+        </div>
+        <div class="glossary-card">
+          <div class="glossary-term">ניגוד סימולטני <span class="mono-latin">(Simultaneous Contrast)</span></div>
+          <p class="prose-muted">צבע נתפס תמיד ביחס לסביבתו, לא בבידוד — אותו אפור נראה קר על רקע חם וחם על רקע קר. זהו ההסבר המדעי לאשליית קביעות הצבע שבפרק 3.</p>
+        </div>
+        <div class="glossary-card">
+          <div class="glossary-term">פרספקטיבה אווירית</div>
+          <p class="prose-muted">ככל שעצם מתרחק, שכבת האוויר שביניכם לבינו מעמעמת את הניגוד, מקררת את הגוון ומטשטשת פרטים. ברחוב עירוני אפקט זה מורגש כבר במרחק של כמה עשרות מטרים בין בניין קדמי לבניין רחוק.</p>
+        </div>
+        <div class="glossary-card">
+          <div class="glossary-term">אבדן ומציאת קצוות <span class="mono-latin">(Lost &amp; Found Edges)</span></div>
+          <p class="prose-muted">לא כל קו מתאר צריך קשיחות שווה: קצה "אבוד" (מיטשטש לתוך הרקע) לצד קצה "נמצא" (חד ומודגש) מונע תחושת גזירה שטוחה ומכוון את העין בדיוק לאן שרוצים — בדרך כלל אל נקודת המיקוד (פרק 1).</p>
+        </div>
+      </div>
+
+      <details class="studio-drawer">
+        <summary>עוד שני מושגים שימושיים: ציור שלילי וטווח ערכים</summary>
+        <ul style="padding-inline-start: var(--space-lg); display: grid; gap: var(--space-xs); margin: 0;">
+          <li><strong>ציור שלילי (<span class="mono-latin">Negative Painting</span>):</strong> צביעת הרקע סביב צורה, במקום הצורה עצמה — שימושי לעלים, חלונות קטנים או תחרה אדריכלית שקשה "לצייר ישירות".</li>
+          <li><strong>טווח ערכים (<span class="mono-latin">Value Range</span>):</strong> ההבדל בין הנקודה הבהירה ביותר לכהה ביותר בציור. ציור עם טווח ערכים מלא (מלבן־נייר ועד שחור־כמעט) מורגש "חי" יותר מציור שנשאר באמצע הסולם.</li>
+        </ul>
+      </details>
+    </section>
+
+    <!-- SOURCES FOOTER (plain text only, no external links) -->
+    <footer class="sources-footer">
+      <strong>מקורות והשראה למחברת השדה:</strong>
+      <span>• 10 טיפים, עצות זהב, לציור בצבע (דברים שלא לומדים באוניברסיטה) — נירית סגל ותמרה ברלין (בלוג ארטישוק, נובמבר 2025).</span>
+      <span>• קומפוזיציה ותאורית צבע, כרומה, פלטות שמן ומכחולים — הרצאתו של הלל זנווירט (Hillel Zhenwirth).</span>
+      <span>• תורת הצבע, גלגל הצבעים, צבעים משלימים וצבעי אדמה — רותם אמנות (rotemartist), רן ארט (ran-art) וויקיפדיה העברית.</span>
+      <span>• פיזיקת הצבע, תפיסה תלת־כרומטית, ערוצים מנוגדים וקביעות צבע, ופיזור ריילי — Seidenberg School of Computer Science and Information Systems וידע כללי בפיזיקה אופטית.</span>
+      <span>• מדריך ציוד ציור למתחילים — מאי ארט (mai-art).</span>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    /* --- State & Persistence --- */
+    let appState = {
+      checkedTips: [],
+      customFocus: ``
+    };
+    let activeTipFilter = `all`;
+    let activePresetIdx = 0;
+
+    /* --- 0. Chapter tab bar --- */
+    const CHAPTERS = [
+      { id: `sec-intro`,     label: `פתיחה ומיקוד`,                 icon: `<path d="M4 20l1-5L16 4l4 4L9 19z"/><path d="M14 6l4 4"/>` },
+      { id: `sec-animation`, label: `מהדף הלבן לציור`,              icon: `<polygon points="5 3 19 12 5 21 5 3"/>` },
+      { id: `sec-physics`,   label: `פיזיקה ותפיסת אור`,            icon: `<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4 12H2M22 12h-2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5"/>` },
+      { id: `sec-wheel`,     label: `גלגל הצבעים`,                   icon: `<circle cx="12" cy="12" r="9"/><path d="M12 3v9l6.4 6.4"/>` },
+      { id: `sec-value`,     label: `ערך ו-60/30/10`,                icon: `<rect x="3" y="9" width="18" height="6" rx="1"/><path d="M9 9v6M15 9v6"/>` },
+      { id: `sec-tips`,      label: `10 עצות וציוד`,                 icon: `<path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>` },
+      { id: `sec-glossary`,  label: `מילון ועומק`,                   icon: `<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>` }
+    ];
+    const CHAPTER_ACCENT = [`--ch-1`,`--ch-2`,`--ch-3`,`--ch-4`,`--ch-5`,`--ch-6`,`--ch-7`];
+    let activeChapterIdx = 0;
+
+    function buildChapterNav() {
+      const nav = document.getElementById(`chapter-tabs`);
+      const dots = document.getElementById(`chapter-dots`);
+      if (!nav) return;
+      nav.innerHTML = CHAPTERS.map(function (ch, i) {
+        return `<button type="button" class="nav-pill" style="--ch-color: var(${CHAPTER_ACCENT[i]});" role="tab" data-idx="${i}" onclick="switchChapter(${i})">`
+          + `<svg class="nav-icon" viewBox="0 0 24 24">${ch.icon}</svg>`
+          + `<span class="nav-label">${(i + 1)}. ${ch.label}</span>`
+          + `</button>`;
+      }).join(``);
+      if (dots) {
+        dots.innerHTML = CHAPTERS.map(function (ch, i) {
+          return `<span class="dot" data-idx="${i}"></span>`;
+        }).join(``);
+      }
+    }
+
+    function switchChapter(idx) {
+      if (idx < 0 || idx >= CHAPTERS.length) return;
+      activeChapterIdx = idx;
+      const targetId = CHAPTERS[idx].id;
+
+      document.querySelectorAll(`.chapter-section`).forEach(function (sec) {
+        sec.classList.toggle(`is-active`, sec.id === targetId);
+      });
+      document.querySelectorAll(`#chapter-tabs .nav-pill`).forEach(function (btn) {
+        btn.classList.toggle(`is-active`, Number(btn.dataset.idx) === idx);
+      });
+      document.querySelectorAll(`#chapter-dots .dot`).forEach(function (dot) {
+        dot.classList.toggle(`is-active`, Number(dot.dataset.idx) === idx);
+      });
+      const progLabel = document.getElementById(`chapter-progress-label`);
+      if (progLabel) progLabel.textContent = `פרק ${idx + 1} מתוך ${CHAPTERS.length}`;
+
+      // Wrapped: in a sandboxed/srcdoc preview frame the document's own
+      // location is about:srcdoc, and some browsers refuse to attach an
+      // absolute-origin URL to a history entry from there (SecurityError).
+      // That refusal is harmless to the page itself, so it's swallowed here
+      // rather than left to surface in the console.
+      try {
+        history.replaceState(null, ``, `#${targetId}`);
+      } catch (err) {
+        // Ignored — deep-linking to the hash is a nicety, not a requirement.
+      }
+
+      // Canvas-based panels need an explicit re-render the moment they become
+      // visible: getBoundingClientRect() returns a zero-size box while a panel
+      // is display:none, so a canvas sized/initialized before activation would
+      // otherwise stay blank. requestAnimationFrame waits one frame so the
+      // browser has already applied display:grid and the real layout size.
+      requestAnimationFrame(function () {
+        if (targetId === `sec-animation`) renderAnimCanvas();
+        if (targetId === `sec-value`) renderValueCompositionCanvas();
+      });
+    }
+
+    function initChapterTabs() {
+      buildChapterNav();
+      const hashId = decodeURIComponent(location.hash.slice(1));
+      const startIdx = Math.max(0, CHAPTERS.findIndex(function (c) { return c.id === hashId; }));
+      switchChapter(startIdx === -1 ? 0 : startIdx);
+    }
+
+    /* --- 1. Focus Sentence Presets (Tamara Berlin) --- */
+    const focusPresets = [
+      {
+        sentence: `עכשיו אני מציירת הר שמצל על בית`,
+        guidance: `מה נשאר בפנים: מסת ההר הכהה, צל קריר על הגג, וקו האור המפריד. מה נשאר בחוץ: שלטים מיותרים, עמודי תאורה ופרטי חלונות רחוקים.`
+      },
+      {
+        sentence: `עכשיו — אישה שותה קפה בבית קפה`,
+        guidance: `מה נשאר בפנים: תנועת הכתפיים והכוס, קונטרסט מול רקע בית הקפה והאור על השולחן. מה נשאר בחוץ: המכוניות החונות ממול ורצף הלבנים שעל הקיר.`
+      },
+      {
+        sentence: `עכשיו — קערת תותים בשמש בין ערביים`,
+        guidance: `מה נשאר בפנים: הברק החם על התותים, הצל הארוך של הקערה והיחס בין האדום של הפרי למשלימו הירקרק. מה נשאר בחוץ: קישוטי המפה המורכבים.`
+      }
+    ];
+
+    function selectFocusPreset(idx, btn) {
+      activePresetIdx = idx;
+      const buttons = btn && btn.parentElement ? btn.parentElement.querySelectorAll('button') : [];
+      buttons.forEach(function (b) { b.classList.remove('is-active'); });
+      if (btn) btn.classList.add('is-active');
+
+      const preset = focusPresets[idx];
+      const sentEl = document.getElementById('focus-sentence-display');
+      const guidEl = document.getElementById('focus-guidance-display');
+      if (sentEl && preset) sentEl.textContent = `"${preset.sentence}"`;
+      if (guidEl && preset) guidEl.textContent = preset.guidance;
+    }
+
+    async function saveCustomFocus() {
+      const input = document.getElementById('custom-focus-input');
+      const status = document.getElementById('focus-save-status');
+      const sentEl = document.getElementById('focus-sentence-display');
+      const guidEl = document.getElementById('focus-guidance-display');
+      if (!input) return;
+
+      const text = input.value.trim();
+      if (text.length < 4) {
+        if (status) {
+          status.textContent = `נא לכתוב משפט מיקוד קצר (לפחות 4 תווים) כדי לשמור במחברת.`;
+          status.className = `status-note is-error`;
+        }
+        return;
+      }
+
+      appState.customFocus = text;
+      if (sentEl) sentEl.textContent = `"${text}"`;
+      if (guidEl) guidEl.textContent = `זהו העניין המרכזי של הסקיצה שלך — השאירי בחוץ כל פרט רחוב שאינו משרת את המשפט הזה.`;
+
+      if (status) {
+        status.textContent = `משפט המיקוד נשמר במחברת השדה.`;
+        status.className = `status-note`;
+      }
+      await persistAppState();
+    }
+
+    /* --- 2. Animated Painting Video Demo (Canvas) --- */
+    let animStep = 0; // 0..4
+    let animSubProgress = 1; // 0..1 within step
+    let animPlaying = false;
+    let animMedium = `watercolor`; // 'watercolor' or 'gouache'
+    let animRafId = null;
+    let animLastTime = 0;
+
+    const animNarrations = {
+      watercolor: [
+        {
+          title: `שלב 1 מתוך 5 — סקיצה מקדימה (Thumbnail Sketch)`,
+          desc: `מתכננים קומפוזיציה וחלוקת בהיר־כהה ברישום קטן ומהיר לפני שפותחים צבעים.`
+        },
+        {
+          title: `שלב 2 מתוך 5 — אנדרפיינטינג שקוף`,
+          desc: `שטיפת אוכרה חמה ודלילה שוברת את "חרדת הדף הלבן" ונותנת אור פנימי לשמיים ולקירות.`
+        },
+        {
+          title: `שלב 3 מתוך 5 — אקוורל: מהבהיר אל הכהה`,
+          desc: `משאירים את לבן הנייר לאזורים המוארים ביותר, ומוסיפים בהדרגה את השמיים והצללים הקרים.`
+        },
+        {
+          title: `שלב 4 מתוך 5 — קו דיו אורבני ונקודת מיקוד`,
+          desc: `מוסיפים קווי עט דיו חופשיים להגדרה אדריכלית, ומניחים את הסוכך הטרקוטה כמוקד של 10%.`
+        },
+        {
+          title: `שלב 5 מתוך 5 — קצה הפירמידה: פרטים אחרונים`,
+          desc: `רק בסוף מוסיפים קווי צל חדים, דמויות מרמזות וחלונות — בלי להציף את כל הדף בפרטים.`
+        }
+      ],
+      gouache: [
+        {
+          title: `שלב 1 מתוך 5 — סקיצה מקדימה (Thumbnail Sketch)`,
+          desc: `רישום מהיר לבדיקת מיקום הסמטה, נקודת המיקוד ויחס הבהיר והכהה.`
+        },
+        {
+          title: `שלב 2 מתוך 5 — אנדרפיינטינג חם ואחיד`,
+          desc: `שכבת בסיס אטומה־למחצה בסיינה ואוכרה מבטלת את הלובן המסנוור ומאחדת את המשטח.`
+        },
+        {
+          title: `שלב 3 מתוך 5 — גואש ושמן: כהה ובינוני תחילה`,
+          desc: `הפוך מאקוורל: חוסמים קודם את הצללים הכהים ואת הגוונים הבינוניים, ורק אחר כך בונים את האור.`
+        },
+        {
+          title: `שלב 4 מתוך 5 — נקודת מיקוד וקו עט חופשי`,
+          desc: `מחדדים את הסוכך ואת קווי המתאר של הרחוב מעל שכבות הצבע הבינוניות.`
+        },
+        {
+          title: `שלב 5 מתוך 5 — הברקות ואורות אחרונים`,
+          desc: `בשלב האחרון מניחים משיכות בהירות אטומות על שפת הגג, השולחן והקיר המואר בשמש.`
+        }
+      ]
+    };
+
+    function getTokenColor(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    function updateAnimText() {
+      const data = animNarrations[animMedium][animStep];
+      const titleEl = document.getElementById('anim-step-title');
+      const descEl = document.getElementById('anim-step-desc');
+      if (titleEl && data) titleEl.textContent = data.title;
+      if (descEl && data) descEl.textContent = data.desc;
+
+      const dots = document.querySelectorAll('.step-btn');
+      dots.forEach(function (d) {
+        const s = Number(d.getAttribute('data-step'));
+        if (s === animStep) d.classList.add('is-active');
+        else d.classList.remove('is-active');
+      });
+    }
+
+    function renderAnimCanvas() {
+      const canvas = document.getElementById('sketch-anim-canvas');
+      if (!canvas) return;
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      const w = Math.max(300, Math.floor(rect.width));
+      const h = Math.max(300, Math.floor(rect.height));
+      if (canvas.width !== w * dpr || canvas.height !== h * dpr) {
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+      }
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const cPaper = getTokenColor('--pigment-paper-light');
+      const cInk = getTokenColor('--on-surface');
+      const cOchreWash = getTokenColor('--pigment-ochre-wash');
+      const cOchre = getTokenColor('--pigment-ochre');
+      const cSky = getTokenColor('--pigment-sky');
+      const cShadowCool = getTokenColor('--pigment-shadow-cool');
+      const cSienna = getTokenColor('--pigment-sienna');
+      const cGreen = getTokenColor('--pigment-green');
+      const cRed = getTokenColor('--pigment-cadmium-red');
+      const cUmber = getTokenColor('--pigment-umber');
+
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = cPaper;
+      ctx.fillRect(0, 0, w, h);
+
+      const sx = w / 720;
+      const sy = h / 400;
+      const p1 = animStep > 0 ? 1 : animSubProgress;
+      const p2 = animStep > 1 ? 1 : (animStep === 1 ? animSubProgress : 0);
+      const p3 = animStep > 2 ? 1 : (animStep === 2 ? animSubProgress : 0);
+      const p4 = animStep > 3 ? 1 : (animStep === 3 ? animSubProgress : 0);
+      const p5 = animStep > 4 ? 1 : (animStep === 4 ? animSubProgress : 0);
+
+      ctx.save();
+      ctx.scale(sx, sy);
+
+      if (p1 > 0) {
+        ctx.save();
+        ctx.globalAlpha = 0.75 * p1;
+        ctx.strokeStyle = cShadowCool;
+        ctx.lineWidth = 1.3;
+        ctx.setLineDash([6, 4]);
+        ctx.beginPath();
+        ctx.moveTo(40, 295);
+        ctx.lineTo(680, 295);
+        ctx.moveTo(420, 55);
+        ctx.lineTo(420, 315);
+        ctx.moveTo(255, 110);
+        ctx.lineTo(255, 310);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.fillStyle = cPaper;
+        ctx.strokeStyle = cInk;
+        ctx.lineWidth = 1.5;
+        ctx.fillRect(24, 22, 128, 86);
+        ctx.strokeRect(24, 22, 128, 86);
+        ctx.fillStyle = cShadowCool;
+        ctx.fillRect(30, 34, 34, 62);
+        ctx.fillRect(30, 84, 116, 16);
+        ctx.fillStyle = cOchreWash;
+        ctx.fillRect(96, 32, 48, 52);
+        ctx.fillStyle = cRed;
+        ctx.fillRect(102, 58, 22, 9);
+        ctx.restore();
+      }
+
+      if (p2 > 0) {
+        ctx.save();
+        ctx.globalAlpha = (animMedium === 'gouache' ? 0.58 : 0.42) * p2;
+        ctx.fillStyle = cOchreWash;
+        ctx.beginPath();
+        ctx.moveTo(165, 38);
+        ctx.lineTo(685, 34);
+        ctx.lineTo(688, 368);
+        ctx.lineTo(40, 368);
+        ctx.lineTo(40, 120);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      if (p3 > 0) {
+        ctx.save();
+        if (animMedium === 'watercolor') {
+          ctx.globalAlpha = 0.65 * Math.min(1, p3 * 1.4);
+          ctx.fillStyle = cSky;
+          ctx.fillRect(250, 44, 175, 195);
+
+          if (p3 > 0.35) {
+            ctx.globalAlpha = 0.55 * ((p3 - 0.35) / 0.65);
+            ctx.fillStyle = cShadowCool;
+            ctx.beginPath();
+            ctx.moveTo(45, 125);
+            ctx.lineTo(255, 145);
+            ctx.lineTo(255, 308);
+            ctx.lineTo(45, 328);
+            ctx.closePath();
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.moveTo(45, 328);
+            ctx.lineTo(255, 308);
+            ctx.lineTo(475, 338);
+            ctx.lineTo(390, 372);
+            ctx.lineTo(45, 372);
+            ctx.closePath();
+            ctx.fill();
+          }
+          if (p3 > 0.6) {
+            ctx.globalAlpha = 0.7 * ((p3 - 0.6) / 0.4);
+            ctx.fillStyle = cGreen;
+            ctx.beginPath();
+            ctx.ellipse(302, 210, 15, 86, 0, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        } else {
+          ctx.globalAlpha = 0.85 * Math.min(1, p3 * 1.3);
+          ctx.fillStyle = cUmber;
+          ctx.beginPath();
+          ctx.moveTo(45, 125);
+          ctx.lineTo(255, 145);
+          ctx.lineTo(255, 308);
+          ctx.lineTo(45, 328);
+          ctx.closePath();
+          ctx.fill();
+
+          ctx.fillStyle = cShadowCool;
+          ctx.beginPath();
+          ctx.moveTo(45, 328);
+          ctx.lineTo(255, 308);
+          ctx.lineTo(475, 338);
+          ctx.lineTo(390, 372);
+          ctx.lineTo(45, 372);
+          ctx.closePath();
+          ctx.fill();
+
+          if (p3 > 0.4) {
+            ctx.globalAlpha = 0.8 * ((p3 - 0.4) / 0.6);
+            ctx.fillStyle = cSienna;
+            ctx.beginPath();
+            ctx.moveTo(420, 62);
+            ctx.lineTo(665, 52);
+            ctx.lineTo(665, 315);
+            ctx.lineTo(420, 305);
+            ctx.closePath();
+            ctx.fill();
+
+            ctx.fillStyle = cGreen;
+            ctx.beginPath();
+            ctx.ellipse(302, 210, 15, 86, 0, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+        ctx.restore();
+      }
+
+      if (p4 > 0) {
+        ctx.save();
+        ctx.globalAlpha = p4;
+        ctx.fillStyle = cRed;
+        ctx.beginPath();
+        ctx.moveTo(445, 205);
+        ctx.lineTo(605, 196);
+        ctx.lineTo(618, 232);
+        ctx.lineTo(432, 238);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.strokeStyle = cInk;
+        ctx.lineWidth = 2.1;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.beginPath();
+        ctx.moveTo(420, 305);
+        ctx.lineTo(420, 62);
+        ctx.lineTo(665, 52);
+        ctx.lineTo(665, 318);
+        ctx.moveTo(45, 328);
+        ctx.lineTo(45, 125);
+        ctx.lineTo(255, 145);
+        ctx.lineTo(255, 308);
+        ctx.moveTo(445, 205);
+        ctx.lineTo(605, 196);
+        ctx.lineTo(618, 232);
+        ctx.lineTo(432, 238);
+        ctx.closePath();
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      if (p5 > 0) {
+        ctx.save();
+        ctx.globalAlpha = p5;
+
+        if (animMedium === 'gouache') {
+          ctx.fillStyle = cPaper;
+          ctx.fillRect(422, 66, 238, 120);
+          ctx.fillStyle = cOchre;
+          ctx.globalAlpha = 0.45 * p5;
+          ctx.fillRect(422, 66, 238, 120);
+          ctx.globalAlpha = p5;
+        }
+
+        ctx.strokeStyle = cInk;
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.rect(470, 96, 42, 64);
+        ctx.rect(558, 92, 42, 64);
+        ctx.rect(92, 165, 38, 52);
+        ctx.rect(166, 174, 34, 48);
+        ctx.ellipse(512, 290, 24, 6, 0, 0, Math.PI * 2);
+        ctx.moveTo(512, 296);
+        ctx.lineTo(512, 336);
+        ctx.moveTo(498, 338);
+        ctx.lineTo(526, 336);
+        ctx.moveTo(45, 138);
+        ctx.quadraticCurveTo(235, 182, 420, 82);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      ctx.save();
+      ctx.direction = 'rtl';
+      ctx.font = '600 15px Rubik, sans-serif';
+      const bannerTexts = animMedium === 'watercolor'
+        ? [
+            `שלב 1: תכנון קומפוזיציה וערכים בסקיצה קטנה`,
+            `שלב 2: שכבת אנדרפיינטינג שוברת את הדף הלבן`,
+            `שלב 3 (אקוורל): מהבהיר אל הכהה — שומרים לובן`,
+            `שלב 4: קו עט דיו ונקודת מיקוד ברורה`,
+            `שלב 5: פרטים קטנים רק בקצה הפירמידה`
+          ]
+        : [
+            `שלב 1: תכנון קומפוזיציה וערכים בסקיצה קטנה`,
+            `שלב 2: שכבת יסוד חמה מאחדת את המשטח`,
+            `שלב 3 (גואש ושמן): מתחילים בכהים ובינוניים`,
+            `שלב 4: נקודת מיקוד וקו מתאר מעל הצבע`,
+            `שלב 5: הברקות ואורות בהירים אטומים בסוף`
+          ];
+      const labelStr = bannerTexts[animStep] || ``;
+      const textWidth = ctx.measureText(labelStr).width;
+      const boxW = Math.min(480, textWidth + 28);
+      const boxX = 720 - 24 - boxW;
+      ctx.fillStyle = cPaper;
+      ctx.strokeStyle = cInk;
+      ctx.lineWidth = 1.4;
+      ctx.fillRect(boxX, 16, boxW, 32);
+      ctx.strokeRect(boxX, 16, boxW, 32);
+
+      ctx.fillStyle = cInk;
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(labelStr, 720 - 38, 32);
+
+      if (p1 > 0) {
+        ctx.font = '500 12px Rubik, sans-serif';
+        ctx.fillStyle = cInk;
+        ctx.textAlign = 'center';
+        ctx.fillText(`סקיצה מקדימה`, 88, 124);
+      }
+
+      ctx.restore();
+      ctx.restore();
+    }
+
+    function animLoop(ts) {
+      if (!animPlaying) return;
+      if (!animLastTime) animLastTime = ts;
+      const dt = Math.min(0.05, (ts - animLastTime) / 1000);
+      animLastTime = ts;
+
+      animSubProgress += dt * 0.62;
+      if (animSubProgress >= 1) {
+        if (animStep < 4) {
+          animStep += 1;
+          animSubProgress = 0.05;
+          updateAnimText();
+        } else {
+          animSubProgress = 1;
+          animPlaying = false;
+          const btn = document.getElementById('anim-play-btn');
+          if (btn) btn.textContent = `הפעל סרטון הדגמה`;
+        }
+      }
+      renderAnimCanvas();
+      if (animPlaying) animRafId = requestAnimationFrame(animLoop);
+    }
+
+    function toggleAnimationPlay() {
+      const btn = document.getElementById('anim-play-btn');
+      if (animPlaying) {
+        animPlaying = false;
+        if (animRafId) cancelAnimationFrame(animRafId);
+        if (btn) btn.textContent = `הפעל סרטון הדגמה`;
+      } else {
+        if (animStep === 4 && animSubProgress >= 1) {
+          animStep = 0;
+          animSubProgress = 0.05;
+          updateAnimText();
+        }
+        animPlaying = true;
+        animLastTime = 0;
+        if (btn) btn.textContent = `השהה הדגמה`;
+        animRafId = requestAnimationFrame(animLoop);
+      }
+    }
+
+    function stepAnimation(delta) {
+      animPlaying = false;
+      if (animRafId) cancelAnimationFrame(animRafId);
+      const btn = document.getElementById('anim-play-btn');
+      if (btn) btn.textContent = `הפעל סרטון הדגמה`;
+
+      animStep = Math.max(0, Math.min(4, animStep + delta));
+      animSubProgress = 1;
+      updateAnimText();
+      renderAnimCanvas();
+    }
+
+    function jumpAnimStep(stepIdx) {
+      animPlaying = false;
+      if (animRafId) cancelAnimationFrame(animRafId);
+      const btn = document.getElementById('anim-play-btn');
+      if (btn) btn.textContent = `הפעל סרטון הדגמה`;
+
+      animStep = stepIdx;
+      animSubProgress = 1;
+      updateAnimText();
+      renderAnimCanvas();
+    }
+
+    function resetAnimation() {
+      jumpAnimStep(0);
+    }
+
+    function setAnimMedium(medium) {
+      animMedium = medium;
+      const wcBtn = document.getElementById('mode-wc-btn');
+      const goBtn = document.getElementById('mode-go-btn');
+      if (wcBtn) wcBtn.classList.toggle('is-active', medium === 'watercolor');
+      if (goBtn) goBtn.classList.toggle('is-active', medium === 'gouache');
+      updateAnimText();
+      renderAnimCanvas();
+    }
+
+    /* --- 3. Physics of Light & Color Constancy --- */
+    function setLightingScene(mode, btn) {
+      const buttons = btn && btn.parentElement ? btn.parentElement.querySelectorAll('button') : [];
+      buttons.forEach(function (b) { b.classList.remove('is-active'); });
+      if (btn) btn.classList.add('is-active');
+
+      const bg = document.getElementById('light-ambient-bg');
+      const swWhite = document.querySelector('#swatch-white-wall rect');
+      const swRed = document.querySelector('#swatch-red-paint rect');
+      const swOchre = document.querySelector('#swatch-ochre-paint rect');
+      const swBlue = document.querySelector('#swatch-blue-paint rect');
+
+      const nWhite = document.getElementById('light-note-white');
+      const nRed = document.getElementById('light-note-red');
+      const nOchre = document.getElementById('light-note-ochre');
+      const nBlue = document.getElementById('light-note-blue');
+      const exp = document.getElementById('lighting-explanation');
+
+      if (mode === 'daylight') {
+        if (bg) bg.setAttribute('fill', 'var(--pigment-paper-light)');
+        if (swWhite) swWhite.setAttribute('fill', 'var(--pigment-paper-light)');
+        if (swRed) swRed.setAttribute('fill', 'var(--pigment-cadmium-red)');
+        if (swOchre) swOchre.setAttribute('fill', 'var(--pigment-ochre)');
+        if (swBlue) swBlue.setAttribute('fill', 'var(--pigment-cobalt)');
+        if (nWhite) nWhite.textContent = `מחזיר כל אורך גל`;
+        if (nRed) nRed.textContent = `מחזיר אדום בלבד`;
+        if (nOchre) nOchre.textContent = `מחזיר צהוב וכתום`;
+        if (nBlue) nBlue.textContent = `מחזיר כחול`;
+        if (exp) exp.textContent = `באור יום מאוזן (לבן מלא), כל פיגמנט מחזיר את אורכי הגל האופייניים לו.`;
+      } else if (mode === 'golden') {
+        if (bg) bg.setAttribute('fill', 'var(--pigment-ochre-wash)');
+        if (swWhite) swWhite.setAttribute('fill', 'var(--pigment-golden-light)');
+        if (swRed) swRed.setAttribute('fill', 'var(--pigment-cadmium-red)');
+        if (swOchre) swOchre.setAttribute('fill', 'var(--pigment-orange)');
+        if (swBlue) swBlue.setAttribute('fill', 'var(--pigment-mud)');
+        if (nWhite) nWhite.textContent = `נצבע בחמימות זהובה!`;
+        if (nRed) nRed.textContent = `בוער בעוצמה חמה`;
+        if (nOchre) nOchre.textContent = `נוטה לכתום עשיר`;
+        if (nBlue) nBlue.textContent = `נבלע והופך לאפור־כהה`;
+        if (exp) exp.textContent = `טיפ 8 בפעולה: בשעת הזהב, קיר לבן אינו נשאר לבן טהור — הוא מחזיר את האור החם ומקבל גוון זהוב־אפרסקי, ואילו הכחול מאבד מעוצמתו.`;
+      } else if (mode === 'blue') {
+        if (bg) bg.setAttribute('fill', 'var(--pigment-sky)');
+        if (swWhite) swWhite.setAttribute('fill', 'var(--pigment-sky)');
+        if (swRed) swRed.setAttribute('fill', 'var(--on-surface)');
+        if (swOchre) swOchre.setAttribute('fill', 'var(--pigment-umber)');
+        if (swBlue) swBlue.setAttribute('fill', 'var(--pigment-blue-light)');
+        if (nWhite) nWhite.textContent = `משקף את הכחול`;
+        if (nRed) nRed.textContent = `נראה שחור לגמרי!`;
+        if (nOchre) nOchre.textContent = `כמעט ללא החזר אור`;
+        if (nBlue) nBlue.textContent = `זוהר בכחול`;
+        if (exp) exp.textContent = `פיזיקת הפיגמנט: צבע אדום מחזיר רק אדום. כשאין כלל אדום בתאורה כחולה, אין מה להחזיר — והצבע האדום נראה שחור.`;
+      }
+    }
+
+    let constancyRevealed = false;
+    function toggleConstancyBridge() {
+      const bridge = document.getElementById('constancy-bridge');
+      const btn = document.getElementById('constancy-toggle-btn');
+      constancyRevealed = !constancyRevealed;
+      if (bridge) bridge.setAttribute('opacity', constancyRevealed ? '1' : '0');
+      if (btn) btn.textContent = constancyRevealed ? `הסתר גשר השוואה` : `חשוף השוואה ישירה`;
+    }
+
+    /* --- 4. Interactive Color Wheel & Clean Palette Mixing Lab --- */
+    let activeWheelModel = `ryb`;
+    let activeWheelIndex = 0;
+
+    const wheelData = {
+      ryb: [
+        { name: `צהוב`, comp: `סגול`, role: `צבע יסוד`, colors: [`--pigment-cadmium-yellow`, `--pigment-ochre-wash`, `--pigment-paper-light`] },
+        { name: `צהוב־כתום`, comp: `כחול־סגול`, role: `שלישוני`, colors: [`--pigment-ochre`, `--pigment-golden-light`, `--pigment-ochre-wash`] },
+        { name: `כתום`, comp: `כחול`, role: `משני`, colors: [`--pigment-orange`, `--pigment-sienna`, `--pigment-ochre-wash`] },
+        { name: `אדום־כתום`, comp: `כחול־ירוק`, role: `שלישוני`, colors: [`--pigment-sienna`, `--pigment-shadow-warm`, `--pigment-ochre-wash`] },
+        { name: `אדום`, comp: `ירוק`, role: `צבע יסוד`, colors: [`--pigment-cadmium-red`, `--pigment-alizarin`, `--pigment-shadow-warm`] },
+        { name: `אדום־סגול`, comp: `צהוב־ירוק`, role: `שלישוני`, colors: [`--pigment-alizarin`, `--pigment-violet`, `--pigment-shadow-warm`] },
+        { name: `סגול`, comp: `צהוב`, role: `משני`, colors: [`--pigment-violet`, `--pigment-shadow-cool`, `--pigment-grey-neutral`] },
+        { name: `כחול־סגול`, comp: `צהוב־כתום`, role: `שלישוני`, colors: [`--pigment-ultramarine`, `--pigment-shadow-cool`, `--pigment-sky`] },
+        { name: `כחול`, comp: `כתום`, role: `צבע יסוד`, colors: [`--pigment-cobalt`, `--pigment-shadow-cool`, `--pigment-sky`] },
+        { name: `כחול־ירוק`, comp: `אדום־כתום`, role: `שלישוני`, colors: [`--pigment-cyan`, `--pigment-green`, `--pigment-sky-pale`] },
+        { name: `ירוק`, comp: `אדום`, role: `משני`, colors: [`--pigment-green`, `--pigment-olive`, `--pigment-sky-pale`] },
+        { name: `צהוב־ירוק`, comp: `אדום־סגול`, role: `שלישוני`, colors: [`--pigment-olive`, `--pigment-ochre-wash`, `--pigment-paper-light`] }
+      ],
+      cmyk: [
+        { name: `צהוב`, comp: `כחול`, role: `צבע יסוד (דפוס)`, colors: [`--pigment-cadmium-yellow`, `--pigment-ochre-wash`, `--pigment-paper-light`] },
+        { name: `ירוק־צהוב`, comp: `סגול־מג'נטה`, role: `ביניים`, colors: [`--pigment-olive`, `--pigment-ochre-wash`, `--pigment-sky-pale`] },
+        { name: `ירוק`, comp: `מג'נטה`, role: `יסוד אור (RGB)`, colors: [`--pigment-green`, `--pigment-olive`, `--pigment-sky-pale`] },
+        { name: `ירוק־ציאן`, comp: `אדום־כתום`, role: `ביניים`, colors: [`--pigment-cyan`, `--pigment-green`, `--pigment-sky-pale`] },
+        { name: `ציאן`, comp: `אדום`, role: `צבע יסוד (דפוס)`, colors: [`--pigment-cyan`, `--pigment-sky`, `--pigment-sky-pale`] },
+        { name: `כחול־ציאן`, comp: `כתום`, role: `ביניים`, colors: [`--pigment-cobalt`, `--pigment-sky`, `--pigment-sky-pale`] },
+        { name: `כחול`, comp: `צהוב`, role: `יסוד אור (RGB)`, colors: [`--pigment-blue-light`, `--pigment-ultramarine`, `--pigment-sky`] },
+        { name: `סגול`, comp: `ירוק־צהוב`, role: `ביניים`, colors: [`--pigment-violet`, `--pigment-shadow-cool`, `--pigment-grey-neutral`] },
+        { name: `מג'נטה`, comp: `ירוק`, role: `צבע יסוד (דפוס)`, colors: [`--pigment-magenta`, `--pigment-alizarin`, `--pigment-shadow-warm`] },
+        { name: `מג'נטה־אדום`, comp: `ירוק־ציאן`, role: `ביניים`, colors: [`--pigment-alizarin`, `--pigment-cadmium-red`, `--pigment-shadow-warm`] },
+        { name: `אדום`, comp: `ציאן`, role: `יסוד אור (RGB)`, colors: [`--pigment-cadmium-red`, `--pigment-sienna`, `--pigment-shadow-warm`] },
+        { name: `כתום`, comp: `כחול־ציאן`, role: `ביניים`, colors: [`--pigment-orange`, `--pigment-ochre`, `--pigment-ochre-wash`] }
+      ]
+    };
+
+    function polarPath(rInner, rOuter, startDeg, endDeg) {
+      const toRad = function (deg) { return (deg - 90) * Math.PI / 180; };
+      const a1 = toRad(startDeg);
+      const a2 = toRad(endDeg);
+      const x1 = rOuter * Math.cos(a1), y1 = rOuter * Math.sin(a1);
+      const x2 = rOuter * Math.cos(a2), y2 = rOuter * Math.sin(a2);
+      const x3 = rInner * Math.cos(a2), y3 = rInner * Math.sin(a2);
+      const x4 = rInner * Math.cos(a1), y4 = rInner * Math.sin(a1);
+      return `M ${x1.toFixed(1)} ${y1.toFixed(1)} A ${rOuter} ${rOuter} 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)} L ${x3.toFixed(1)} ${y3.toFixed(1)} A ${rInner} ${rInner} 0 0 0 ${x4.toFixed(1)} ${y4.toFixed(1)} Z`;
+    }
+
+    function renderColorWheel() {
+      const group = document.getElementById('wheel-segments-group');
+      if (!group) return;
+      const items = wheelData[activeWheelModel];
+      const compIdx = (activeWheelIndex + 6) % 12;
+
+      let html = ``;
+      const rings = [
+        { rIn: 120, rOut: 162, cIdx: 0 },
+        { rIn: 76,  rOut: 118, cIdx: 1 },
+        { rIn: 34,  rOut: 74,  cIdx: 2 }
+      ];
+
+      for (let i = 0; i < 12; i++) {
+        const sDeg = i * 30 - 15;
+        const eDeg = (i + 1) * 30 - 15;
+        const isSelected = (i === activeWheelIndex);
+        const isComp = (i === compIdx);
+        const strokeColor = (isSelected || isComp) ? `var(--on-surface)` : `var(--pigment-paper-light)`;
+        const strokeWidth = isSelected ? `3` : (isComp ? `2.2` : `1.2`);
+
+        rings.forEach(function (ring) {
+          const d = polarPath(ring.rIn, ring.rOut, sDeg, eDeg);
+          html += `<path d="${d}" fill="var(${items[i].colors[ring.cIdx]})" stroke="${strokeColor}" stroke-width="${strokeWidth}" style="cursor:pointer;" onclick="selectWheelSlice(${i})" />`;
+        });
+      }
+
+      const aSel = (activeWheelIndex * 30 - 90) * Math.PI / 180;
+      const aComp = (compIdx * 30 - 90) * Math.PI / 180;
+      const rMid = 96;
+      html += `<circle cx="0" cy="0" r="30" fill="var(--pigment-paper-light)" stroke="var(--on-surface)" stroke-width="1.2" />`;
+      html += `<line x1="${(rMid * Math.cos(aSel)).toFixed(1)}" y1="${(rMid * Math.sin(aSel)).toFixed(1)}" x2="${(rMid * Math.cos(aComp)).toFixed(1)}" y2="${(rMid * Math.sin(aComp)).toFixed(1)}" stroke="var(--on-surface)" stroke-width="2" stroke-dasharray="4 3" />`;
+      html += `<circle cx="${(rMid * Math.cos(aSel)).toFixed(1)}" cy="${(rMid * Math.sin(aSel)).toFixed(1)}" r="5" fill="var(--on-surface)" />`;
+      html += `<circle cx="${(rMid * Math.cos(aComp)).toFixed(1)}" cy="${(rMid * Math.sin(aComp)).toFixed(1)}" r="5" fill="var(--tertiary)" />`;
+
+      group.innerHTML = html;
+
+      const headingEl = document.getElementById('wheel-model-heading');
+      const readoutEl = document.getElementById('wheel-pair-readout');
+      const cur = items[activeWheelIndex];
+      if (headingEl) {
+        headingEl.textContent = activeWheelModel === `ryb`
+          ? `גלגל מסורתי לציור (RYB) · לחצו על גוון לבדיקת המשלים שלו`
+          : `גלגל מודרני (RGB / CMYK) · לחצו על גוון לבדיקת המשלים שלו`;
+      }
+      if (readoutEl && cur) {
+        readoutEl.textContent = `נבחר: ${cur.name} (${cur.role}) · משלים נגדי: ${cur.comp}`;
+      }
+    }
+
+    function selectWheelSlice(idx) {
+      activeWheelIndex = idx;
+      renderColorWheel();
+    }
+
+    function setWheelModel(model) {
+      activeWheelModel = model;
+      const rybBtn = document.getElementById('wheel-ryb-btn');
+      const cmyBtn = document.getElementById('wheel-cmy-btn');
+      if (rybBtn) rybBtn.classList.toggle('is-active', model === 'ryb');
+      if (cmyBtn) cmyBtn.classList.toggle('is-active', model === 'cmyk');
+      renderColorWheel();
+    }
+
+    /* Clean vs Muddy Pigment Mixer */
+    let dirtyPalette = false;
+    const pigments = {
+      cobalt:    { name: `כחול קובלט`,            token: `--pigment-cobalt` },
+      cadRed:    { name: `אדום קדמיום`,           token: `--pigment-cadmium-red` },
+      cadYellow: { name: `צהוב קדמיום`,           token: `--pigment-cadmium-yellow` },
+      alizarin:  { name: `אליזרין קרימזון`,       token: `--pigment-alizarin` },
+      ochre:     { name: `אוכרה צהובה (PY43)`,    token: `--pigment-ochre` },
+      sienna:    { name: `סיינה שרופה (PR102)`,   token: `--pigment-sienna` },
+      green:     { name: `ירוק`,                  token: `--pigment-green` },
+      umber:     { name: `אומברה טרייה`,          token: `--pigment-umber` }
+    };
+
+    const mixRules = {
+      'cobalt+sienna':    { token: `--pigment-shadow-cool`, name: `אפור־צל טבעי`, note: `זוג משלימים קלאסי: כחול קובלט קר וסיינה שרופה חמה מבטלים זה את זה ויוצרים אפור עמוק לצללים.` },
+      'cadRed+green':     { token: `--pigment-umber`,       name: `חום־אדמה מאוזן`, note: `אדום וירוק הם צבעים משלימים — ערבובם מעדן את הירוק הזרחני ויוצר חום טבעי לנופים.` },
+      'alizarin+green':   { token: `--pigment-olive`,       name: `ירוק זית מרוכך`, note: `מג'נטה־אליזרין הוא המשלים של ירוק: נגיעה ממנו הופכת ירוק בהיר לזית מציאותי.` },
+      'cobalt+cadYellow': { token: `--pigment-green`,       name: `ירוק נקי`,       note: `ערבוב של שני צבעי יסוד נקיים על פלטה נקייה מניב ירוק חי וצלול.` },
+      'cadRed+cadYellow':{ token: `--pigment-orange`,      name: `כתום בוהק`,     note: `ערבוב של אדום וצהוב יוצר צבע משני חם ודומיננטי — מעולה ל־10% אקסנט.` },
+      'cobalt+alizarin':  { token: `--pigment-violet`,      name: `סגול עמוק`,     note: `שילוב כחול ואדום־ורדרד מפיק סגול עשיר שמתאים לצללי דמדומים.` },
+      'ochre+cobalt':     { token: `--pigment-olive`,       name: `ירוק־טבע מרוכך`, note: `במקום צהוב בוהק, אוכרה צהובה + כחול יוצרים ירוק שיחים ונוף בכרומה בינונית.` }
+    };
+
+    function toggleDirtyPalette() {
+      dirtyPalette = !dirtyPalette;
+      const btn = document.getElementById('dirty-palette-btn');
+      if (btn) btn.classList.toggle('btn-cinnabar', dirtyPalette);
+      if (btn) btn.classList.toggle('is-active', dirtyPalette);
+      updatePigmentMix();
+    }
+
+    function updatePigmentMix() {
+      const selA = document.getElementById('pigment-a-select');
+      const selB = document.getElementById('pigment-b-select');
+      if (!selA || !selB) return;
+
+      const aKey = selA.value;
+      const bKey = selB.value;
+      const pA = pigments[aKey];
+      const pB = pigments[bKey];
+
+      const swA = document.getElementById('mix-swatch-a');
+      const swB = document.getElementById('mix-swatch-b');
+      const lbA = document.getElementById('mix-label-a');
+      const lbB = document.getElementById('mix-label-b');
+      const swR = document.getElementById('mix-swatch-result');
+      const lbR = document.getElementById('mix-label-result');
+      const exp = document.getElementById('mix-explanation');
+
+      if (swA && pA) swA.style.background = `var(${pA.token})`;
+      if (swB && pB) swB.style.background = `var(${pB.token})`;
+      if (lbA && pA) lbA.textContent = pA.name;
+      if (lbB && pB) lbB.textContent = pB.name;
+
+      if (dirtyPalette) {
+        if (swR) swR.style.background = `var(--pigment-mud)`;
+        if (lbR) lbR.textContent = `תערובת "בוצית" עכורה`;
+        if (exp) exp.textContent = `טיפ 2 בפעולה: כאשר הפלטה מלוכלכת משאריות מים וצבע ישנים, שלושה וארבעה פיגמנטים מתנגשים יחד והגוון מאבד חיים והופך לחום־אפור עכור ("בוץ"). נקו את הפלטה!`;
+        return;
+      }
+
+      if (aKey === bKey) {
+        if (swR && pA) swR.style.background = `var(${pA.token})`;
+        if (lbR && pA) lbR.textContent = pA.name;
+        if (exp) exp.textContent = `בחרו שני פיגמנטים שונים כדי לבחון ערבוב נקי בין יסוד, משני או משלים.`;
+        return;
+      }
+
+      const key1 = `${aKey}+${bKey}`;
+      const key2 = `${bKey}+${aKey}`;
+      const match = mixRules[key1] || mixRules[key2];
+      if (match) {
+        if (swR) swR.style.background = `var(${match.token})`;
+        if (lbR) lbR.textContent = match.name;
+        if (exp) exp.textContent = match.note;
+      } else {
+        if (swR) swR.style.background = `var(--pigment-shadow-warm)`;
+        if (lbR) lbR.textContent = `גוון אדמה מאופק`;
+        if (exp) exp.textContent = `שילוב זה מרכך את הרוויה הטבעית של הפיגמנטים ויוצר גוון ביניים רגוע המתאים לרקע (60% דומיננט).`;
+      }
+    }
+
+    /* --- 5. Value Check & 60-30-10 Composition Lab --- */
+    let valueGrayscale = false;
+    let compScheme = `classic`;
+    let compHueShift = 0;
+
+    function toggleValueGrayscale() {
+      valueGrayscale = !valueGrayscale;
+      const btn = document.getElementById('value-gray-btn');
+      if (btn) {
+        btn.classList.toggle('btn-cinnabar', valueGrayscale);
+        btn.classList.toggle('is-active', valueGrayscale);
+        btn.textContent = valueGrayscale ? `חזור לתצוגת צבע מלא` : `הפעל בדיקת גווני אפור (Value Check)`;
+      }
+      renderValueCompositionCanvas();
+    }
+
+    function setCompositionScheme(scheme, btn) {
+      compScheme = scheme;
+      const buttons = btn && btn.parentElement ? btn.parentElement.querySelectorAll('button') : [];
+      buttons.forEach(function (b) { b.classList.remove('is-active'); });
+      if (btn) btn.classList.add('is-active');
+
+      const b60 = document.getElementById('bar-60');
+      const b30 = document.getElementById('bar-30');
+      const b10 = document.getElementById('bar-10');
+      const desc = document.getElementById('comp-scheme-desc');
+
+      if (scheme === `classic`) {
+        if (b60) { b60.style.width = `60%`; b60.style.background = `var(--pigment-sky)`; b60.textContent = `60% רקע`; }
+        if (b30) { b30.style.width = `30%`; b30.style.background = `var(--pigment-ochre)`; b30.textContent = `30% נושא`; }
+        if (b10) { b10.style.width = `10%`; b10.style.background = `var(--tertiary)`; b10.textContent = `10%`; }
+        if (desc) desc.innerHTML = `<strong>מצב מאוזן (60/30/10):</strong> השמיים והכביש (הדומיננט, 60%) נשארים רגועים כדי לתמוך בבית המואר (הטוניק, 30%), בעוד הסוכך האדום (האקסנט, 10%) מושך את העין אל המוקד.`;
+      } else if (scheme === `merged`) {
+        if (b60) { b60.style.width = `60%`; b60.style.background = `var(--pigment-shadow-cool)`; b60.textContent = `60% רקע`; }
+        if (b30) { b30.style.width = `35%`; b30.style.background = `var(--pigment-sky)`; b30.textContent = `35% נבלע`; }
+        if (b10) { b10.style.width = `5%`; b10.style.background = `var(--pigment-sky-pale)`; b10.textContent = `5%`; }
+        if (desc) desc.innerHTML = `<strong>היטמעות הנושא ברקע:</strong> כאשר ערכי הבהירות והגוון של הבית דומים מדי לרקע, הנושא מאבד את ההפרדה ונבלע פנימה. שבירת חוק כזו נעשית רק במכוון ליצירת תחושת אי־נחת.`;
+      } else {
+        if (b60) { b60.style.width = `60%`; b60.style.background = `var(--pigment-ochre-wash)`; b60.textContent = `60% טון בהיר`; }
+        if (b30) { b30.style.width = `30%`; b30.style.background = `var(--pigment-sienna)`; b30.textContent = `30% בינוני`; }
+        if (b10) { b10.style.width = `10%`; b10.style.background = `var(--pigment-umber)`; b10.textContent = `10% כהה`; }
+        if (desc) desc.innerHTML = `<strong>מונוכרום אורבני:</strong> ציור שלם במשפחת צבע אחת (אוכרה־סיינה־אומברה). כאן אין תחרות בין צבעים, וכל ההפרדה מבוססת על פערי בהיר וכהה בלבד.`;
+      }
+      renderValueCompositionCanvas();
+    }
+
+    function onHueShiftInput(val) {
+      compHueShift = Number(val);
+      const lbl = document.getElementById('hue-shift-label');
+      if (lbl) lbl.textContent = `${compHueShift}°`;
+      renderValueCompositionCanvas();
+    }
+
+    function resetCompositionLab() {
+      valueGrayscale = false;
+      compHueShift = 0;
+      const slider = document.getElementById('hue-shift-slider');
+      const lbl = document.getElementById('hue-shift-label');
+      const btnGray = document.getElementById('value-gray-btn');
+      if (slider) slider.value = 0;
+      if (lbl) lbl.textContent = `0°`;
+      if (btnGray) {
+        btnGray.classList.remove('btn-cinnabar', 'is-active');
+        btnGray.textContent = `הפעל בדיקת גווני אפור (Value Check)`;
+      }
+      const classicBtn = document.querySelector('#sec-value .btn-row[role="group"] button');
+      setCompositionScheme('classic', classicBtn);
+    }
+
+    function renderValueCompositionCanvas() {
+      const canvas = document.getElementById('value-comp-canvas');
+      if (!canvas) return;
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      const w = Math.max(300, Math.floor(rect.width));
+      const h = Math.max(300, Math.floor(rect.height));
+      if (canvas.width !== w * dpr || canvas.height !== h * dpr) {
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+      }
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const cPaper = getTokenColor('--pigment-paper-light');
+      const cInk = getTokenColor('--on-surface');
+      const cSky = getTokenColor('--pigment-sky');
+      const cSkyPale = getTokenColor('--pigment-sky-pale');
+      const cOchre = getTokenColor('--pigment-ochre');
+      const cOchreWash = getTokenColor('--pigment-ochre-wash');
+      const cSienna = getTokenColor('--pigment-sienna');
+      const cUmber = getTokenColor('--pigment-umber');
+      const cShadowCool = getTokenColor('--pigment-shadow-cool');
+      const cRed = getTokenColor('--pigment-cadmium-red');
+      const cOlive = getTokenColor('--pigment-olive');
+
+      ctx.clearRect(0, 0, w, h);
+      ctx.save();
+
+      const filters = [];
+      if (compHueShift !== 0 && compScheme !== 'mono') {
+        filters.push(`hue-rotate(${compHueShift}deg)`);
+      }
+      if (valueGrayscale) {
+        filters.push(`grayscale(100%)`);
+      }
+      ctx.filter = filters.length ? filters.join(' ') : 'none';
+
+      const sx = w / 660;
+      const sy = h / 360;
+      ctx.scale(sx, sy);
+
+      let skyColor = cSky;
+      let hillColor = cOlive;
+      let roadColor = cSkyPale;
+      let wallLight = cOchreWash;
+      let wallShadow = cShadowCool;
+      let roofColor = cSienna;
+      let accentColor = cRed;
+
+      if (compScheme === 'merged') {
+        skyColor = cShadowCool;
+        hillColor = cShadowCool;
+        roadColor = cSky;
+        wallLight = cSky;
+        wallShadow = cShadowCool;
+        roofColor = cSkyPale;
+        accentColor = cSkyPale;
+      } else if (compScheme === 'mono') {
+        skyColor = cOchreWash;
+        hillColor = cSienna;
+        roadColor = cPaper;
+        wallLight = cOchre;
+        wallShadow = cUmber;
+        roofColor = cUmber;
+        accentColor = cUmber;
+      }
+
+      ctx.fillStyle = skyColor;
+      ctx.fillRect(0, 0, 660, 230);
+
+      ctx.fillStyle = hillColor;
+      ctx.beginPath();
+      ctx.moveTo(0, 210);
+      ctx.quadraticCurveTo(180, 155, 390, 195);
+      ctx.lineTo(660, 180);
+      ctx.lineTo(660, 265);
+      ctx.lineTo(0, 265);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.fillStyle = roadColor;
+      ctx.fillRect(0, 265, 660, 95);
+
+      ctx.fillStyle = wallLight;
+      ctx.fillRect(360, 108, 175, 165);
+      ctx.fillStyle = wallShadow;
+      ctx.beginPath();
+      ctx.moveTo(285, 126);
+      ctx.lineTo(360, 108);
+      ctx.lineTo(360, 273);
+      ctx.lineTo(285, 265);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.fillStyle = roofColor;
+      ctx.beginPath();
+      ctx.moveTo(276, 128);
+      ctx.lineTo(360, 72);
+      ctx.lineTo(548, 92);
+      ctx.lineTo(535, 112);
+      ctx.lineTo(360, 108);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.fillStyle = wallShadow;
+      ctx.beginPath();
+      ctx.moveTo(285, 265);
+      ctx.lineTo(360, 273);
+      ctx.lineTo(220, 340);
+      ctx.lineTo(130, 315);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.fillStyle = accentColor;
+      ctx.fillRect(425, 192, 68, 22);
+      ctx.fillRect(442, 214, 34, 59);
+
+      ctx.strokeStyle = cInk;
+      ctx.lineWidth = 1.8;
+      ctx.lineJoin = 'round';
+      ctx.beginPath();
+      ctx.rect(360, 108, 175, 165);
+      ctx.moveTo(285, 265);
+      ctx.lineTo(285, 126);
+      ctx.lineTo(360, 72);
+      ctx.lineTo(548, 92);
+      ctx.rect(384, 134, 28, 38);
+      ctx.rect(476, 134, 28, 38);
+      ctx.rect(425, 192, 68, 22);
+      ctx.rect(442, 214, 34, 59);
+      ctx.moveTo(0, 265);
+      ctx.lineTo(285, 265);
+      ctx.moveTo(535, 273);
+      ctx.lineTo(660, 273);
+      ctx.stroke();
+
+      ctx.filter = 'none';
+      ctx.direction = 'rtl';
+      ctx.font = '600 13px Rubik, sans-serif';
+      const badge = valueGrayscale
+        ? `מצב בדיקת ערכים (גווני אפור) — הצורה נשארת קריאה?`
+        : `תצוגת צבע · תרכיב 60 / 30 / 10`;
+      const tw = ctx.measureText(badge).width;
+      ctx.fillStyle = cPaper;
+      ctx.strokeStyle = cInk;
+      ctx.lineWidth = 1.2;
+      ctx.fillRect(640 - tw - 24, 14, tw + 24, 28);
+      ctx.strokeRect(640 - tw - 24, 14, tw + 24, 28);
+      ctx.fillStyle = cInk;
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(badge, 640 - 12, 28);
+
+      ctx.restore();
+    }
+
+    /* --- 6. Tamara Berlin's 10 Golden Tips Checklist --- */
+    const goldenTips = [
+      {
+        id: 1,
+        cat: `prep`,
+        catLabel: `הכנה והתבוננות`,
+        title: `חיבור רגשי לפני שמתחילים`,
+        text: `כדאי להתחבר רגשית לנושא לפני שמציירים אותו — להקדיש רגע שקט לבחירת הזווית ולהתבוננות אמיתית.`
+      },
+      {
+        id: 2,
+        cat: `color`,
+        catLabel: `צבע, ערך ופלטה`,
+        title: `פלטה נקייה מונעת ציור "בוצי"`,
+        text: `אם הצבעוניות לא עובדת בציור, ודאו שהפלטה והמים נקיים. לעיתים קרובות ציור עכור הוא פשוט תוצאה של פלטה מלוכלכת.`
+      },
+      {
+        id: 3,
+        cat: `build`,
+        catLabel: `בנייה ומוקד`,
+        title: `אנדרפיינטינג שובר את חרדת הדף הלבן`,
+        text: `שכבת צבע ראשונית ודלילה מקלה על תהליך העבודה, מאחדת את הטמפרטורה ומעלימה את הרתיעה מדף ריק.`
+      },
+      {
+        id: 4,
+        cat: `build`,
+        catLabel: `בנייה ומוקד`,
+        title: `בינוניים וכהים תחילה (ובהירים בסוף)`,
+        text: `בפסטל, גואש, שמן ואקריליק מתחילים בגוונים בינוניים וכהים ושומרים את ההבהרות לסוף. באקוורל — בדיוק הפוך (מהבהיר לכהה).`
+      },
+      {
+        id: 5,
+        cat: `build`,
+        catLabel: `בנייה ומוקד`,
+        title: `תכנון נקודת מיקוד ברורה`,
+        text: `קבעו מראש היכן העין של הצופה צריכה לנחות — ורכזו שם את הניגוד החזק ביותר כדי ליצור עניין.`
+      },
+      {
+        id: 6,
+        cat: `color`,
+        catLabel: `צבע, ערך ופלטה`,
+        title: `זה לא הצבע — זה הערך (Value)!`,
+        text: `דיוק בערכי הבהירות והכהות של כל כתם חשוב יותר מהניסיון לקלוע לצבע המדויק שמופיע במציאות.`
+      },
+      {
+        id: 7,
+        cat: `color`,
+        catLabel: `צבע, ערך ופלטה`,
+        title: `היחסים והיחסיות בין הצבעים`,
+        text: `ציור משכנע בנוי על היחסים שבין כל הצבעים שעל הדף, ולא על גוון בודד שנמדד בבידוד.`
+      },
+      {
+        id: 8,
+        cat: `prep`,
+        catLabel: `הכנה והתבוננות`,
+        title: `התבוננות יומיומית באור ובצבע`,
+        text: `שימו לב ביום־יום איך נראה בניין לבן בשעת הזהב או בצל. התרגול המתמיד של העין מקפיץ את יכולת הציור.`
+      },
+      {
+        id: 9,
+        cat: `build`,
+        catLabel: `בנייה ומוקד`,
+        title: `לבנות מכללי לפרטים — כמו פירמידה`,
+        text: `מתחילים ממסות גדולות ומעמוד השדרה של הקומפוזיציה, ורק בשלבים האחרונים מוסיפים פרטים קטנים.`
+      },
+      {
+        id: 10,
+        cat: `prep`,
+        catLabel: `הכנה והתבוננות`,
+        title: `רישום מקדים קטן (Thumbnail Sketch)`,
+        text: `רישום זעיר לפני כל ציור עוזר לתכנן קומפוזיציה וטונאליות, עושה סדר בראש ומונע תקלות מאוחרות.`
+      }
+    ];
+
+    function renderTipsGrid() {
+      const container = document.getElementById('tips-grid');
+      const progEl = document.getElementById('tips-progress-text');
+      if (!container) return;
+
+      const filtered = activeTipFilter === `all`
+        ? goldenTips
+        : goldenTips.filter(function (t) { return t.cat === activeTipFilter; });
+
+      let html = ``;
+      filtered.forEach(function (tip) {
+        const isDone = appState.checkedTips.indexOf(tip.id) !== -1;
+        html += `
+          <article class="tip-card ${isDone ? 'is-done' : ''}">
+            <div class="tip-header">
+              <span class="tip-num">#${tip.id}</span>
+              <span class="tip-tag">${tip.catLabel}</span>
+            </div>
+            <h3 style="font-size: 1.08rem; font-weight: 700;">${tip.title}</h3>
+            <p class="prose-muted">${tip.text}</p>
+            <button type="button" class="tip-check-btn" onclick="toggleTipCheck(${tip.id})" aria-pressed="${isDone ? 'true' : 'false'}">
+              ${isDone ? `תורגל בסקיצה ✓` : `סמן כתורגל`}
+            </button>
+          </article>
+        `;
+      });
+
+      container.innerHTML = html;
+      if (progEl) {
+        progEl.textContent = `תורגלו: ${appState.checkedTips.length} מתוך ${goldenTips.length}`;
+      }
+    }
+
+    function filterTips(cat, btn) {
+      activeTipFilter = cat;
+      const buttons = btn && btn.parentElement ? btn.parentElement.querySelectorAll('button') : [];
+      buttons.forEach(function (b) { b.classList.remove('is-active'); });
+      if (btn) btn.classList.add('is-active');
+      renderTipsGrid();
+    }
+
+    async function toggleTipCheck(tipId) {
+      const idx = appState.checkedTips.indexOf(tipId);
+      if (idx === -1) appState.checkedTips.push(tipId);
+      else appState.checkedTips.splice(idx, 1);
+
+      renderTipsGrid();
+      await persistAppState();
+    }
+
+    async function resetTipsProgress(btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `לחצו שוב לאיפוס`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.textContent = `איפוס סימונים`;
+      }
+      appState.checkedTips = [];
+      renderTipsGrid();
+      await persistAppState();
+    }
+
+    /* --- Persistence via notebookAppApi --- */
+    async function persistAppState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState({
+            checkedTips: appState.checkedTips,
+            customFocus: appState.customFocus
+          });
+        }
+      } catch (err) {
+        // Non-fatal in standalone preview
+      }
+    }
+
+    /* --- App Initialization --- */
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (Array.isArray(saved.checkedTips)) {
+              appState.checkedTips = saved.checkedTips;
+            }
+            if (typeof saved.customFocus === 'string' && saved.customFocus.trim()) {
+              appState.customFocus = saved.customFocus;
+              const inp = document.getElementById('custom-focus-input');
+              const sentEl = document.getElementById('focus-sentence-display');
+              if (inp) inp.value = saved.customFocus;
+              if (sentEl) sentEl.textContent = `"${saved.customFocus}"`;
+            }
+          }
+        }
+      } catch (err) {
+        // Continue with empty defaults
+      }
+
+      initChapterTabs();
+      updateAnimText();
+      renderAnimCanvas();
+      renderColorWheel();
+      updatePigmentMix();
+      renderValueCompositionCanvas();
+      renderTipsGrid();
+
+      window.addEventListener('resize', function () {
+        renderAnimCanvas();
+        renderValueCompositionCanvas();
+      });
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>

@@ -338,6 +338,16 @@
       "url": "https://yoyafe.github.io/tzeida/jerusalem/sketch/",
       "desc": "מסלול רישום אורבני בירושלים.",
       "category": "גיאוגרפיה היסטורית"
+    },
+    {
+      "id": "drawing",
+      "title": "ציור ורישום",
+      "group": "drawing",
+      "kind": "site",
+      "val": 12,
+      "url": "../drawing/",
+      "desc": "מחברת שדה: צבע, אור ורישום עירוני — מדריך אינטראקטיבי לתורת הצבע ולאורבן סקטצ'ינג.",
+      "category": "אמנות"
     }
   ],
   "links": [
@@ -589,6 +599,29 @@
       "source": "east-side",
       "target": "east-side-underworld",
       "kind": "hierarchy"
+    },
+    {
+      "source": "sun",
+      "target": "drawing",
+      "kind": "hierarchy"
+    },
+    {
+      "source": "drawing",
+      "target": "warsaw-sketch",
+      "kind": "topic",
+      "label": "סיורי רישום אורבני"
+    },
+    {
+      "source": "drawing",
+      "target": "prague-sketch",
+      "kind": "topic",
+      "label": "סיורי רישום אורבני"
+    },
+    {
+      "source": "drawing",
+      "target": "jerusalem-sketch",
+      "kind": "topic",
+      "label": "סיורי רישום אורבני"
     }
   ]
 }

@@ -46,6 +46,7 @@
     'yafe-library': './assets/logos/yafe-library.png',
     'east-side': './assets/logos/east-side.png',
     kitatanach: './assets/logos/kitatanach.png',
+    drawing: './assets/logos/drawing.svg',
   };
 
   function logoGroupFor(group){
