@@ -348,6 +348,16 @@
       "url": "../drawing/",
       "desc": "מחברת שדה: צבע, אור ורישום עירוני — מדריך אינטראקטיבי לתורת הצבע ולאורבן סקטצ'ינג.",
       "category": "אמנות"
+    },
+    {
+      "id": "drawing-inkwash",
+      "title": "רישום עירוני בדיו מדולל במים",
+      "group": "drawing",
+      "kind": "page",
+      "val": 8,
+      "url": "../drawing/ink-wash/",
+      "desc": "מדריך Line & Wash: ארגז כלים, סולם ערכים, דיו עמיד מול מסיס, טכניקות שילוב ואתגר 15 הדקות.",
+      "category": "אמנות"
     }
   ],
   "links": [
@@ -622,6 +632,11 @@
       "target": "jerusalem-sketch",
       "kind": "topic",
       "label": "סיורי רישום אורבני"
+    },
+    {
+      "source": "drawing",
+      "target": "drawing-inkwash",
+      "kind": "hierarchy"
     }
   ]
 }

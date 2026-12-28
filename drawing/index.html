@@ -259,6 +259,35 @@
       user-select: none;
     }
 
+    /* Related-guide banner linking to sibling pages in the drawing/painting sector */
+    .related-guide-bar {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      font-size: var(--label-size);
+    }
+
+    .related-guide-bar .kicker-inline {
+      font-weight: 600;
+      color: var(--secondary);
+      white-space: nowrap;
+    }
+
+    .related-guide-bar a {
+      color: var(--tertiary);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .related-guide-bar a:hover {
+      text-decoration: underline;
+    }
+
     /* --- Chapter tab bar (replaces the old scroll-to-anchor nav) --- */
     .tab-bar-shell {
       position: sticky;
@@ -902,6 +931,11 @@
         <div class="seal-stamp" aria-label="חותמת מחברת השדה">מחברת שדה · אורבן סקטצ'ינג</div>
       </div>
     </header>
+
+    <div class="related-guide-bar">
+      <span class="kicker-inline">בסקטור ציור ורישום:</span>
+      <a href="./ink-wash/">מדריך רישום עירוני בדיו מדולל במים (Line &amp; Wash) ←</a>
+    </div>
 
     <!-- TAB BAR (7 chapters, one visible at a time) -->
     <div class="tab-bar-shell">
