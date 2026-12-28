@@ -45,7 +45,7 @@
     recipes: './assets/logos/recipes.png',
     'yafe-library': './assets/logos/yafe-library.png',
     'east-side': './assets/logos/east-side.png',
-    // kitatanach: pending the yeshiva's logo file
+    kitatanach: './assets/logos/kitatanach.png',
   };
 
   function logoGroupFor(group){
