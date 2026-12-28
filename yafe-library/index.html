@@ -80,9 +80,11 @@ button.vol:focus-visible{outline:3px solid var(--brass);outline-offset:4px;borde
 .fig-history .legs{animation-delay:-.9s}
 .fig-chochma{left:60%;bottom:-9px;width:119px;height:165px;--split:79%}
 .fig-chochma .legs{animation-delay:-1.7s}
+.fig-art{left:9%;bottom:-6px;width:148px;height:138px;--split:80%}
+.fig-art .legs{animation-delay:-1.3s}
 .fig-muzi{left:6px;bottom:-45px;width:105px;height:158px;--split:62%;z-index:6}
 .fig-muzi .legs{animation-delay:-.4s}
-@media(max-width:760px){.fig-kodesh{left:2%;height:140px;width:73px;bottom:-6px}.fig-history{left:12%;height:140px;width:112px;bottom:-7px}.fig-chochma{left:56%;height:140px;width:102px;bottom:-3px}.fig-muzi{height:126px;width:84px;bottom:-35px}}
+@media(max-width:760px){.fig-kodesh{left:2%;height:140px;width:73px;bottom:-6px}.fig-history{left:12%;height:140px;width:112px;bottom:-7px}.fig-chochma{left:56%;height:140px;width:102px;bottom:-3px}.fig-art{left:4%;height:118px;width:126px;bottom:-5px}.fig-muzi{height:126px;width:84px;bottom:-35px}}
 footer{text-align:center;color:#8a7554;font-size:13px;font-weight:300;margin-top:34px}
 @media(max-width:760px){.books{right:18px}.shelf .back{height:280px}.book{height:254px;width:calc(var(--w,84px) * .857)}.gap{height:254px}.table{padding:34px 16px}.case{padding:16px 12px 6px}}
 /* online reader */
@@ -149,13 +151,14 @@ footer{text-align:center;color:#8a7554;font-size:13px;font-weight:300;margin-top
 <header>
 <h1>יפה – הוצאה לאור</h1>
 <div class="rule"></div>
-<p>חדר הספרים · שלושה מדפים, ושולחן אחד</p>
+<p>חדר הספרים · ארבעה מדפים, ושולחן אחד</p>
 </header>
 
 <section class="case" aria-label="ארון הספרים">
 <div class="shelf"><div class="back"><div class="books" id="shelf-kodesh"></div></div><div class="figwrap fig-kodesh" role="img" aria-label="פסלון פיקסרי של חכם זקן קורא, יושב על מדף קודש ורגליו משתלשלות" style="--fig:url(assets/figurines/fig-kodesh.png)"><div class="layer legs" style="clip-path:inset(66% 0 0 0)"></div><div class="layer" style="clip-path:inset(0 0 32% 0)"></div></div><div class="plank"><span class="plaque">קודש</span></div></div>
 <div class="shelf"><div class="back"><div class="books" id="shelf-history"></div></div><div class="figwrap fig-history" role="img" aria-label="פסלון פיקסרי של אביר קורא, יושב על מדף היסטוריה ורגליו משתלשלות" style="--fig:url(assets/figurines/fig-history.png)"><div class="layer legs" style="clip-path:inset(65% 0 0 0)"></div><div class="layer" style="clip-path:inset(0 0 33% 0)"></div></div><div class="plank"><span class="plaque">היסטוריה</span></div></div>
 <div class="shelf"><div class="back"><div class="books" id="shelf-chochma"></div></div><div class="figwrap fig-chochma" role="img" aria-label="פסלון פיקסרי של פנדה חכם קורא, יושב על מדף חכמה ורגליו משתלשלות" style="--fig:url(assets/figurines/fig-chochma.png)"><div class="layer legs" style="clip-path:inset(79% 0 0 0)"></div><div class="layer" style="clip-path:inset(0 0 19% 0)"></div></div><div class="plank"><span class="plaque">חכמה</span></div></div>
+<div class="shelf"><div class="back"><div class="books" id="shelf-art"></div></div><div class="figwrap fig-art" role="img" aria-label="פסלון פיקסרי של שועל צייר עם כומתה, פלטת צבעים ומכחול, יושב על מדף יצירה ואמנות" style="--fig:url(assets/figurines/fig-art.png)"><div class="layer legs" style="clip-path:inset(80% 0 0 0)"></div><div class="layer" style="clip-path:inset(0 0 20% 0)"></div></div><div class="plank"><span class="plaque">יצירה ואמנות</span></div></div>
 </section>
 <p class="hint">לחיצה על שדרה שולפת את הספר מן המדף · לחיצה על הכריכה על השולחן פותחת אותו לקריאה מקוונת</p>
 
@@ -200,7 +203,7 @@ for(const [id,b] of Object.entries(BOOKS)){
     }
   }
 }
-for(const shelfId of ['kodesh','history','chochma']){
+for(const shelfId of ['kodesh','history','chochma','art']){
   const shelf=document.getElementById('shelf-'+shelfId);
   if(shelf.children.length){
     const end=document.createElement('div');end.className='bookend';
