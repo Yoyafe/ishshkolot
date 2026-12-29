@@ -358,6 +358,16 @@
       "url": "../drawing/ink-wash/",
       "desc": "מדריך Line & Wash: ארגז כלים, סולם ערכים, דיו עמיד מול מסיס, טכניקות שילוב ואתגר 15 הדקות.",
       "category": "אמנות"
+    },
+    {
+      "id": "quantum",
+      "title": "עידן המחשוב הקוונטי",
+      "group": "quantum",
+      "kind": "site",
+      "val": 14,
+      "url": "../quantum/",
+      "desc": "לקסיקון ומדריך אינטראקטיביים למחשוב קוונטי — אקסיומות, טכנולוגיות חומרה, מפת מושגים ופודקאסט.",
+      "category": "מדע"
     }
   ],
   "links": [
@@ -636,6 +646,11 @@
     {
       "source": "drawing",
       "target": "drawing-inkwash",
+      "kind": "hierarchy"
+    },
+    {
+      "source": "sun",
+      "target": "quantum",
       "kind": "hierarchy"
     }
   ]

@@ -1,0 +1,2211 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>לקסיקון המושגים והמדריך לעידן המחשוב הקוונטי | איששכולות</title>
+  <meta name="description" content="מדריך ולקסיקון אינטראקטיביים למחשוב קוונטי: חוקי היסוד האקסיומטיים, אבני הבניין ההנדסיות, השוואת 7 טכנולוגיות חומרה, והזירה הישראלית.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="לקסיקון והמדריך לעידן המחשוב הקוונטי">
+  <meta property="og:description" content="מדריך ולקסיקון אינטראקטיביים למחשוב קוונטי — איששכולות.">
+  <meta property="og:url" content="https://yoyafe.github.io/ishshkolot/quantum/">
+  <meta property="og:locale" content="he_IL">
+  <link rel="canonical" href="https://yoyafe.github.io/ishshkolot/quantum/">
+  <link rel="icon" type="image/png" href="../favicon-32.png">
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=Frank+Ruhl+Libre:wght@400;500;700&family=Heebo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* Page and surfaces: Prussian midnight steps (Nocturne) */
+      --background: #0a101d;
+      --surface-container-low: #0e1626;
+      --surface-container: #111b2e;
+      --surface-container-high: #17243c;
+
+      /* Text */
+      --on-surface: #f2ece1;
+      --on-surface-variant: #9ba8bf;
+
+      /* Borders */
+      --outline: #384d73;
+      --outline-variant: #21304d;
+
+      /* Accents */
+      --primary: #dfaa5b;
+      --on-primary: #0a101d;
+      --primary-container: #2b261c;
+      --on-primary-container: #f5dcb0;
+      --secondary: #687a99;
+      --tertiary: #7cc4e8;
+      --error: #f27474;
+      --on-error: #1a0606;
+
+      /* Data series */
+      --data-1: #dfaa5b;
+      --data-2: #7cc4e8;
+      --data-3: #52d19c;
+      --data-4: #e07a5f;
+      --data-context: #4a5d80;
+
+      /* Fonts (Hebrew families listed first) */
+      --font-headline: 'Frank Ruhl Libre', 'EB Garamond', serif;
+      --font-body: 'Heebo', sans-serif;
+      --font-label: 'Heebo', 'JetBrains Mono', monospace;
+      --font-mono: 'JetBrains Mono', 'Heebo', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-highlight: inset 0 1px 0 rgba(242, 236, 225, 0.05);
+      --brass-glow: radial-gradient(circle at 12% 14%, rgba(223, 170, 91, 0.09), transparent 46%);
+      --sky-tint: color-mix(in srgb, var(--tertiary) 12%, transparent);
+      --brass-tint: color-mix(in srgb, var(--primary) 14%, transparent);
+      --mint-tint: color-mix(in srgb, var(--data-3) 14%, transparent);
+      --coral-tint: color-mix(in srgb, var(--data-4) 14%, transparent);
+
+      /* Shared tokens */
+      --positive: #52d19c;
+      --warning: #dfaa5b;
+      --focus: #dfaa5b;
+
+      /* Type scale (Dashboard / Explorer) */
+      --display-size: clamp(1.9rem, 1.45rem + 1.5vw, 2.65rem);
+      --headline-size: clamp(1.3rem, 1.12rem + 0.55vw, 1.65rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.2rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.15vw, 1.02rem);
+      --label-size: 0.78rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1240px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Hero Header */
+    .hero-header {
+      background-color: var(--background);
+      background-image: var(--brass-glow);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-lg);
+    }
+    .coord-label {
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--display-size);
+      line-height: 1.12;
+      color: var(--on-surface);
+      margin: var(--space-sm) 0 var(--space-xs);
+    }
+    .brass-accent {
+      color: var(--primary);
+      font-style: normal;
+    }
+    .deck-lead {
+      color: var(--on-surface-variant);
+      max-width: 72ch;
+      margin: 0;
+      font-size: var(--subhead-size);
+      line-height: 1.55;
+    }
+
+    /* Panels */
+    .panel {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .panel-compact {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    .observation-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .kpi-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .kpi-label {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: clamp(1.55rem, 1.3rem + 0.8vw, 2.05rem);
+      line-height: 1.1;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-sub {
+      font-size: 0.84rem;
+      color: var(--tertiary);
+    }
+    .kpi-sub--brass {
+      color: var(--primary);
+    }
+
+    /* Tab Bar */
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-md);
+    }
+    .tab-btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      font-size: 0.94rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .tab-btn:hover {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .tab-btn[aria-selected="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 600;
+      box-shadow: 0 0 0 1px var(--primary);
+    }
+    .tab-num {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      opacity: 0.85;
+    }
+
+    .tab-panel {
+      display: none;
+      gap: var(--space-lg);
+    }
+    .tab-panel.active {
+      display: grid;
+      animation: panelFade var(--dur-short) var(--ease-out);
+    }
+    @keyframes panelFade {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Section Headings */
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--headline-size);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .section-deck {
+      font-size: var(--label-size);
+      color: var(--primary);
+      font-weight: 500;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      border-radius: var(--rounded);
+      padding: 0.2rem 0.55rem;
+      font-size: var(--label-size);
+      font-weight: 600;
+      line-height: 1.3;
+    }
+    .badge-axiom {
+      background: var(--brass-tint);
+      color: var(--primary);
+      border: 1px solid color-mix(in srgb, var(--primary) 40%, transparent);
+    }
+    .badge-eng {
+      background: var(--sky-tint);
+      color: var(--tertiary);
+      border: 1px solid color-mix(in srgb, var(--tertiary) 40%, transparent);
+    }
+    .badge-mint {
+      background: var(--mint-tint);
+      color: var(--data-3);
+      border: 1px solid color-mix(in srgb, var(--data-3) 40%, transparent);
+    }
+    .badge-coral {
+      background: var(--coral-tint);
+      color: var(--data-4);
+      border: 1px solid color-mix(in srgb, var(--data-4) 40%, transparent);
+    }
+
+    /* Grids */
+    .two-col-asymmetric {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .two-col-even {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    /* Buttons & Inputs */
+    .btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      border: var(--hairline-strong);
+      background: transparent;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover {
+      background: var(--surface-container-high);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+    .btn-primary:hover {
+      background: var(--on-primary-container);
+    }
+    .btn-active-filter {
+      background: var(--surface-container-high);
+      box-shadow: 0 0 0 1px var(--tertiary);
+      color: var(--tertiary);
+    }
+    .btn-active-axiom {
+      background: var(--brass-tint);
+      box-shadow: 0 0 0 1px var(--primary);
+      color: var(--primary);
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+    .text-input {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 0.95rem;
+      width: 100%;
+    }
+    .text-input::placeholder {
+      color: var(--secondary);
+    }
+
+    /* Lexicon Cards */
+    .lex-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: end;
+      justify-content: space-between;
+    }
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .term-card {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      transition: box-shadow var(--dur-short) var(--ease-out),
+                  transform var(--dur-short) var(--ease-out);
+    }
+    .term-card.axiom-card {
+      border-top: 2px solid var(--primary);
+    }
+    .term-card.eng-card {
+      border-top: 2px solid var(--tertiary);
+    }
+    .term-card.highlight-pulse {
+      box-shadow: 0 0 0 2px var(--primary), var(--panel-highlight);
+    }
+    .term-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+    .term-title {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: 1.35rem;
+      margin: 0;
+      color: var(--on-surface);
+      line-height: 1.2;
+    }
+    .term-en {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+      display: block;
+      margin-top: 2px;
+    }
+    .term-block-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 2px;
+      display: block;
+    }
+    .term-block-label--sky {
+      color: var(--tertiary);
+    }
+    .term-block-label--mint {
+      color: var(--data-3);
+    }
+    .term-text {
+      margin: 0;
+      color: var(--on-surface);
+      font-size: 0.95rem;
+      line-height: 1.62;
+    }
+    .term-analogy {
+      background: var(--surface-container-low);
+      border-right: 3px solid var(--tertiary);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.92rem;
+      color: var(--on-surface);
+    }
+    .term-card.axiom-card .term-analogy {
+      border-right-color: var(--primary);
+    }
+    .term-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      padding-top: var(--space-sm);
+      border-top: var(--hairline);
+      align-items: center;
+    }
+    .link-chip {
+      background: var(--surface-container-high);
+      color: var(--on-surface-variant);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: 0.25rem 0.55rem;
+      font-size: 0.8rem;
+      cursor: pointer;
+      min-height: 32px;
+      transition: color var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .link-chip:hover {
+      color: var(--on-surface);
+      background: var(--outline-variant);
+    }
+
+    /* Interactive Simulators */
+    .sim-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .sim-canvas-wrap {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      min-height: 230px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .sim-canvas {
+      width: 100%;
+      height: 220px;
+      display: block;
+    }
+    .slider-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: var(--space-md);
+      align-items: end;
+      margin-top: var(--space-sm);
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+      min-height: 32px;
+    }
+    .readout-pill {
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      color: var(--primary);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: 0.35rem 0.65rem;
+      white-space: nowrap;
+    }
+    .prob-bars {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+    .prob-box {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+    }
+    .prob-track {
+      height: 8px;
+      background: var(--background);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .prob-fill-0 {
+      height: 100%;
+      background: var(--tertiary);
+      transition: width var(--dur-micro) var(--ease-out);
+    }
+    .prob-fill-1 {
+      height: 100%;
+      background: var(--primary);
+      transition: width var(--dur-micro) var(--ease-out);
+    }
+
+    /* Conceptual Chain */
+    .chain-stages {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .chain-stage-btn {
+      text-align: right;
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      cursor: pointer;
+      color: var(--on-surface);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-height: 110px;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .chain-stage-btn:hover {
+      background: var(--surface-container-high);
+    }
+    .chain-stage-btn.active {
+      background: var(--surface-container-high);
+      box-shadow: 0 0 0 2px var(--primary);
+    }
+    .stage-num {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--primary);
+    }
+    .stage-name {
+      font-family: var(--font-headline);
+      font-size: 1.12rem;
+      font-weight: 500;
+      line-height: 1.25;
+    }
+    .stage-type {
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      background: var(--surface-container-low);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: right;
+      font-size: 0.92rem;
+    }
+    th {
+      background: var(--surface-container-high);
+      color: var(--tertiary);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: 0.75rem 1rem;
+      border-bottom: var(--hairline-strong);
+      white-space: nowrap;
+    }
+    td {
+      padding: 0.8rem 1rem;
+      border-bottom: var(--hairline);
+      vertical-align: top;
+      color: var(--on-surface);
+    }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: var(--surface-container); }
+
+    /* Chart containers */
+    .chart-box {
+      position: relative;
+      min-height: 290px;
+      width: 100%;
+    }
+
+    /* Q&A cards in Tab 1 */
+    .qa-card {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .qa-index {
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      color: var(--primary);
+    }
+    .bullet-list {
+      margin: 0;
+      padding-right: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .bullet-list li {
+      line-height: 1.6;
+      color: var(--on-surface);
+    }
+
+    /* Task comparison pills */
+    .task-btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Footer */
+    .sources-footer {
+      border-top: var(--hairline);
+      padding-top: var(--space-lg);
+      margin-top: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.85rem;
+      line-height: 1.65;
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-md);
+      }
+      .two-col-asymmetric {
+        grid-template-columns: 1fr;
+      }
+      .panel, .qa-card, .term-card {
+        padding: var(--space-md);
+      }
+      .tab-btn {
+        flex: 1 1 calc(50% - var(--space-sm));
+        justify-content: center;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    .site-topbar { margin-bottom: 1.25rem; }
+    .site-topbar a.back-link {
+      color: var(--tertiary); text-decoration: none; font-family: var(--font-label); font-size: 0.85rem;
+      border: var(--hairline-strong); padding: 0.4rem 1rem; border-radius: var(--rounded-full); display: inline-flex; align-items: center; gap: 0.4rem;
+      transition: border-color .15s ease, color .15s ease;
+    }
+    .site-topbar a.back-link:hover { border-color: var(--tertiary); color: var(--on-surface); }
+
+    .resources-section { margin-top: 2rem; padding-top: 1.5rem; border-top: var(--hairline); }
+    .resources-section > h2 { font-family: var(--font-headline); font-size: 1.4rem; color: var(--on-primary-container); margin: 0 0 0.3rem; }
+    .resources-section > p.resources-lead { color: var(--on-surface-variant); margin: 0 0 1.25rem; font-size: 0.95rem; }
+    .resources-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+    .resource-card {
+      background: var(--surface-container-low); border: var(--hairline); border-radius: var(--rounded-lg);
+      padding: 1.1rem 1.2rem; display: flex; flex-direction: column; gap: 0.5rem; text-decoration: none; color: var(--on-surface);
+      transition: border-color .15s ease, transform .15s ease;
+    }
+    a.resource-card:hover { border-color: var(--tertiary); transform: translateY(-2px); }
+    .resource-card .r-icon { font-size: 1.5rem; }
+    .resource-card .r-title { font-family: var(--font-headline); font-size: 1.05rem; color: var(--on-primary-container); }
+    .resource-card .r-desc { font-size: 0.85rem; color: var(--on-surface-variant); line-height: 1.5; }
+    .resource-card .r-go { font-size: 0.8rem; color: var(--tertiary); font-family: var(--font-label); margin-top: auto; }
+    .resource-card audio { width: 100%; margin-top: 0.3rem; }
+    .resource-card img.r-mindmap { width: 100%; border-radius: var(--rounded); border: var(--hairline); margin-top: 0.3rem; }
+    .resources-note { margin-top: 1.25rem; font-size: 0.82rem; color: var(--on-surface-variant); line-height: 1.6; background: var(--surface-container-low); border: var(--hairline); border-radius: var(--rounded); padding: 0.9rem 1.1rem; }
+    .resources-note strong { color: var(--on-primary-container); }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <div class="site-topbar"><a class="back-link" href="../">&#8592; איששכולות</a></div>
+    <!-- Hero Header -->
+    <header class="hero-header">
+      <div class="coord-label">
+        <span>מדריך אינטראקטיבי ולקסיקון</span>
+        <span>·</span>
+        <span>רמת רקע: פיזיקה של תיכון</span>
+        <span>·</span>
+        <bdi dir="ltr">2024–2026</bdi>
+      </div>
+      <h1 class="title">המדריך והלקסיקון לעידן <span class="brass-accent">המחשוב הקוונטי</span></h1>
+      <p class="deck-lead">
+        מיפוי בהיר וללא הגדרות מעגליות: הפרדה מפורשת בין חוקי הטבע האקסיומטיים לבין האדריכלות ההנדסית שנבנתה מעליהם, שרשרת ההמשגה המלאה, השוואה מול מחשב רגיל במודל היברידי ותמונת המצב בישראל ובעולם.
+      </p>
+    </header>
+
+    <!-- Top KPI Strip -->
+    <section class="kpi-grid" aria-label="נתוני מפתח">
+      <div class="kpi-card">
+        <span class="kpi-label">לקסיקון מובנה ללא מעגליות</span>
+        <span class="kpi-value">14 מושגים</span>
+        <span class="kpi-sub kpi-sub--brass">5 אקסיומות טבע · 9 מבנים הנדסיים</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">פוטנציאל הפחתת פליטות (BCG)</span>
+        <span class="kpi-value"><bdi dir="ltr">3–7 Gt</bdi> בשנה</span>
+        <span class="kpi-sub">יחס תועלת אקלימית <bdi dir="ltr">~60:1</bdi> מול צריכת הקוונטים</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">ערך כלכלי גלובלי עד 2035 (McKinsey)</span>
+        <span class="kpi-value">עד <bdi dir="ltr">$2.7T</bdi></span>
+        <span class="kpi-sub">מעל 300 ארגונים בעולם כבר משתתפים בפיילוטים</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">ישראל בזירה העולמית (2025–2026)</span>
+        <span class="kpi-value">מקום 4 בעולם</span>
+        <span class="kpi-sub kpi-sub--brass">מרכז <bdi dir="ltr">QUARC-IL</bdi> בירושלים · אקזיט <bdi dir="ltr">Classiq</bdi></span>
+      </div>
+    </section>
+
+    <!-- Navigation Tabs -->
+    <nav class="tab-bar" role="tablist" aria-label="חלקי המדריך">
+      <button type="button" class="tab-btn" role="tab" id="tab-btn-overview" aria-selected="true" aria-controls="panel-overview" onclick="switchTab('overview')">
+        <span class="tab-num">01</span>
+        <span>שאלות הפתיחה והמודל ההיברידי</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" id="tab-btn-lexicon" aria-selected="false" aria-controls="panel-lexicon" onclick="switchTab('lexicon')">
+        <span class="tab-num">02</span>
+        <span>לקסיקון: אקסיומות מול הנדסה</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" id="tab-btn-chain" aria-selected="false" aria-controls="panel-chain" onclick="switchTab('chain')">
+        <span class="tab-num">03</span>
+        <span>שרשרת ההמשגה המלאה</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" id="tab-btn-landscape" aria-selected="false" aria-controls="panel-landscape" onclick="switchTab('landscape')">
+        <span class="tab-num">04</span>
+        <span>הזירה העולמית וישראל</span>
+      </button>
+    </nav>
+
+    <!-- TAB 1: OVERVIEW & OPENING RESEARCH QUESTIONS -->
+    <section id="panel-overview" class="tab-panel active" role="tabpanel" aria-labelledby="tab-btn-overview">
+      <div class="section-head">
+        <h2 class="section-title">תשובות לשאלות הפתיחה של המחקר</h2>
+        <span class="section-deck">ללא ז׳רגון קוונטי סגור · מבוסס על דוחות 2024–2026</span>
+      </div>
+
+      <div class="two-col-even">
+        <!-- Q1 -->
+        <article class="qa-card">
+          <div class="qa-index">שאלה 01 · הגדרה בסיסית</div>
+          <h3 class="term-title">מהו "קוונטי" ומהו מחשב קוונטי?</h3>
+          <p class="term-text">
+            בעולם היומיומי (פיזיקה קלאסית), תכונות כמו מהירות, אנרגיה או זווית של מחוג משתנות באופן רציף — כמו עלייה על רמפה. כשיורדים לקנה מידה של אטומים ואלקטרונים, הטבע מתנהג כמו <strong>מדרגות</strong>: האנרגיה מגיעה במנות בדידות (<span class="brass-accent">קוונטים</span>), והחלקיקים מתנהגים כמו <strong>גלים</strong> שיכולים להתאבך — לחזק זה את זה או לבטל זה את זה.
+          </p>
+          <p class="term-text">
+            <strong>מחשב קוונטי</strong> אינו "מחשב רגיל מהיר יותר". זהו מכשיר פיזיקלי (המבוסס על מעגל חשמלי זעיר בקירור קיצוני, יונים לכודים בלייזר, אטומים או פוטונים) שמנצל את תכונות הגלים הללו ככלי חישוב. כפי שניסח זאת הפיזיקאי ריצ׳רד פיינמן כבר ב-1981: כדי לדמות מערכת טבעית הפועלת לפי חוקי הקוונטים, אי אפשר להסתפק בביטים רגילים — נדרש מחשב הפועל בעצמו לפי אותם חוקי טבע.
+          </p>
+          <div class="observation-well">
+            <span class="term-block-label term-block-label--sky">4 השלבים של חישוב קוונטי</span>
+            <p class="term-text">
+              <strong>1. אתחול (Input):</strong> איפוס כל יחידות המידע למצב התחלתי ידוע.<br>
+              <strong>2. חישוב (Compute):</strong> הפעלת שערים (פולסים) היוצרים התאבכות גלים כך שהתשובה הנכונה תתעצם והטעויות יתבטלו.<br>
+              <strong>3. מדידה (Output):</strong> קריאה אחת שהופכת את מצב הגלים לתוצאה רגילה של אפסים ואחדים.<br>
+              <strong>4. אימות וחזרה:</strong> בגלל האופי ההסתברותי, מריצים את המעגל שוב כמה פעמים ובודקים את התוצאה במחשב רגיל.
+            </p>
+          </div>
+        </article>
+
+        <!-- Q2 -->
+        <article class="qa-card">
+          <div class="qa-index">שאלה 02 · ארכיטקטורה</div>
+          <h3 class="term-title">יתרונות מול מחשב רגיל והמודל ההיברידי</h3>
+          <p class="term-text">
+            מחשב קוונטי <strong>לא יחליף</strong> את הלפטופ, הטלפון או הדפדפן שלכם. לגלישה, עריכת מסמכים, מיון טבלאות או צפייה בווידאו — המעבד הקלאסי מהיר, זול ואמין בהרבה. גם במיון נתונים רגיל, גבול המהירות של מחשב קוונטי זהה לגבול הקלאסי (<bdi dir="ltr">Ω(n log n)</bdi>).
+          </p>
+          <p class="term-text">
+            במקום זאת, המודל המעשי לעשורים הקרובים הוא <strong>המודל ההיברידי</strong>: המחשב הקוונטי יושב במרכז הנתונים לצד מעבדים רגילים (<bdi dir="ltr">CPU</bdi>) ומאיצי בינה מלאכותית (<bdi dir="ltr">GPU</bdi>), ופועל כ<strong>מאיץ ייעודי</strong> רק עבור תת-הבעיות הקשות ביותר (כמו שה-<bdi dir="ltr">GPU</bdi> מאיץ גרפיקה ואימון AI ולא מחליף את ה-<bdi dir="ltr">CPU</bdi>).
+          </p>
+          <div class="observation-well">
+            <span class="term-block-label">מתי היתרון הופך לדרמטי? (מחלקת <bdi dir="ltr">BQP</bdi>)</span>
+            <p class="term-text">
+              כמות המצבים שמערכת קוונטית מייצגת גדלה מעריכית (<bdi dir="ltr">2ⁿ</bdi>). עבור <bdi dir="ltr">n = 100</bdi> יחידות בלבד, מספר המקדמים הדרוש לתיאור המצב (<bdi dir="ltr">2¹⁰⁰</bdi>) גדול פי כמה מכל המידע המאוחסן באינטרנט כולו — לכן מחשב-על רגיל קורס תחת העומס בסימולציית מולקולות, בעוד מחשב קוונטי מייצג זאת באופן טבעי.
+            </p>
+          </div>
+        </article>
+      </div>
+
+      <!-- Interactive Hybrid Task Explorer -->
+      <div class="panel">
+        <div class="section-head">
+          <h3 class="section-title">בוחן המשימות: מחשב רגיל, קוונטי או היברידי?</h3>
+          <span class="section-deck">בחרו משימה כדי לראות מי מבצע מה במודל ההיברידי</span>
+        </div>
+        <div class="task-btn-group" id="task-selector">
+          <button type="button" class="btn btn-active-filter" onclick="selectTask('molecule', this)">סימולציית מולקולה לתרופה / סוללה</button>
+          <button type="button" class="btn" onclick="selectTask('logistics', this)">אופטימיזציית מסלולי תעופה ולוגיסטיקה</button>
+          <button type="button" class="btn" onclick="selectTask('crypto', this)">פירוק מספרים ראשוניים והצפנה (Shor)</button>
+          <button type="button" class="btn" onclick="selectTask('everyday', this)">גלישה, עיבוד וידאו ומיון טבלאות</button>
+        </div>
+        <div id="task-detail-box" class="observation-well" style="margin-top: var(--space-md);">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Q3 & Q4: Why do we need it + BCG Chart + Who develops -->
+      <div class="two-col-asymmetric">
+        <article class="qa-card">
+          <div class="qa-index">שאלה 03 · נחיצות וחשיבות</div>
+          <h3 class="term-title">למה חשוב שיהיה מחשב קוונטי?</h3>
+          <ul class="bullet-list">
+            <li>
+              <strong>הדמיה מולקולרית וחומרים חדשים (מעבר אנרגיה ואקלים):</strong> תכנון זרז לייצור אמוניה ירוקה, אלקטרודה לסוללה או חומר ללכידת פחמן דורש חישוב אינטראקציות בין אלקטרונים. אפילו על מחשב-העל החזק בעולם, סימולציה מדויקת של מולקולה קטנה תימשך אלפי שנים. לפי דוח <bdi dir="ltr">BCG (2026)</bdi>, 9 יישומים קוונטיים ממוקדים יכולים לפתוח חיסכון של <bdi dir="ltr">3–7 Gt</bdi> פליטות גזי חממה בשנה (כ-80% בסקטורים קשים להפחתה כמו פלדה, מלט, כימיקלים ותעופה), עם יחס תועלת אקלימית של <bdi dir="ltr">60:1</bdi> מול צריכת החשמל של המחשבים הקוונטיים עצמם (<bdi dir="ltr">~0.09 Gt</bdi> ב-2040).
+            </li>
+            <li>
+              <strong>שדרוג רפואה, מזון ואנרגיה:</strong> הורדת עלות לכידת פחמן ישירה (<bdi dir="ltr">DAC</bdi>) מכ-<bdi dir="ltr">$600–$1,000</bdi> לטון לכיוון <bdi dir="ltr">$100</bdi> לטון ("תרמוסטט פחמן"), הפחתת התלות של דשנים סינתטיים (שמאכילים כמחצית מאוכלוסיית העולם) בגז טבעי, וסוללות שיאפשרו אגירה והפחתת קיצוצי אנרגיה מתחדשת.
+            </li>
+            <li>
+              <strong>אבטחת מידע והגנה מפני "אסוף-כעת פענח-בעתיד":</strong> אלגוריתם שור (1994) הראה שמחשב קוונטי מספיק גדול יוכל לשבור הצפנת מפתח ציבורי (<bdi dir="ltr">RSA / ECC</bdi>). ב-2026 ירדו הערכות המשאבים בחדות — עד לכ-<bdi dir="ltr">1,200</bdi> קיוביטים לוגיים ו-90 מיליון שערי טופולי לפיצוח <bdi dir="ltr">secp256k1</bdi> — מה שמחייב מעבר מוקדם להצפנה עמידה לקוונטים (<bdi dir="ltr">PQC</bdi>).
+            </li>
+            <li>
+              <strong>האתגר התעשייתי:</strong> בגלל שמפעלי פלדה וכימיקלים פועלים 20–40 שנה, רק <bdi dir="ltr">10%–15%</bdi> מפוטנציאל האקלים יתממש עד 2040 בקצב החלפת נכסים רגיל — ולכן חברות נערכות כבר עכשיו.
+            </li>
+          </ul>
+        </article>
+
+        <div class="panel">
+          <div class="section-head">
+            <h3 class="section-title">תועלת אקלימית מול טביעת רגל (<bdi dir="ltr">BCG 2026</bdi>)</h3>
+            <span class="section-deck">מיליארדי טון <bdi dir="ltr">CO₂e</bdi> בשנה</span>
+          </div>
+          <p class="term-text" style="color: var(--on-surface-variant); margin-bottom: var(--space-md);">
+            בניגוד ל-AI הדורש אלפי מרכזי נתונים (<bdi dir="ltr">>11,000</bdi>), צי גלובלי משוער של <bdi dir="ltr">230–1,400</bdi> מחשבים קוונטיים (<bdi dir="ltr">~1 MW</bdi> ליחידה) צפוי לייצר רק כ-<bdi dir="ltr">0.09 Gt</bdi> ב-2040 — שבריר זניח מול הפוטנציאל שהוא פותח.
+          </p>
+          <div class="chart-box">
+            <canvas id="climateChart" aria-label="תרשים השוואת טביעת רגל קוונטית מול חיסכון פוטנציאלי"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q4 Summary -->
+      <article class="qa-card">
+        <div class="qa-index">שאלה 04 · שחקנים מובילים</div>
+        <h3 class="term-title">מי עוסק בפיתוח בעולם ובישראל? (סיכום מהיר)</h3>
+        <p class="term-text">
+          <strong>בעולם:</strong> הפיתוח מתחלק בין ענקיות טכנולוגיה (<bdi dir="ltr">IBM, Google Quantum AI, Microsoft, AWS, Intel</bdi>) לחברות קוונטים מתמחות (<bdi dir="ltr">Quantinuum, IonQ, QuEra, PsiQuantum, Xanadu, Atom Computing</bdi>), כאשר מעל 300 תאגידים כמו איירבוס, <bdi dir="ltr">JPMorgan Chase</bdi> ו-BMW כבר משלבים פיילוטים בענן. ב-2025 זינקו ההשקעות בסטארטאפים קוונטיים פי 6.3 ל-<bdi dir="ltr">$12.6B</bdi>.<br>
+          <strong>בישראל:</strong> ישראל מדורגת במקום ה-4 בעולם בהשקעות פרטיות בקוונטום (כ-<bdi dir="ltr">$500M</bdi> ב-2025, כ-9% מההשקעות בעולם), עם יחס של <bdi dir="ltr">1:2.71</bdi> השקעה פרטית מול ציבורית. לצד המרכז הראשון באוניברסיטת תל אביב (<bdi dir="ltr">IQCC</bdi>, 2024 בניהול <bdi dir="ltr">Quantum Machines</bdi>), הוכרז בדצמבר 2026 המרכז הלאומי השני בירושלים (<bdi dir="ltr">QUARC-IL</bdi>) ב-250 מיליון ש"ח, ו-<bdi dir="ltr">Classiq</bdi> הישראלית חתמה בסוף אוקטובר 2026 על הסכם מחייב להירכש בידי אינטל תמורת כ-2.3 מיליארד דולר (העסקה טרם נסגרה — סגירה צפויה במחצית הראשונה של 2027), במטרה להוביל את שכבת התוכנה העולמית של אינטל מישראל. פירוט מלא בלשונית 04.
+        </p>
+      </article>
+    </section>
+
+    <!-- TAB 2: LEXICON (AXIOMATIC VS ENGINEERED) + SIMULATORS -->
+    <section id="panel-lexicon" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-lexicon">
+      <div class="section-head">
+        <h2 class="section-title">לקסיקון המושגים: אקסיומות טבע מול הנדסה אנושית</h2>
+        <span class="section-deck">כל מושג מוסבר מפיזיקה של תיכון — ללא הגדרות מעגליות</span>
+      </div>
+
+      <!-- Interactive Simulators -->
+      <div class="panel">
+        <div class="section-head">
+          <h3 class="section-title">מעבדת המחשה אינטראקטיבית (לפני המושגים או לצידם)</h3>
+          <span class="section-deck">ראו בעיניים את שתי התופעות המרכזיות: התאבכות + ספירת בלוך, והסף הקריטי</span>
+        </div>
+        <div class="sim-grid">
+          <!-- Simulator 1: Interference & Bloch -->
+          <div class="observation-well">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); flex-wrap: wrap;">
+              <span class="badge badge-eng">סימולטור 1 · אמפליטודה, התאבכות וספירת בלוך</span>
+              <div style="display: flex; gap: var(--space-xs);">
+                <button type="button" class="btn" style="min-height: 34px; padding: 0.25rem 0.6rem; font-size: 0.8rem;" onclick="setBlochPreset(0)">מצב |0⟩</button>
+                <button type="button" class="btn" style="min-height: 34px; padding: 0.25rem 0.6rem; font-size: 0.8rem;" onclick="setBlochPreset(90)">שער H (50/50)</button>
+                <button type="button" class="btn" style="min-height: 34px; padding: 0.25rem 0.6rem; font-size: 0.8rem;" onclick="setBlochPreset(180)">שער X (|1⟩)</button>
+              </div>
+            </div>
+            <p class="term-text" style="font-size: 0.86rem; color: var(--on-surface-variant); margin: var(--space-xs) 0 var(--space-sm);">
+              שנו את זווית הסיבוב <bdi dir="ltr">θ</bdi> ואת הפרש המופע (פאזה) <bdi dir="ltr">φ</bdi>. ראו איך חישוב קוונטי דומה לכיוון הפרש פאזה בין שני גלים, ואיך הוא משנה את המיקום על הגלובוס (בלוך):
+            </p>
+            <div class="sim-canvas-wrap">
+              <canvas id="blochWaveCanvas" class="sim-canvas" aria-label="הדמיית התאבכות גלים ומצפן בלוך"></canvas>
+            </div>
+            <div class="slider-row">
+              <div class="field-group">
+                <label class="field-label" for="slider-theta">זווית שער הסיבוב <bdi dir="ltr">θ</bdi> (מעלות מקוטב 0 לקוטב 1)</label>
+                <input type="range" id="slider-theta" min="0" max="180" value="90" oninput="updateBlochSim()">
+              </div>
+              <span class="readout-pill" id="readout-theta"><bdi dir="ltr">θ = 90°</bdi></span>
+            </div>
+            <div class="slider-row">
+              <div class="field-group">
+                <label class="field-label" for="slider-phi">פאזה יחסית <bdi dir="ltr">φ</bdi> (הזזת הגל השני / קו אורך)</label>
+                <input type="range" id="slider-phi" min="0" max="360" value="0" oninput="updateBlochSim()">
+              </div>
+              <span class="readout-pill" id="readout-phi"><bdi dir="ltr">φ = 0°</bdi></span>
+            </div>
+            <div class="prob-bars">
+              <div class="prob-box">
+                <div style="display: flex; justify-content: space-between; font-size: 0.82rem;">
+                  <span>סיכוי למדוד <bdi dir="ltr">|0⟩</bdi></span>
+                  <strong id="prob0-text"><bdi dir="ltr">50%</bdi></strong>
+                </div>
+                <div class="prob-track"><div class="prob-fill-0" id="prob0-bar" style="width: 50%;"></div></div>
+              </div>
+              <div class="prob-box">
+                <div style="display: flex; justify-content: space-between; font-size: 0.82rem;">
+                  <span>סיכוי למדוד <bdi dir="ltr">|1⟩</bdi></span>
+                  <strong id="prob1-text"><bdi dir="ltr">50%</bdi></strong>
+                </div>
+                <div class="prob-track"><div class="prob-fill-1" id="prob1-bar" style="width: 50%;"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Simulator 2: Surface Code Threshold -->
+          <div class="observation-well">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); flex-wrap: wrap;">
+              <span class="badge badge-axiom">סימולטור 2 · הסף הקריטי ותיקון השגיאות</span>
+              <div style="display: flex; gap: var(--space-xs);">
+                <button type="button" class="btn" style="min-height: 34px; padding: 0.25rem 0.6rem; font-size: 0.8rem;" onclick="setErrPreset(0.35)">מתחת לסף (Willow)</button>
+                <button type="button" class="btn" style="min-height: 34px; padding: 0.25rem 0.6rem; font-size: 0.8rem;" onclick="setErrPreset(1.8)">מעל הסף (רעש מנצח)</button>
+              </div>
+            </div>
+            <p class="term-text" style="font-size: 0.86rem; color: var(--on-surface-variant); margin: var(--space-xs) 0 var(--space-sm);">
+              קבעו את שיעור השגיאה של קיוביט פיזי בודד. מעל <bdi dir="ltr">~1%</bdi>, הגדלת הרשת רק מוסיפה הזדמנויות לטעויות. מתחת לסף, מעבר מ-<bdi dir="ltr">3×3</bdi> ל-<bdi dir="ltr">5×5</bdi> ול-<bdi dir="ltr">7×7</bdi> מפחית שגיאות מעריכית!
+            </p>
+            <div class="sim-canvas-wrap">
+              <canvas id="thresholdCanvas" class="sim-canvas" aria-label="גרף הסף הקריטי בקוד משטח"></canvas>
+            </div>
+            <div class="slider-row">
+              <div class="field-group">
+                <label class="field-label" for="slider-err">שיעור שגיאה של קיוביט פיזי בודד (הסף הקריטי ≈ <bdi dir="ltr">1.0%</bdi>)</label>
+                <input type="range" id="slider-err" min="0.1" max="2.5" step="0.05" value="0.45" oninput="updateThresholdSim()">
+              </div>
+              <span class="readout-pill" id="readout-err"><bdi dir="ltr">p = 0.45%</bdi></span>
+            </div>
+            <div id="threshold-verdict" class="panel-compact" style="margin-top: var(--space-sm); font-size: 0.86rem;">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filter & Search Controls -->
+      <div class="panel-compact">
+        <div class="lex-controls">
+          <div class="field-group" style="flex: 1 1 280px;">
+            <label class="field-label" for="lex-search">חיפוש חופשי בלקסיקון (מושג, אנלוגיה או מילת מפתח)</label>
+            <input type="search" id="lex-search" class="text-input" placeholder="למשל: התאבכות, מדרגות, רעש, בלוך, משטח..." oninput="renderLexicon()">
+          </div>
+          <div class="field-group">
+            <span class="field-label">סינון לפי סיווג מדעי-הנדסי</span>
+            <div class="filter-pills" role="group" aria-label="סינון קטגוריות">
+              <button type="button" class="btn btn-active-filter" id="filter-all" onclick="setLexFilter('all')">הכל (14)</button>
+              <button type="button" class="btn" id="filter-axiom" onclick="setLexFilter('axiom')">אקסיומות · חוקי טבע (5)</button>
+              <button type="button" class="btn" id="filter-eng" onclick="setLexFilter('eng')">הנדסה · בנוי בידי אדם (9)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lexicon Grid -->
+      <div id="lexicon-grid" class="card-grid" aria-live="polite">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- TAB 3: CONCEPTUAL CHAIN -->
+    <section id="panel-chain" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-chain">
+      <div class="section-head">
+        <h2 class="section-title">שרשרת ההמשגה: איך חוקי הטבע הופכים למחשב עמיד לתקלות</h2>
+        <span class="section-deck">לחצו על כל שלב בשרשרת כדי לראות מה מניע אותו ומה קורס בלעדיו</span>
+      </div>
+
+      <div class="panel">
+        <div class="chain-stages" id="chain-stage-list" role="tablist" aria-label="שלבי שרשרת ההמשגה">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <div class="two-col-asymmetric">
+        <div id="chain-detail-panel" class="panel">
+          <!-- Populated by JS -->
+        </div>
+
+        <div class="panel">
+          <div class="section-head">
+            <h3 class="section-title">מפת התלות: אקסיומות ⟵ הנדסה ⟵ יישום</h3>
+            <span class="section-deck">כיוון הזרימה הלוגי (ללא מעגליות)</span>
+          </div>
+          <div class="observation-well" style="overflow-x: auto;">
+            <svg viewBox="0 0 460 440" width="100%" height="auto" aria-hidden="true" style="display: block; max-width: 460px; margin: 0 auto;">
+              <defs>
+                <marker id="arrow-brass" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--primary)"/>
+                </marker>
+                <marker id="arrow-sky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--tertiary)"/>
+                </marker>
+                <marker id="arrow-mint" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--data-3)"/>
+                </marker>
+              </defs>
+
+              <!-- Arrows -->
+              <line x1="230" y1="74" x2="230" y2="108" stroke="var(--primary)" stroke-width="2" marker-end="url(#arrow-brass)"/>
+              <line x1="230" y1="158" x2="230" y2="192" stroke="var(--tertiary)" stroke-width="2" marker-end="url(#arrow-sky)"/>
+              <line x1="230" y1="242" x2="230" y2="276" stroke="var(--data-4)" stroke-width="2" marker-end="url(#arrow-sky)"/>
+              <line x1="230" y1="326" x2="230" y2="360" stroke="var(--data-3)" stroke-width="2" marker-end="url(#arrow-mint)"/>
+
+              <!-- Node 1: Axioms -->
+              <rect x="25" y="14" width="410" height="60" rx="6" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5"/>
+              <text x="230" y="39" text-anchor="middle" fill="var(--primary)" font-family="Heebo, sans-serif" font-size="14" font-weight="700">1. חוקי הטבע (אקסיומות)</text>
+              <text x="230" y="59" text-anchor="middle" fill="var(--on-surface)" font-family="Heebo, sans-serif" font-size="12">בדידות · אי-ודאות · סופרפוזיציה וקריסה · שזירה · אי-שכפול</text>
+
+              <!-- Node 2: Representation -->
+              <rect x="45" y="110" width="370" height="48" rx="6" fill="var(--surface-container-high)" stroke="var(--tertiary)" stroke-width="1.5"/>
+              <text x="230" y="132" text-anchor="middle" fill="var(--tertiary)" font-family="Heebo, sans-serif" font-size="13" font-weight="700">2. ייצוג המידע והגיאומטריה</text>
+              <text x="230" y="149" text-anchor="middle" fill="var(--on-surface)" font-family="Heebo, sans-serif" font-size="11.5">קיוביט (מול ביט) · אמפליטודת התאבכות · ספירת בלוך</text>
+
+              <!-- Node 3: Computation -->
+              <rect x="45" y="194" width="370" height="48" rx="6" fill="var(--surface-container-high)" stroke="var(--tertiary)" stroke-width="1.5"/>
+              <text x="230" y="216" text-anchor="middle" fill="var(--tertiary)" font-family="Heebo, sans-serif" font-size="13" font-weight="700">3. תכנות והרצת החישוב</text>
+              <text x="230" y="233" text-anchor="middle" fill="var(--on-surface)" font-family="Heebo, sans-serif" font-size="11.5">שערים קוונטיים (סיבובים והתאבכות) ⟵ מדידה וקריסה</text>
+
+              <!-- Node 4: Noise & NISQ -->
+              <rect x="45" y="278" width="370" height="48" rx="6" fill="var(--coral-tint)" stroke="var(--data-4)" stroke-width="1.5"/>
+              <text x="230" y="300" text-anchor="middle" fill="var(--data-4)" font-family="Heebo, sans-serif" font-size="13" font-weight="700">4. מגבלת המציאות הפיזית</text>
+              <text x="230" y="317" text-anchor="middle" fill="var(--on-surface)" font-family="Heebo, sans-serif" font-size="11.5">רעש סביבתי ודה-קוהרנטיות ⟵ עידן ה-NISQ הרועש</text>
+
+              <!-- Node 5: Error Correction & Hybrid -->
+              <rect x="25" y="362" width="410" height="62" rx="6" fill="var(--mint-tint)" stroke="var(--data-3)" stroke-width="1.5"/>
+              <text x="230" y="387" text-anchor="middle" fill="var(--data-3)" font-family="Heebo, sans-serif" font-size="14" font-weight="700">5–6. תיקון שגיאות ⟵ מחשב עמיד במודל היברידי</text>
+              <text x="230" y="407" text-anchor="middle" fill="var(--on-surface)" font-family="Heebo, sans-serif" font-size="11.5">קיוביט לוגי · קוד משטח · חציית הסף הקריטי ⟵ מאיץ לצד CPU/GPU</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: GLOBAL & ISRAEL LANDSCAPE -->
+    <section id="panel-landscape" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-landscape">
+      <div class="section-head">
+        <h2 class="section-title">מי מפתח? טכנולוגיות החומרה בעולם ופריצת הדרך בישראל</h2>
+        <span class="section-deck">נתוני 2025–2026: 7 גישות חומרה, השקעות גלובליות, אקזיט Classiq ומרכז QUARC-IL</span>
+      </div>
+
+      <!-- 7 Modalities Table -->
+      <div class="panel">
+        <div class="section-head">
+          <h3 class="section-title">מרוץ 7 טכנולוגיות הקיוביט (<bdi dir="ltr">Quantecon 2026</bdi>)</h3>
+          <span class="section-deck">אף טכנולוגיה אינה מובילה בכל המדדים יחד</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>טכנולוגיה (Modality)</th>
+                <th>מה מחזיק את הקיוביט?</th>
+                <th>יתרון עיקרי</th>
+                <th>צוואר בקבוק / אתגר</th>
+                <th>שחקנים מובילים בעולם ובישראל</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>מוליכי-על</strong><br><span class="badge badge-mint" style="margin-top: 4px;">מתחת לסף</span></td>
+                <td>מעגלים חשמליים זעירים בטמפרטורת אלפיות המעלה מעל האפס המוחלט</td>
+                <td>השערים המהירים ביותר (עשרות ננו-שניות); שיפור מוכח מתחת לסף ב-<bdi dir="ltr">Willow</bdi> (<bdi dir="ltr">Λ = 2.14</bdi>)</td>
+                <td>דרוש קירור קריוגני מסיבי וחיווט צפוף של מיליוני רכיבים</td>
+                <td><bdi dir="ltr">Google Quantum AI, IBM, USTC</bdi> · <strong>ישראל:</strong> <bdi dir="ltr">QuamCore</bdi> (128q), קרקל (60q)</td>
+              </tr>
+              <tr>
+                <td><strong>יונים כלואים</strong><br><span class="badge badge-eng" style="margin-top: 4px;">דיוק שיא</span></td>
+                <td>אטומים טעונים המוחזקים בריחוף על ידי שדות אלקטרומגנטיים</td>
+                <td>דיוק השערים הגבוה ביותר (<bdi dir="ltr">Helios 98q</bdi>: שגיאה ממוצעת <bdi dir="ltr">7.9 × 10⁻⁴</bdi>), קישוריות מלאה</td>
+                <td>שערים איטיים יחסית ותלויים בהנעת יונים ולייזרים</td>
+                <td><bdi dir="ltr">Quantinuum (Sol/Apollo), IonQ</bdi> · <strong>ישראל:</strong> <bdi dir="ltr">Quantum Art</bdi> (50q)</td>
+              </tr>
+              <tr>
+                <td><strong>אטומים ניטרליים</strong><br><span class="badge badge-mint" style="margin-top: 4px;">מתחת לסף</span></td>
+                <td>אטומים חסרי מטען הכלואים במערך מלקחיים אופטיות של קרני לייזר</td>
+                <td>המערכים הגדולים ביותר (עד 6,100 אטומים; מעל 3,000 ברציפות לשעתיים) ושינוי גיאומטריה דינמי</td>
+                <td>מהירות שערים בינונית ואובדן אטומים שדורש טעינה מחדש</td>
+                <td><bdi dir="ltr">QuEra (Harvard/MIT), Atom Computing + Microsoft</bdi> · <strong>ישראל:</strong> <bdi dir="ltr">Q-Factor</bdi> (יעד 1,000q)</td>
+              </tr>
+              <tr>
+                <td><strong>פוטוניקה</strong><br><span class="badge badge-eng" style="margin-top: 4px;">תקשורת וייצור</span></td>
+                <td>פוטונים (חלקיקי אור) העוברים במעגלי סיליקון אופטיים</td>
+                <td>עבודה בטמפרטורת החדר (פרט לגלאים), קישוריות טבעית ברשת סיבים</td>
+                <td>איבודי פוטונים והצורך בממירי היתוך (Fusion) בהיקף עצום</td>
+                <td><bdi dir="ltr">PsiQuantum, Xanadu (Aurora)</bdi> · <strong>ישראל:</strong> <bdi dir="ltr">Quantum Source</bdi> (קישור פוטוני)</td>
+              </tr>
+              <tr>
+                <td><strong>ספין בסיליקון</strong><br><span class="badge badge-eng" style="margin-top: 4px;">ייצור שבבים</span></td>
+                <td>ספין של אלקטרון בנקודות קוונטיות בתוך סיליקון (<bdi dir="ltr">CMOS</bdi>)</td>
+                <td>תאימות פוטנציאלית לקווי ייצור מוליכים-למחצה קיימים (מזעור)</td>
+                <td>עדיין במעבדים קטנים (בודדים עד כ-10 קיוביטים); אי-אחידות בין נקודות</td>
+                <td><bdi dir="ltr">Intel, imec + Diraq, HRL</bdi></td>
+              </tr>
+              <tr>
+                <td><strong>מרכזי צבע ביהלום</strong><br><span class="badge badge-eng" style="margin-top: 4px;">רשתות וחישה</span></td>
+                <td>פגם זעיר (כמו חנקן-חור) בתוך גביש יהלום עם פליטת פוטון מצומדת</td>
+                <td>שליטה במיקרוגל בטמפרטורת החדר; ממשק טבעי לחיבור צמתים מרוחקים</td>
+                <td>איסוף פוטונים לא יעיל ומעט קיוביטים בכל צומת</td>
+                <td><bdi dir="ltr">QuTech / Delft</bdi> · <strong>ישראל:</strong> <bdi dir="ltr">Quantum Transistors</bdi> (64q)</td>
+              </tr>
+              <tr>
+                <td><strong>קוויוביט טופולוגי (מיורנה)</strong><br><span class="badge badge-coral" style="margin-top: 4px;">שנוי במחלוקת</span></td>
+                <td>עירורים קולקטיביים (<bdi dir="ltr">MZMs</bdi>) בקצוות מוליכי-על מיוחדים</td>
+                <td>בתיאוריה: עמידות פנימית לרעש סביבתי וצמצום דרמטי של חומרה</td>
+                <td><strong>טרם הוכח ניסיונית:</strong> הערת מערכת של <bdi dir="ltr">Nature</bdi> ודיון ב-<bdi dir="ltr">APS 2025–2026</bdi> מטילים ספק בממצאים</td>
+                <td><bdi dir="ltr">Microsoft (Majorana 1)</bdi></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Israel Focus + Global Investment Chart -->
+      <div class="two-col-asymmetric">
+        <article class="qa-card">
+          <div class="qa-index">הזירה הישראלית · דצמבר 2026</div>
+          <h3 class="term-title">מעצמת תוכנה, בקרה ותשתית מולטי-טכנולוגית</h3>
+          <ul class="bullet-list">
+            <li>
+              <strong>עסקת הענק של <bdi dir="ltr">Classiq</bdi> (הוכרזה באוקטובר 2026):</strong> חתמה על הסכם מחייב להירכש על ידי ענקית השבבים <strong>אינטל</strong> תמורת כ-<bdi dir="ltr">2.3</bdi> מיליארד דולר; הסגירה כפופה לאישורים רגולטוריים וצפויה במחצית הראשונה של 2027. המייסדים ניר מינרבי, אמיר נוה ויהודה נוה הקימו שכבת תוכנה אחודה ("ה-DOS או ה-CUDA של המחשוב הקוונטי") שעובדת מעל כל סוגי החומרה. אינטל הפכה את הצוות הישראלי (140 עובדים לצד ~70 באינטל) למוביל האסטרטגי והעסקי של כלל פעילות הקוונטום שלה — מישראל.
+            </li>
+            <li>
+              <strong>המרכז הלאומי השני בירושלים — <bdi dir="ltr">QUARC-IL</bdi> (דצמבר 2026):</strong> רשות החדשנות בחרה בקבוצת <bdi dir="ltr">QUARC-IL</bdi> להקמת תשתית מו"פ לאומית בהשקעה של כ-<strong>250 מיליון ש"ח</strong> (100M מרשות החדשנות + 20M ממשרד/הרשות לפיתוח ירושלים + השלמת השותפים).
+            </li>
+            <li>
+              <strong>ייחודיות המרכז: 5 מחשבים ישראליים ב-4 טכנולוגיות שונות:</strong> האוניברסיטה העברית בגבעת רם תארח את מערכות קרקל (60q מוליכי-על), <bdi dir="ltr">Quantum Art</bdi> (50q יונים כלואים), <bdi dir="ltr">Q-Factor</bdi> (אטומים ניטרליים מתוכנן עד 1,000q) ו-<bdi dir="ltr">Quantum Transistors</bdi> (64q יהלום). המחשב החמישי (<bdi dir="ltr">QuamCore</bdi>, 128q מוליכי-על) יוצב <strong>במרכז הרפואי הדסה</strong> למחקר רפואי וגילוי תרופות עם <bdi dir="ltr">AION Labs</bdi>.
+            </li>
+            <li>
+              <strong>הדבק הטכנולוגי:</strong> <bdi dir="ltr">Classiq</bdi> תספק את סביבת התוכנה האחודה, <bdi dir="ltr">Qedma</bdi> תספק מדדי ביצועים והפחתת שגיאות, <bdi dir="ltr">Quantum Source</bdi> תקשר פוטונית, ו-<bdi dir="ltr">Quantum Machines</bdi> (שמנהלת גם את המרכז הלאומי הראשון <bdi dir="ltr">IQCC</bdi> באוניברסיטת תל אביב מ-2024) תשלב מערכות בקרה בזמן אמת.
+            </li>
+            <li>
+              <strong>צמיחת האקוסיסטם:</strong> מ-5 חברות (2019) ליותר מ-20 חברות (2025), ומכ-50 לכ-1,000 עובדים. ב-2025 גייסו חברות ישראליות קרוב ל-<bdi dir="ltr">$500M</bdi> — מקום 4 בעולם בהשקעות פרטיות!
+            </li>
+          </ul>
+        </article>
+
+        <div class="panel">
+          <div class="section-head">
+            <h3 class="section-title">זינוק ההשקעות וגודל השוק (<bdi dir="ltr">McKinsey 2026</bdi>)</h3>
+            <span class="section-deck">מיליארדי דולרים (<bdi dir="ltr">USD</bdi>)</span>
+          </div>
+          <p class="term-text" style="color: var(--on-surface-variant); margin-bottom: var(--space-md);">
+            ההשקעה בסטארטאפים קוונטיים זינקה פי 6.3 מ-<bdi dir="ltr">2024</bdi> ל-<bdi dir="ltr">$12.6B</bdi> ב-<bdi dir="ltr">2025</bdi> (90% במחשוב קוונטי; רק 3% ממימון ציבורי לעומת שליש ב-2024). השוק הפנימי לחומרה/תוכנה צפוי להגיע ל-<bdi dir="ltr">$60B–$100B</bdi> ב-<bdi dir="ltr">2035</bdi>.
+          </p>
+          <div class="chart-box">
+            <canvas id="investmentChart" aria-label="תרשים השקעות ושוק המחשוב הקוונטי"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sources Footer (Plain text citations without external <a> links or raw markers) -->
+    <footer class="sources-footer">
+      <strong>מקורות המחקר שעליהם מבוסס מדריך זה:</strong>
+      Boston Consulting Group (<bdi dir="ltr">BCG</bdi>, ספטמבר 2026) — פוטנציאל הפחתת הפליטות והאקלים במחשוב קוונטי;
+      <bdi dir="ltr">McKinsey Quantum Technology Monitor</bdi> (אפריל 2026) — אימוץ מסחרי, השקעות ומודל היברידי;
+      <bdi dir="ltr">Google Research &amp; Nature</bdi> (דצמבר 2024) — שבב <bdi dir="ltr">Willow</bdi> וחציית סף תיקון השגיאות;
+      <bdi dir="ltr">Quanta Magazine</bdi> (2024, אפריל 2026) — סף תיקון השגיאות, אטומים ניטרליים וקיצור משאבי שור;
+      <bdi dir="ltr">Quantum Economics AI Lab</bdi> (ספטמבר 2026) — סקירת 7 טכנולוגיות החומרה ומפות דרכים;
+      <bdi dir="ltr">APS Physics Magazine</bdi> (מרץ 2025) — בחינת הטענות לקיוביט הטופולוגי;
+      <bdi dir="ltr">USENIX</bdi> — מודל המעגלים, אלגוריתמים וסיבוכיות <bdi dir="ltr">BQP</bdi>;
+      <bdi dir="ltr">Caltech Science Exchange</bdi> — מונחי יסוד בפיזיקה קוונטית;
+      ראיון <bdi dir="ltr">ynet</bdi> עם מייסד <bdi dir="ltr">Classiq</bdi> ניר מינרבי (אוקטובר 2026);
+      הודעת רשות החדשנות ואתר הידען (דצמבר 2026) על הקמת המרכז הלאומי <bdi dir="ltr">QUARC-IL</bdi> בירושלים.
+    </footer>
+
+    <!-- Supplementary resources from the NotebookLM research notebook -->
+    <section class="resources-section" aria-label="חומרי מקור נוספים">
+      <h2>חומרי המקור המלאים מהמחברת</h2>
+      <p class="resources-lead">המדריך שלמעלה מתמצת ומסנתז 15 מקורות. מי שרוצה להעמיק — התוצרים המלאים להורדה ולהאזנה:</p>
+      <div class="resources-grid">
+        <a class="resource-card" href="assets/qubit-technologies-race.pdf" target="_blank" rel="noopener">
+          <span class="r-icon">&#128196;</span>
+          <span class="r-title">המרוץ לחומרת הקוונטום</span>
+          <span class="r-desc">מצגת־אינפוגרפיקה (PDF) על שבע גישות החומרה המתחרות — מוליכי-על, יונים כלואים, אטומים ניטרליים, פוטוניקה, ספין בסיליקון, פגמי יהלום וטופולוגי — כולל חברות ישראליות מובילות בכל תחום.</span>
+          <span class="r-go">פתיחת ה-PDF &#8592;</span>
+        </a>
+        <a class="resource-card" href="assets/sane-guide-to-quantum-computing.pdf" target="_blank" rel="noopener">
+          <span class="r-icon">&#128196;</span>
+          <span class="r-title">המדריך השפוי למחשוב קוונטי</span>
+          <span class="r-desc">הסבר מצויר ונגיש ליסודות: ביט מול קיוביט, ספירת בלוך, חמש האקסיומות (בדידות, אי-ודאות, סופרפוזיציה וקריסה, שזירה, אי-שכפול) וסיכום מצב התחום.</span>
+          <span class="r-go">פתיחת ה-PDF &#8592;</span>
+        </a>
+        <div class="resource-card">
+          <span class="r-icon">&#127911;</span>
+          <span class="r-title">סקירה קולית: בין פריצת הצפנות להצלת האקלים</span>
+          <span class="r-desc">פודקאסט קצר שמסכם את שני הסיכונים/הזדמנויות המרכזיים של התחום.</span>
+          <audio controls preload="none" src="assets/quantum-overview-podcast.m4a"></audio>
+        </div>
+        <div class="resource-card">
+          <span class="r-icon">&#129504;</span>
+          <span class="r-title">מפת מושגים</span>
+          <span class="r-desc">איך תיקון שגיאות ומעבר לקיוביט לוגי נגזרים ממקורות הרעש הקוונטי ומבנה קוד המשטח.</span>
+          <img class="r-mindmap" src="assets/mindmap.png" alt="מפת מושגים: מרעש קוונטי ועד קיוביט לוגי אמין" loading="lazy">
+        </div>
+      </div>
+      <p class="resources-note">
+        <strong>הערת עריכה:</strong> המדריך מבוסס על מחקר ב-Gemini NotebookLM שעבר ביקורת עובדתית חלקית לפני הפרסום.
+        תאריך עסקת <bdi dir="ltr">Classiq</bdi>–<bdi dir="ltr">Intel</bdi> ונתוני מרכז <bdi dir="ltr">QUARC-IL</bdi> (250 מיליון ש"ח, 100 מרשות החדשנות ו-20 מהרשות לפיתוח ירושלים) אומתו מול דיווחי חדשות עדכניים;
+        פירוט חמשת המחשבים הקוונטיים הספציפיים המתוכננים למרכז QUARC-IL (היצרן והיקף הקיוביטים של כל אחד) לא אומת באופן עצמאי ומומלץ לבדוק מול המקור המקורי.
+        גם האומדן ל-secp256k1 (כ-1,200 קיוביטים לוגיים) הוא הערכה ממאמרים אקדמיים (על בסיס אותה שיטה שהביאה ל-RSA-2048 תחת מיליון קיוביטים פיזיים ב-2025) ולא תקן מוסכם.
+      </p>
+    </section>
+  </div>
+
+  <script>
+    // === DATA DEFINITIONS (Backticks for all strings) ===
+    const TASKS_DATA = {
+      molecule: {
+        title: `סימולציית מולקולה לתרופה, זרז לאמוניה או אלקטרודה לסוללה`,
+        badge: `יתרון קוונטי מובהק · עבודה היברידית`,
+        classicalRole: `מגדיר את מבנה הבעיה, מריץ סינון ראשוני של מאגרי חומרים מוכרים, מנתח תוצאות מדידה ומפעיל אלגוריתמי למידת מכונה סביבם.`,
+        quantumRole: `מדמה ישירות את האינטראקציה בין האלקטרונים בלי קירובים גסים — משימה שדורשת מעריכית משאבים במחשב רגיל אך טבעית לקיוביטים.`,
+        impact: `האצת גילוי זרזים ירוקים, חומרים ללכידת פחמן וסוללות יעילות יותר (חיסכון של 3–7 Gt פליטות בשנה בפריסה מלאה).`
+      },
+      logistics: {
+        title: `אופטימיזציית מסלולי תעופה, רכבות או תיקי השקעות`,
+        badge: `היברידי מדורג · שיפור נקודות חיכוך`,
+        classicalRole: `מנהל את כל שרשרת האספקה, הנתונים בזמן אמת, ממשק המשתמש והאילוצים השוטפים.`,
+        quantumRole: `מטפל רק ב"גרעין הקשה" של הבעיה הקומבינטורית (התנגשויות תזמון ומסלולים עם המון משתנים מצומדים).`,
+        impact: `כבר כיום חברות כמו איירבוס, לופטהנזה ו-JPMorgan בוחנות שילובים היברידיים להשגת שיפורים של אחוזים יקרים ביעילות.`
+      },
+      crypto: {
+        title: `פירוק מספרים עצומים והצפנת מפתח ציבורי (אלגוריתם שור)`,
+        badge: `יתרון מעריכי תיאורטי · מחייב מכונה עמידה לתקלות`,
+        classicalRole: `כיום מחשב-על קלאסי יזדקק למיליארדי שנים לפצח RSA-2048 או ECC-256. בענן ההיברידי, המחשב הרגיל מכין נתונים ומשלים חישוב מתמטי.`,
+        quantumRole: `התמרת פורייה קוונטית (QFT) מוצאת את המחזוריות המתמטית של המספר בזמן פולינומי בעזרת התאבכות מכוונת.`,
+        impact: `מחקרי 2026 מראים שההערכות ירדו ממיליארדי קיוביטים לכ-1,200 קיוביטים לוגיים ל-secp256k1 — מה שמאיץ מעבר להצפנה פוסט-קוונטית (PQC).`
+      },
+      everyday: {
+        title: `גלישה ברשת, עריכת מסמכים, משחקים או מיון טבלאות`,
+        badge: `מחשב רגיל (CPU/GPU) מנצח ללא תחרות`,
+        classicalRole: `מבצע מיליארדי פעולות לוגיות בשנייה בגיגה-הרץ, שומר זיכרון אמין וזול, ומוציא תוצאה מדויקת ודטרמיניסטית בכל פעם.`,
+        quantumRole: `אין תועלת! שער קוונטי איטי פי אלף משבב סיליקון, דורש אימות סטטיסטי, ובמיון השוואתי החסם התחתון זהה (Ω(n log n)).`,
+        impact: `הוכחה חותכת מדוע מחשבים קוונטיים לעולם לא יחליפו את הטלפון או הלפטופ, אלא יתמקדו בנישות חישוב מדעיות.`
+      }
+    };
+
+    const LEXICON_TERMS = [
+      // --- 5 AXIOMATIC CONCEPTS ---
+      {
+        id: `quantum-discreteness`,
+        category: `axiom`,
+        title: `בדידות / קוואנט`,
+        en: `Quantum / Discreteness`,
+        plain: `בעולם הגדול שאנו רואים, אנרגיה ומהירות משתנות ברצף — אפשר לנסוע ב-50, 50.1 או 50.12 קמ"ש. בעולם האטומי, הטבע מחלק תכונות מסוימות למנות בדידות ("חבילות" שלמות) שאי אפשר לחצות אותן. כל מנה בסיסית כזו נקראת קוואנט.`,
+        analogy: `חשבו על מיתר גיטרה מתוח: הוא לא יכול לרטוט בכל תדר שרירותי, אלא רק בגלים עומדים בעלי אורך שלם של חצאי-גלים (צליל יסוד והרמוניות). בדומה למדרגות לעומת רמפה — אפשר לעמוד על מדרגה 1 או 2, אבל לא באוויר שביניהן.`,
+        inComputing: `בדידות רמות האנרגיה מאפשרת לבודד באטום או במעגל מוליך-על שתי רמות ברורות ויציבות שייצגו את |0⟩ ואת |1⟩, בלי שהמערכת תגלוש לערכי ביניים אנלוגיים רועשים.`,
+        links: [`superposition-collapse`, `bit-vs-qubit`]
+      },
+      {
+        id: `uncertainty`,
+        category: `axiom`,
+        title: `עקרון אי-הוודאות`,
+        en: `Heisenberg Uncertainty Principle`,
+        plain: `בפיזיקה של תיכון, לכדור שנזרק יש בכל רגע גם מיקום מדויק וגם מהירות מדויקת. בעולם התת-אטומי קיים גבול טבעי: ככל שמצמצמים את חוסר הוודאות לגבי המיקום של חלקיק, כך התנע (המהירות) שלו הופך למטושטש יותר — ולהפך. זו אינה מגבלה של המכשיר, אלא תכונה של הטבע עצמו.`,
+        analogy: `צרו גל בבריכה: אם תיצרו "נקישת גל" צרה וממוקדת מאוד במקום אחד, היא מורכבת משילוב של המון אורכי גל שונים (תדרים לא מוגדרים). כדי שיהיה גל סינוס טהור בעל אורך גל מדויק, הגל חייב להתפרס על פני מרחב רחב (מיקום לא מוגדר).`,
+        inComputing: `אין אפשרות "להציץ בעדינות" או לקבע כל פרמטר של מצב הטבע בו-זמנית; תכנון מדידות של שלבים וניסיונות חישה קוונטית מתבסס על בחירת מה מודדים ומה נשאר מפוזר כהסתברות.`,
+        links: [`superposition-collapse`, `amplitude`]
+      },
+      {
+        id: `superposition-collapse`,
+        category: `axiom`,
+        title: `סופרפוזיציה וקריסה`,
+        en: `Superposition & Measurement Collapse`,
+        plain: `כל עוד לא בדקנו חלקיק, הוא אינו "מתחבא" בתוך תיבה אחת בלי שנדע; המצב שלו הוא שילוב בו-זמני של כמה אפשרויות, עם משקל דמוי-גל לכל אפשרות. ברגע שמבצעים מדידה — כלומר מאלצים את המערכת לתת תשובה סביבתית — השילוב נעלם מיידית ("קורס") ונשארת רק תוצאה קונקרטית אחת.`,
+        analogy: `מיתר גיטרה שרוטט באקורד של שני צלילים בו-זמנית: כל עוד האקורד מתנגן, שני הצלילים קיימים יחד בגל אחד. מכונת מדידה הדומה ל"הצמדת אצבע נקודתית" מכריחה אותו להשמיע רק צליל בודד אחד, והאקורד נעלם.`,
+        inComputing: `מעגל של n יחידות חישוב יכול לעבד סופרפוזיציה של 2ⁿ אפשרויות במקביל במהלך החישוב, אך בסוף הדרך הקריסה תיתן תשובה אחת בלבד. לכן כל האמנות היא לגרום להתאבכות גלים כך שהתשובה הנכונה תקבל כמעט 100% מהסיכוי בזמן הקריסה.`,
+        links: [`amplitude`, `quantum-gate`, `decoherence`]
+      },
+      {
+        id: `entanglement`,
+        category: `axiom`,
+        title: `שזירה`,
+        en: `Entanglement`,
+        plain: `כאשר שתי יחידות טבע באות במגע מתוכנן, הן מפסיקות להתנהג כשני עצמים נפרדים והופכות לגל אחד משותף. גם אם נרחיק אותן לקצוות שונים של מעבדה או עיר, מדידה של אחת מהן קובעת מיידית מה תמדוד השנייה (מתאם מושלם), אף שלפני המדידה לאף אחת לא היה ערך קבוע.`,
+        analogy: `דמיינו זוג מטבעות מכושפים: כל מטבע מסתובב באוויר ואינו "עץ" או "פלי". אבל ברגע שתעצרו מטבע אחד בלונדון והוא יראה "עץ", המטבע בירושלים ייעצר אוטומטית על "פלי" (או להפך, לפי תיאום). חשוב לדעת: אי אפשר להעביר כך הודעות מהר מהאור, כי התוצאה הראשונה אקראית.`,
+        inComputing: `שזירה היא הדבק שמחבר קבוצת יחידות חישוב למחשב אחד אקספוננציאלי במקום אוסף מחשבונים עצמאיים; והיא הבסיס שמאפשר לפזר מידע לוגי מוגן על פני עשרות קיוביטים פיזיים בקוד תיקון שגיאות.`,
+        links: [`superposition-collapse`, `quantum-gate`, `physical-vs-logical`]
+      },
+      {
+        id: `no-cloning`,
+        category: `axiom`,
+        title: `אי-שכפול`,
+        en: `No-Cloning Theorem`,
+        plain: `בעולם הדיגיטלי הרגיל, אפשר לעשות Ctrl+C ו-Ctrl+V לכל קובץ בלי הגבלה. בטבע, אי אפשר לבנות מכונת צילום שמשכפלת במדויק מצב לא ידוע של מערכת קוונטית מבלי לפגוע במקור.`,
+        analogy: `אם כדי להעתיק בועת סבון רוטטת צריך לנגוע בה ולמדוד את תנועתה, עצם המגע מפוצץ או משנה את הבועה המקורית — ולכן נשארים רק עם רישום קפוא אחד במקום שני עותקים חיים זהים.`,
+        inComputing: `בגלל אי-השכפול אי אפשר לבנות זיכרון גיבוי רגיל (RAM) בתוך מעבד קוונטי, ואי אפשר לתקן שגיאות פשוט על ידי "לשמור 3 עותקים זהים של אותו ערך". זו הסיבה שנדרשת המצאה הנדסית חכמה בהרבה: פיזור של מצב יחיד דרך שזירה ובדיקות זוגיות עקיפות.`,
+        links: [`superposition-collapse`, `surface-code`, `physical-vs-logical`]
+      },
+
+      // --- 9 ENGINEERED CONCEPTS ---
+      {
+        id: `bit-vs-qubit`,
+        category: `eng`,
+        title: `ביט מול קיוביט`,
+        en: `Bit vs. Qubit`,
+        plain: `ביט רגיל הוא מתג חשמלי: בכל רגע נתון הוא או כבוי (0) או דלוק (1). קיוביט (Quantum Bit) הוא רכיב פיזיקלי מהונדס (כמו לולאת מתכת מוליכת-על, אטום בודד בלייזר או פגם ביהלום) שמסוגל להחזיק שילוב גלי של |0⟩ ו-|1⟩ לאורך החישוב, עד לקריאה הסופית.`,
+        analogy: `ביט הוא כמו מתג תאורה בקיר (למעלה או למטה). קיוביט הוא כמו מצפן תלת-ממדי: החץ יכול להצביע ישר צפונה (0), ישר דרומה (1), או לכל נקודה רציפה על פני הכדור ביניהם — אך כש"תוקעים בו סיכה" בסוף (מדידה), הוא קופץ או לצפון או לדרום.`,
+        inComputing: `ההנדסה בונה קיוביטים ב-7 טכנולוגיות שונות (מוליכי-על, יונים, אטומים, אור, סיליקון, יהלום). האתגר הוא להחזיק אותם מבודדים מספיק כדי לא להיקרע, אבל נגישים מספיק כדי לשנות אותם בשערים.`,
+        links: [`quantum-discreteness`, `bloch-sphere`, `physical-vs-logical`]
+      },
+      {
+        id: `amplitude`,
+        category: `eng`,
+        title: `אמפליטודה`,
+        en: `Probability Amplitude`,
+        plain: `בסטטיסטיקה רגילה, סיכוי הוא מספר חיובי בין 0% ל-100%. בחישוב קוונטי, לכל אפשרות מוצמד "משקל גלי" הנקרא אמפליטודה — מספר שיכול להיות חיובי, שלילי או עם זווית סיבוב (מספר מרוכב). הסיכוי האמיתי במדידה הוא הריבוע של גודל האמפליטודה (|α|² + |β|² = 1).`,
+        analogy: `בדיוק כמו בהתאבכות גלי מים או אור בניסוי שני הסדקים של תיכון: אם שני גלים נפגשים בשיא+שיא (פאזה זהה) הם מכפילים גובה (התאבכות בונה). אם שיא פוגש שפל (סימן הפוך, + ו--), הם מתאפסים ונעלמים (התאבכות הורסת)!`,
+        inComputing: `כוחו של אלגוריתם קוונטי אינו "לבדוק את כל התשובות ולזרוק קובייה", אלא לתזמן אמפליטודות כך שכל המסלולים לתשובות השגויות יבטלו זה את זה בהפרש פאזה הפוך, והמסלולים לתשובה הנכונה יתגברו יחד.`,
+        links: [`superposition-collapse`, `bloch-sphere`, `quantum-gate`]
+      },
+      {
+        id: `bloch-sphere`,
+        category: `eng`,
+        title: `ספירת בלוך`,
+        en: `Bloch Sphere`,
+        plain: `כלי מפה גיאומטרי תלת-ממדי שמהנדסים המציאו כדי לצייר מצב של קיוביט יחיד. הקוטב הצפוני מסמן |0⟩ מוחלט, הקוטב הדרומי מסמן |1⟩ מוחלט, וקו המשווה מייצג מצבים של 50/50 עם פאזות (זוויות גל) שונות סביב המעגל.`,
+        analogy: `בדיוק כמו גלובוס של כדור הארץ: קו הרוחב קובע את האיזון בין הסיכוי לקבל 0 או 1 (בקוטב הצפוני 100% אפס, על קו המשווה חצי-חצי), וקו האורך קובע את הפאזה (מתי הגל בשיא לעומת גלים אחרים, מה שקריטי להתאבכות).`,
+        inComputing: `כל פקודת תכנה לקיוביט בודד מתורגמת לסיבוב מדויק של החץ על ספירת בלוך סביב ציר X, Y או Z. סיבוב של 180 מעלות סביב ציר X הופך 0 ל-1 (כמו שער NOT).`,
+        links: [`bit-vs-qubit`, `amplitude`, `quantum-gate`]
+      },
+      {
+        id: `quantum-gate`,
+        category: `eng`,
+        title: `שער קוונטי`,
+        en: `Quantum Gate`,
+        plain: `במחשב רגיל שער לוגי (כמו AND או NOT) משנה מתח חשמלי של ביטים ולפעמים מוחק מידע בדרך. שער קוונטי הוא פולס מיקרוגל או לייזר מדויק שמסובב את מצב הקיוביט על ספירת בלוך, או קושר שני קיוביטים זה לזה (כמו שער CNOT) בלי לאבד את אופי הגל.`,
+        analogy: `שער NOT קלאסי דומה למחיקה והחלפה של פתק. שער קוונטי דומה להטיית עדשה או פריזמה בנתיב קרן אור, או נתינת "דחיפה מדויקת" לנענוע נדנדה כדי לשנות את הפאזה שלה — כל סיבוב כזה הפיך לחלוטין אם מסובבים חזרה.`,
+        inComputing: `הרכבת רצף של שערים בודדים ודו-קיוביטיים יוצרת מעגל קוונטי. הבעיה ההנדסית: בעוד מעבד מודרני אמין בטריליוני פעולות, שער קוונטי ממוצע נכשל היום בערך פעם ב-1,000 פעולות (או ~7.9×10⁻⁴ במערכות היונים הטובות ביותר).`,
+        links: [`bloch-sphere`, `entanglement`, `decoherence`]
+      },
+      {
+        id: `decoherence`,
+        category: `eng`,
+        title: `רעש סביבתי ודה-קוהרנטיות`,
+        en: `Environmental Noise & Decoherence`,
+        plain: `כל תנודה סביבתית — חום, גלי רדיו אקראיים, פוטון תועה או קרינה קוסמית — פוגעת בקיוביט. האינטראקציה הזו "מציצה" במערכת ומוציאה את הגלים מסנכרון, עד שהסופרפוזיציה מתפרקת והמידע הופך לאקראי. התהליך נקרא דה-קוהרנטיות.`,
+        analogy: `נסו לנגן כינור עדין ולשמור על תהודה מדויקת באמצע תחנת רכבת רועשת, או לשמור על גלים מסודרים באמבטיה כשמישהו מרעיד את הדפנות. תוך שבריר שנייה, תבנית הגל המסודרת נבלעת ברעש רקע.`,
+        inComputing: `אורך החיים של קיוביט עד אובדן המידע (זמן קוהרנטיות, למשל ~68 מיקרו-שניות בממוצע בשבב Willow) מחלק ב-זמן פעולת שער קובע כמה פעולות אפשר להספיק לפני שהתוצאה נהרסת. לכן מוליכי-על דורשים קירור קיצוני לאלפיות קלווין.`,
+        links: [`superposition-collapse`, `quantum-gate`, `nisq`]
+      },
+      {
+        id: `physical-vs-logical`,
+        category: `eng`,
+        title: `קיוביט פיזי מול קיוביט לוגי`,
+        en: `Physical vs. Logical Qubit`,
+        plain: `קיוביט פיזי הוא החלק החומרתי האמיתי במעבד — והוא רועש ושביר. קיוביט לוגי הוא "קיוביט וירטואלי אמין" שמהנדסים יוצרים בכך שהם מקודדים יחידת מידע אחת באופן מבוזר על פני קבוצה גדולה (עשרות עד אלפים) של קיוביטים פיזיים שעובדים כצוות.`,
+        analogy: `קיוביט פיזי הוא כמו מכתב אחד שנכתב בדיו דוהה על נייר רטוב — אות אחת נמרחת והמסר אבד. קיוביט לוגי הוא כמו שיטת קידוד חכמה של חברה שולחת: היא מפצלת את המשמעות על פני צוות שליחים מתואם שיודע לתקן טעות אם שליח אחד מתבלבל.`,
+        inComputing: `זהו המדד האמיתי בתעשייה ב-2026: לא כמה קיוביטים פיזיים גולמיים יש על השבב, אלא כמה קיוביטים לוגיים אמינים אפשר לבנות מהם. יישומי פיצוח הצפנה או כימיה דורשים מאות עד אלפי קיוביטים לוגיים שכל אחד מהם עלול לצרוך מאות או אלפי קיוביטים פיזיים.`,
+        links: [`no-cloning`, `surface-code`, `error-threshold`]
+      },
+      {
+        id: `surface-code`,
+        category: `eng`,
+        title: `קוד משטח`,
+        en: `Surface Code`,
+        plain: `תכנית העבודה ההנדסית המובילה לייצור קיוביט לוגי. מסדרים קיוביטים פיזיים על לוח משבצות דו-ממדי: קיוביטי "נתונים" (ששומרים את החישוב) וביניהם קיוביטי "מדידה" שרק בודקים אם השכנים נשארו מסונכרנים (בדיקת זוגיות), בלי לקרוא את הערך האמיתי עצמו.`,
+        analogy: `רוצים לדעת אם שני ילדים שומרים סוד או לחשו שטות בלי לשאול אותם מה הסוד עצמו. לכן מציבים ביניהם מפקח ששואל רק: "האם שניכם אוחזים באותה דעה או הפוכה?" — כך מאתרים תקלה מקומית ומתקנים אותה בלי להפיל את הסוד כולו.`,
+        inComputing: `פיתוח של אלכסיי קיטאייב וג׳ון פרסקיל (1997) שהפך למפרט מעשי בידי פאולר ומרטיניס (2012). בשיטה זו כל קיוביט מתקשר רק עם שכניו הקרובים בלוח. לצדה מתפתחים כיום גם קודי qLDPC (כמו הקוד של IBM) שדורשים עשירית מכמות הקיוביטים אך חיבוריות רחוקה יותר.`,
+        links: [`no-cloning`, `physical-vs-logical`, `error-threshold`]
+      },
+      {
+        id: `error-threshold`,
+        category: `eng`,
+        title: `הסף הקריטי`,
+        en: `Error Correction Threshold`,
+        plain: `שיעור הטעות המקסימלי שמותר לכל קיוביט פיזי לסבול (~1% בקוד משטח טיפוסי) כדי שתיקון השגיאות יעבוד. אם הרכיבים גרועים מהסף, הוספת עוד קיוביטים לתיקון רק מוסיפה יותר תקלות ממה שהיא פותרת. מתחת לסף — כל הגדלה של הרשת מורידה את השגיאה הלוגית בקפיצה מעריכית.`,
+        analogy: `כמו חברת בנייה שמתקנת קירות: אם הפועלים שוברים 2 לבנים על כל לבנה שהם מתקנים, תוספת פועלים תהרוס את הבניין מהר יותר. אבל אם הם מתקנים יותר משהם מקלקלים, הכפלת הצוות תבריק את הבניין במהירות עצומה.`,
+        inComputing: `בדצמבר 2024 חצתה גוגל לראשונה את הסף הקריטי בשבב Willow (105 קיוביטים): בכל מעבר מרשת 3×3 ל-5×5 ול-7×7, שיעור השגיאה הלוגי ירד פי Λ = 2.14, וחיי הקיוביט הלוגי עלו פי 2.4 מהקיוביט הפיזי הטוב ביותר. גם צוותי אטומים ניטרליים (Harvard/MIT/QuEra) דיווחו על פעולה מתחת לסף ב-2025.`,
+        links: [`surface-code`, `physical-vs-logical`, `nisq`]
+      },
+      {
+        id: `nisq`,
+        category: `eng`,
+        title: `עידן ה-NISQ`,
+        en: `Noisy Intermediate-Scale Quantum`,
+        plain: `מונח שטבע הפיזיקאי ג׳ון פרסקיל לתיאור תקופת המעבר הנוכחית: כבר יש לנו מחשבים עם עשרות עד מאות (או אלפי) קיוביטים אמיתיים, אך עדיין אין עליהם תיקון שגיאות מלא בקנה מידה גדול — ולכן הרעש הסביבתי מגביל את אורך החישוב.`,
+        analogy: `כמו מכוניות הראשונות מתחילת המאה ה-20 או מדחפי העץ של המטוסים הראשונים: הם כבר טסים מעבר לניסוי מעבדה ומראים שהפיזיקה עובדת, אבל עדיין רועדים מדי כדי לחצות אוקיינוס שלם עם מאות נוסעים בלי תחזוקה בדרך.`,
+        inComputing: `בעידן ה-NISQ חברות לא מחכות למחשב מושלם של מיליון קיוביטים; הן מפעילות מעגלים רדודים יחד עם מחשבי-על ו-AI (המודל ההיברידי) כדי לבנות צוותים, קניין רוחני ומוכנות לרגע שבו המעבר למכונות עמידות-לתקלות (Fault-Tolerant) יושלם לקראת סוף העשור.`,
+        links: [`decoherence`, `error-threshold`, `physical-vs-logical`]
+      }
+    ];
+
+    const CHAIN_STAGES = [
+      {
+        id: `stage1`,
+        num: `01`,
+        title: `אקסיומות הטבע`,
+        type: `חוקי יסוד פיזיקליים`,
+        summary: `הבסיס שנקבע על ידי חוקי הטבע — אף מהנדס לא המציא אותו, ואי אפשר לעקוף אותו.`,
+        whyNeeded: `מכאן נובעים גם ה"כוח" וגם ה"מגבלות": הבדידות (קוונט) מאפשרת מצבי 0 ו-1 יציבים; אי-הוודאות, הסופרפוזיציה והשזירה יוצרות מרחב גלים עשיר אקספוננציאלית; הקריסה ומשפט אי-השכפול מכתיבים איך מותר למדוד ואוסרים להעתיק נתונים.`,
+        withoutIt: `בלי סופרפוזיציה ושזירה אין הבדל בין מעבד קוונטי למחשב רגיל איטי. בלי להתחשב באי-השכפול ובקריסה, כל ניסיון גיבוי או הצצה יהרוס את החישוב מיידית.`,
+        terms: [`quantum-discreteness`, `uncertainty`, `superposition-collapse`, `entanglement`, `no-cloning`]
+      },
+      {
+        id: `stage2`,
+        num: `02`,
+        title: `הקיוביט, אמפליטודה ובלוך`,
+        type: `ייצוג מידע (הנדסה)`,
+        summary: `תרגום חוקי הטבע ליחידת מידע מתוכננת ולמפה מתמטית ברורה למהנדסים.`,
+        whyNeeded: `קיוביט אורז את הסופרפוזיציה ברכיב חומרה פיזי. האמפליטודה נותנת לכל מצב משקל גלי בעל סימן/פאזה (שמאפשר התאבכות בונה והורסת), וספירת בלוך מספקת מפת גלובוס תלת-ממדית לתכנון מצבו של כל קיוביט.`,
+        withoutIt: `בלי להבין אמפליטודות בעלות פאזה (ולא רק אחוזי הסתברות רגילים), אין דרך לגרום לתשובות שגויות לבטל זו את זו — והמחשב הקוונטי יהפוך לסתם זורק קוביות אקראי.`,
+        terms: [`bit-vs-qubit`, `amplitude`, `bloch-sphere`]
+      },
+      {
+        id: `stage3`,
+        num: `03`,
+        title: `שערים קוונטיים ומדידה`,
+        type: `ביצוע אלגוריתם`,
+        summary: `רצף הפעולות שמסובב את הקיוביטים על ספירת בלוך, שוזר אותם, ומוביל לקריסת המדידה.`,
+        whyNeeded: `השערים (פולסי מיקרוגל/לייזר) מבצעים התאבכות מכוונת שמעצימה את האמפליטודה של הפתרון הנכון. בסוף המעגל מודדים את הקיוביטים, מה שגורם לקריסה ומחזיר רצף ביטים רגיל שאפשר לבדוק ולשמור.`,
+        withoutIt: `מצב קוונטי סטטי בלי שערים מתוכננים אינו מחשב דבר. ומכיוון שקריסה משאירה רק פלט אחד, בלי הרצות חוזרות ובקרת שערים איכותית התשובה תיבלע ברעש.`,
+        terms: [`quantum-gate`, `superposition-collapse`, `entanglement`]
+      },
+      {
+        id: `stage4`,
+        num: `04`,
+        title: `רעש, דה-קוהרנטיות ו-NISQ`,
+        type: `החיכוך עם המציאות`,
+        summary: `המכשול ההנדסי הגדול ביותר: הסביבה מציצה אל הקיוביטים והורסת את הסופרפוזיציה.`,
+        whyNeeded: `הבנת דה-קוהרנטיות מסבירה מדוע לא די ב"קיוביטים רבים" ומדוע אנו נמצאים היום בעידן ה-NISQ: השערים עדיין טועים בערך ב-1 מ-1,000 פעולות, בעוד אלגוריתמים שימושיים דורשים טריליוני פעולות אמינות (טעות של 1 לטריליון).`,
+        withoutIt: `התעלמות מהרעש יצרה בעבר פער ציפיות עצום. רק הכרה בעומק המגבלה הפיזית הובילה למעבר מ"מרדף אחרי כמות קיוביטים" ל"הנדסת אמינות".`,
+        terms: [`decoherence`, `nisq`]
+      },
+      {
+        id: `stage5`,
+        num: `05`,
+        title: `קיוביט לוגי, קוד משטח והסף הקריטי`,
+        type: `הגנה ותיקון שגיאות`,
+        summary: `הטריק ההנדסי שעוקף את אי-השכפול ואת הקריסה: צוות קיוביטים פיזיים שמגן על קיוביט לוגי אחד.`,
+        whyNeeded: `באמצעות קוד משטח (קיוביטי נתונים מוקפים בקיוביטי מדידה הבודקים זוגיות בלבד) ומפענח מהיר בזמן אמת, אפשר לאתר ולתקן טעויות בלי להציץ במידע. ברגע שיורדים מתחת לסף הקריטי (~1%, כפי שהוכח ב-Willow עם Λ=2.14), הוספת קיוביטים הופכת למכפיל אמינות מעריכי.`,
+        withoutIt: `בלי לחצות את הסף הקריטי ולהקים קיוביטים לוגיים, המחשב הקוונטי יישאר מוגבל לחישובים קצרים בלבד ולא יגיע לעולם לכימיה מורכבת או לפיצוח שור.`,
+        terms: [`physical-vs-logical`, `surface-code`, `error-threshold`, `no-cloning`]
+      },
+      {
+        id: `stage6`,
+        num: `06`,
+        title: `מחשב עמיד לתקלות במודל היברידי`,
+        type: `אימפקט תעשייתי ומדעי`,
+        summary: `שילוב המאיץ הקוונטי האמין לצד CPU ו-GPU במרכזי הנתונים לפתרון בעיות שלעולם לא נפתרו.`,
+        whyNeeded: `השלב הזה מחבר את כל השרשרת למטרות המעשיות: תכנון חומרים ללכידת פחמן (DAC), זרזים לדשנים ירוקים, סוללות מתקדמות, תרופות (כמו בהדסה בירושלים) והגנה מפני איומי הצפנה — הכל מנוהל דרך שכבת תכנה אחודה כמו Classiq לצד חישוב קלאסי.`,
+        withoutIt: `מחשב קוונטי מבודד הוא רק מעבדת פיזיקה יקרה. האינטגרציה ההיברידית והמוכנות התעשייתית (תוך התחשבות במחזורי מפעלים של 20–40 שנה) הן מה שהופך פיזיקה תיאורטית לערך אמיתי.`,
+        terms: [`nisq`, `physical-vs-logical`, `bit-vs-qubit`]
+      }
+    ];
+
+    // === STATE ===
+    let currentLexFilter = `all`;
+    let currentChainStageId = `stage1`;
+    let climateChartInstance = null;
+    let investmentChartInstance = null;
+
+    // === TAB NAVIGATION ===
+    function switchTab(tabKey) {
+      const tabs = [`overview`, `lexicon`, `chain`, `landscape`];
+      tabs.forEach(function (key) {
+        const btn = document.getElementById(`tab-btn-${key}`);
+        const panel = document.getElementById(`panel-${key}`);
+        const isActive = key === tabKey;
+        if (btn) btn.setAttribute(`aria-selected`, isActive ? `true` : `false`);
+        if (panel) {
+          if (isActive) {
+            panel.classList.add(`active`);
+          } else {
+            panel.classList.remove(`active`);
+          }
+        }
+      });
+
+      if (tabKey === `lexicon`) {
+        setTimeout(function () {
+          updateBlochSim();
+          updateThresholdSim();
+        }, 40);
+      }
+      if (tabKey === `overview`) {
+        setTimeout(renderClimateChart, 40);
+      }
+      if (tabKey === `landscape`) {
+        setTimeout(renderInvestmentChart, 40);
+      }
+    }
+
+    // === TAB 1: HYBRID TASK EXPLORER ===
+    function selectTask(taskKey, btnEl) {
+      const container = document.getElementById(`task-selector`);
+      if (container) {
+        const buttons = container.querySelectorAll(`button`);
+        buttons.forEach(function (b) {
+          b.classList.remove(`btn-active-filter`);
+        });
+      }
+      if (btnEl) {
+        btnEl.classList.add(`btn-active-filter`);
+      }
+
+      const data = TASKS_DATA[taskKey];
+      const box = document.getElementById(`task-detail-box`);
+      if (!data || !box) return;
+
+      box.innerHTML = `
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-sm);">
+          <strong style="font-size: 1.05rem; color: var(--on-surface);">${data.title}</strong>
+          <span class="badge ${taskKey === 'everyday' ? 'badge-coral' : 'badge-mint'}">${data.badge}</span>
+        </div>
+        <div class="two-col-even" style="gap: var(--space-md);">
+          <div>
+            <span class="term-block-label term-block-label--sky">מה עושה המחשב הרגיל (CPU / GPU)?</span>
+            <p class="term-text">${data.classicalRole}</p>
+          </div>
+          <div>
+            <span class="term-block-label">מה עושה המחשב הקוונטי?</span>
+            <p class="term-text">${data.quantumRole}</p>
+          </div>
+        </div>
+        <p class="term-text" style="margin-top: var(--space-sm); padding-top: var(--space-sm); border-top: var(--hairline); color: var(--on-surface-variant);">
+          <strong>משמעות מעשית:</strong> ${data.impact}
+        </p>
+      `;
+    }
+
+    // === TAB 2: LEXICON RENDERING & JUMPING ===
+    function setLexFilter(filter) {
+      currentLexFilter = filter;
+      const btnAll = document.getElementById(`filter-all`);
+      const btnAxiom = document.getElementById(`filter-axiom`);
+      const btnEng = document.getElementById(`filter-eng`);
+      if (btnAll) btnAll.className = filter === `all` ? `btn btn-active-filter` : `btn`;
+      if (btnAxiom) btnAxiom.className = filter === `axiom` ? `btn btn-active-axiom` : `btn`;
+      if (btnEng) btnEng.className = filter === `eng` ? `btn btn-active-filter` : `btn`;
+      renderLexicon();
+    }
+
+    function jumpToTerm(termId) {
+      const searchEl = document.getElementById(`lex-search`);
+      if (searchEl) searchEl.value = ``;
+      setLexFilter(`all`);
+      switchTab(`lexicon`);
+      setTimeout(function () {
+        const card = document.getElementById(`card-${termId}`);
+        if (card) {
+          card.scrollIntoView({ behavior: `smooth`, block: `center` });
+          card.classList.add(`highlight-pulse`);
+          setTimeout(function () {
+            card.classList.remove(`highlight-pulse`);
+          }, 1800);
+        }
+      }, 100);
+    }
+
+    function renderLexicon() {
+      const grid = document.getElementById(`lexicon-grid`);
+      if (!grid) return;
+      const searchInput = document.getElementById(`lex-search`);
+      const query = searchInput ? searchInput.value.trim().toLowerCase() : ``;
+
+      const filtered = LEXICON_TERMS.filter(function (item) {
+        const matchesCat = currentLexFilter === `all` || item.category === currentLexFilter;
+        if (!matchesCat) return false;
+        if (!query) return true;
+        const haystack = `${item.title} ${item.en} ${item.plain} ${item.analogy} ${item.inComputing}`.toLowerCase();
+        return haystack.indexOf(query) !== -1;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="panel" style="grid-column: 1 / -1; text-align: center;">
+            <p class="term-text" style="color: var(--on-surface-variant);">לא נמצאו מושגים התואמים לחיפוש "${query}".</p>
+            <button type="button" class="btn btn-primary" style="margin-top: var(--space-sm);" onclick="resetLexSearch()">נקה חיפוש והצג הכל</button>
+          </div>
+        `;
+        return;
+      }
+
+      const termMap = {};
+      LEXICON_TERMS.forEach(function (t) { termMap[t.id] = t.title; });
+
+      grid.innerHTML = filtered.map(function (item) {
+        const isAxiom = item.category === `axiom`;
+        const badgeHtml = isAxiom
+          ? `<span class="badge badge-axiom">אקסיומה · חוק טבע</span>`
+          : `<span class="badge badge-eng">הנדסה · בנוי בידי אדם</span>`;
+        const linksHtml = item.links.map(function (lid) {
+          const label = termMap[lid] || lid;
+          return `<button type="button" class="link-chip" onclick="jumpToTerm('${lid}')">← ${label}</button>`;
+        }).join(``);
+
+        return `
+          <article id="card-${item.id}" class="term-card ${isAxiom ? 'axiom-card' : 'eng-card'}">
+            <div class="term-header">
+              <div>
+                <h3 class="term-title">${item.title}</h3>
+                <span class="term-en"><bdi dir="ltr">${item.en}</bdi></span>
+              </div>
+              ${badgeHtml}
+            </div>
+            <div>
+              <span class="term-block-label ${isAxiom ? '' : 'term-block-label--sky'}">הסבר פשוט (ללא הגדרות מעגליות)</span>
+              <p class="term-text">${item.plain}</p>
+            </div>
+            <div class="term-analogy">
+              <span class="term-block-label term-block-label--mint">אנלוגיה מפיזיקה של תיכון / יומיום</span>
+              <span>${item.analogy}</span>
+            </div>
+            <div>
+              <span class="term-block-label term-block-label--sky">היישום במחשוב קוונטי</span>
+              <p class="term-text">${item.inComputing}</p>
+            </div>
+            <div class="term-links">
+              <span style="font-size: 0.78rem; color: var(--on-surface-variant); margin-left: 4px;">מושגים קשורים:</span>
+              ${linksHtml}
+            </div>
+          </article>
+        `;
+      }).join(``);
+    }
+
+    function resetLexSearch() {
+      const searchInput = document.getElementById(`lex-search`);
+      if (searchInput) searchInput.value = ``;
+      setLexFilter(`all`);
+    }
+
+    // === SIMULATOR 1: WAVE INTERFERENCE & BLOCH SPHERE ===
+    function setBlochPreset(thetaVal) {
+      const tSlider = document.getElementById(`slider-theta`);
+      if (tSlider) tSlider.value = String(thetaVal);
+      updateBlochSim();
+    }
+
+    function updateBlochSim() {
+      const tSlider = document.getElementById(`slider-theta`);
+      const pSlider = document.getElementById(`slider-phi`);
+      const canvas = document.getElementById(`blochWaveCanvas`);
+      if (!tSlider || !pSlider || !canvas) return;
+
+      const thetaDeg = Number(tSlider.value);
+      const phiDeg = Number(pSlider.value);
+      const theta = (thetaDeg * Math.PI) / 180;
+      const phi = (phiDeg * Math.PI) / 180;
+
+      const rTheta = document.getElementById(`readout-theta`);
+      const rPhi = document.getElementById(`readout-phi`);
+      if (rTheta) rTheta.innerHTML = `<bdi dir="ltr">θ = ${thetaDeg}°</bdi>`;
+      if (rPhi) rPhi.innerHTML = `<bdi dir="ltr">φ = ${phiDeg}°</bdi>`;
+
+      const p0 = Math.pow(Math.cos(theta / 2), 2);
+      const p1 = Math.pow(Math.sin(theta / 2), 2);
+      const pct0 = Math.round(p0 * 100);
+      const pct1 = 100 - pct0;
+
+      const p0Text = document.getElementById(`prob0-text`);
+      const p1Text = document.getElementById(`prob1-text`);
+      const p0Bar = document.getElementById(`prob0-bar`);
+      const p1Bar = document.getElementById(`prob1-bar`);
+      if (p0Text) p0Text.innerHTML = `<bdi dir="ltr">${pct0}%</bdi>`;
+      if (p1Text) p1Text.innerHTML = `<bdi dir="ltr">${pct1}%</bdi>`;
+      if (p0Bar) p0Bar.style.width = `${pct0}%`;
+      if (p1Bar) p1Bar.style.width = `${pct1}%`;
+
+      const ctx = canvas.getContext(`2d`);
+      if (!ctx) return;
+
+      const dpr = window.devicePixelRatio || 1;
+      const cssW = canvas.clientWidth || 380;
+      const cssH = canvas.clientHeight || 220;
+      canvas.width = cssW * dpr;
+      canvas.height = cssH * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const styles = getComputedStyle(document.documentElement);
+      const colBg = styles.getPropertyValue(`--background`).trim();
+      const colOutline = styles.getPropertyValue(`--outline`).trim();
+      const colText = styles.getPropertyValue(`--on-surface`).trim();
+      const colMuted = styles.getPropertyValue(`--on-surface-variant`).trim();
+      const colBrass = styles.getPropertyValue(`--primary`).trim();
+      const colSky = styles.getPropertyValue(`--tertiary`).trim();
+      const colMint = styles.getPropertyValue(`--data-3`).trim();
+
+      ctx.fillStyle = colBg;
+      ctx.fillRect(0, 0, cssW, cssH);
+
+      // Left half: Bloch Sphere projection
+      const sphereCx = cssW * 0.27;
+      const sphereCy = cssH * 0.52;
+      const radius = Math.min(cssW * 0.19, cssH * 0.36);
+
+      ctx.strokeStyle = colOutline;
+      ctx.lineWidth = 1.25;
+      ctx.beginPath();
+      ctx.arc(sphereCx, sphereCy, radius, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Equator ellipse
+      ctx.beginPath();
+      ctx.ellipse(sphereCx, sphereCy, radius, radius * 0.32, 0, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Labels |0> and |1>
+      ctx.fillStyle = colSky;
+      ctx.font = `600 12px "JetBrains Mono", monospace`;
+      ctx.textAlign = `center`;
+      ctx.fillText(`|0⟩`, sphereCx, sphereCy - radius - 8);
+      ctx.fillStyle = colBrass;
+      ctx.fillText(`|1⟩`, sphereCx, sphereCy + radius + 16);
+
+      // State vector on Bloch sphere
+      const vx = Math.sin(theta) * Math.sin(phi);
+      const vy = Math.cos(theta); // up is +1 (|0>)
+      const vz = Math.sin(theta) * Math.cos(phi);
+      const px = sphereCx + vx * radius * 0.9 + vz * radius * 0.28;
+      const py = sphereCy - vy * radius + vz * radius * 0.16;
+
+      ctx.strokeStyle = colBrass;
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(sphereCx, sphereCy);
+      ctx.lineTo(px, py);
+      ctx.stroke();
+
+      ctx.fillStyle = colBrass;
+      ctx.beginPath();
+      ctx.arc(px, py, 5, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = colMuted;
+      ctx.font = `500 11px Heebo, sans-serif`;
+      ctx.fillText(`ספירת בלוך`, sphereCx, 18);
+
+      // Right half: Wave Interference visualization
+      const waveLeft = cssW * 0.52;
+      const waveW = cssW * 0.44;
+      const waveCy = cssH * 0.54;
+      const ampBase = cssH * 0.16;
+
+      // Axis
+      ctx.strokeStyle = colOutline;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(waveLeft, waveCy);
+      ctx.lineTo(waveLeft + waveW, waveCy);
+      ctx.stroke();
+
+      const a0 = Math.cos(theta / 2);
+      const a1 = Math.sin(theta / 2);
+
+      // Wave 1 (sky)
+      ctx.strokeStyle = colSky;
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      for (let i = 0; i <= 60; i++) {
+        const x = waveLeft + (i / 60) * waveW;
+        const t = (i / 60) * Math.PI * 4;
+        const y = waveCy - Math.sin(t) * ampBase * a0;
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      // Wave 2 (brass shifted by phi)
+      ctx.strokeStyle = colBrass;
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      for (let i = 0; i <= 60; i++) {
+        const x = waveLeft + (i / 60) * waveW;
+        const t = (i / 60) * Math.PI * 4;
+        const y = waveCy - Math.sin(t + phi) * ampBase * a1;
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      // Resultant interference sum (mint)
+      ctx.strokeStyle = colMint;
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      for (let i = 0; i <= 60; i++) {
+        const x = waveLeft + (i / 60) * waveW;
+        const t = (i / 60) * Math.PI * 4;
+        const sumY = Math.sin(t) * a0 + Math.sin(t + phi) * a1;
+        const y = waveCy - sumY * ampBase * 0.85;
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      ctx.fillStyle = colText;
+      ctx.font = `500 11px Heebo, sans-serif`;
+      ctx.textAlign = `center`;
+      ctx.fillText(`גל סכום (התאבכות בונה/הורסת)`, waveLeft + waveW * 0.5, 18);
+    }
+
+    // === SIMULATOR 2: SURFACE CODE THRESHOLD ===
+    function setErrPreset(val) {
+      const slider = document.getElementById(`slider-err`);
+      if (slider) slider.value = String(val);
+      updateThresholdSim();
+    }
+
+    function updateThresholdSim() {
+      const slider = document.getElementById(`slider-err`);
+      const canvas = document.getElementById(`thresholdCanvas`);
+      const verdict = document.getElementById(`threshold-verdict`);
+      const readout = document.getElementById(`readout-err`);
+      if (!slider || !canvas || !verdict) return;
+
+      const pPct = Number(slider.value);
+      const pThresh = 1.0; // 1% canonical surface code threshold
+      if (readout) readout.innerHTML = `<bdi dir="ltr">p = ${pPct.toFixed(2)}%</bdi>`;
+
+      // Exponential scaling model: logical_err ~ C * (p / p_th)^((d+1)/2)
+      const ratio = pPct / pThresh;
+      const errD3 = Math.min(45, 1.4 * Math.pow(ratio, 2));
+      const errD5 = Math.min(45, 1.4 * Math.pow(ratio, 3));
+      const errD7 = Math.min(45, 1.4 * Math.pow(ratio, 4));
+      const lambdaEst = ratio > 0 ? (1 / ratio) : 10;
+
+      const below = pPct < pThresh;
+      verdict.innerHTML = below
+        ? `<strong style="color: var(--data-3);">מתחת לסף הקריטי (<bdi dir="ltr">Λ ≈ ${lambdaEst.toFixed(2)}</bdi>):</strong> קוד המשטח מנצח את הרעש! מעבר מרשת <bdi dir="ltr">3×3</bdi> ל-<bdi dir="ltr">5×5</bdi> ל-<bdi dir="ltr">7×7</bdi> מקטין את השגיאה מעריכית (<bdi dir="ltr">${errD3.toFixed(2)}% ← ${errD5.toFixed(2)}% ← ${errD7.toFixed(3)}%</bdi>).`
+        : `<strong style="color: var(--data-4);">מעל הסף הקריטי!</strong> הקיוביטים הפיזיים רועשים מדי. הוספת קיוביטים מ-<bdi dir="ltr">3×3</bdi> ל-<bdi dir="ltr">7×7</bdi> רק מחמירה את מצב הקיוביט הלוגי (<bdi dir="ltr">${errD3.toFixed(1)}% ← ${errD5.toFixed(1)}% ← ${errD7.toFixed(1)}%</bdi>).`;
+
+      const ctx = canvas.getContext(`2d`);
+      if (!ctx) return;
+
+      const dpr = window.devicePixelRatio || 1;
+      const cssW = canvas.clientWidth || 380;
+      const cssH = canvas.clientHeight || 220;
+      canvas.width = cssW * dpr;
+      canvas.height = cssH * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const styles = getComputedStyle(document.documentElement);
+      const colBg = styles.getPropertyValue(`--background`).trim();
+      const colOutline = styles.getPropertyValue(`--outline`).trim();
+      const colText = styles.getPropertyValue(`--on-surface`).trim();
+      const colMuted = styles.getPropertyValue(`--on-surface-variant`).trim();
+      const colBrass = styles.getPropertyValue(`--primary`).trim();
+      const colSky = styles.getPropertyValue(`--tertiary`).trim();
+      const colMint = styles.getPropertyValue(`--data-3`).trim();
+      const colCoral = styles.getPropertyValue(`--data-4`).trim();
+
+      ctx.fillStyle = colBg;
+      ctx.fillRect(0, 0, cssW, cssH);
+
+      const padL = 44;
+      const padR = 20;
+      const padT = 26;
+      const padB = 34;
+      const plotW = cssW - padL - padR;
+      const plotH = cssH - padT - padB;
+
+      // Grid lines
+      ctx.strokeStyle = colOutline;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(padL, padT);
+      ctx.lineTo(padL, padT + plotH);
+      ctx.lineTo(padL + plotW, padT + plotH);
+      ctx.stroke();
+
+      // Physical error reference dashed line
+      const maxVal = Math.max(4, pPct * 1.6, errD7 * 1.15, errD3 * 1.15);
+      const refY = padT + plotH - (Math.min(pPct, maxVal) / maxVal) * plotH;
+      ctx.setLineDash([4, 4]);
+      ctx.strokeStyle = colMuted;
+      ctx.beginPath();
+      ctx.moveTo(padL, refY);
+      ctx.lineTo(padL + plotW, refY);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.fillStyle = colMuted;
+      ctx.font = `500 10px "JetBrains Mono", monospace`;
+      ctx.textAlign = `right`;
+      ctx.fillText(`Physical (${pPct.toFixed(2)}%)`, padL + plotW, Math.max(padT + 10, refY - 5));
+
+      const bars = [
+        { label: `3×3 (d=3)`, val: errD3, color: colCoral },
+        { label: `5×5 (d=5)`, val: errD5, color: colSky },
+        { label: `7×7 (d=7)`, val: errD7, color: below ? colMint : colBrass }
+      ];
+
+      const barW = Math.min(54, plotW / 5);
+      const gap = (plotW - barW * 3) / 4;
+
+      bars.forEach(function (b, idx) {
+        const bx = padL + gap + idx * (barW + gap);
+        const h = Math.max(3, (Math.min(b.val, maxVal) / maxVal) * plotH);
+        const by = padT + plotH - h;
+
+        ctx.fillStyle = b.color;
+        ctx.fillRect(bx, by, barW, h);
+
+        ctx.fillStyle = colText;
+        ctx.font = `600 11px "JetBrains Mono", monospace`;
+        ctx.textAlign = `center`;
+        ctx.fillText(`${b.val < 0.1 ? b.val.toFixed(3) : b.val.toFixed(2)}%`, bx + barW / 2, Math.max(padT + 10, by - 6));
+
+        ctx.fillStyle = colMuted;
+        ctx.font = `500 11px Heebo, sans-serif`;
+        ctx.fillText(b.label, bx + barW / 2, padT + plotH + 18);
+      });
+
+      ctx.fillStyle = colText;
+      ctx.font = `500 11px Heebo, sans-serif`;
+      ctx.textAlign = `left`;
+      ctx.fillText(`שיעור שגיאה לוגי (ככל שנמוך יותר — אמין יותר)`, padL, 16);
+    }
+
+    // === TAB 3: CONCEPTUAL CHAIN ===
+    function selectChainStage(stageId) {
+      currentChainStageId = stageId;
+      renderChain();
+    }
+
+    function renderChain() {
+      const listEl = document.getElementById(`chain-stage-list`);
+      const detailEl = document.getElementById(`chain-detail-panel`);
+      if (!listEl || !detailEl) return;
+
+      const termMap = {};
+      LEXICON_TERMS.forEach(function (t) { termMap[t.id] = t.title; });
+
+      listEl.innerHTML = CHAIN_STAGES.map(function (st) {
+        const isActive = st.id === currentChainStageId;
+        return `
+          <button type="button" class="chain-stage-btn ${isActive ? 'active' : ''}" onclick="selectChainStage('${st.id}')">
+            <span class="stage-num">שלב ${st.num}</span>
+            <span class="stage-name">${st.title}</span>
+            <span class="stage-type">${st.type}</span>
+          </button>
+        `;
+      }).join(``);
+
+      const active = CHAIN_STAGES.find(function (s) { return s.id === currentChainStageId; }) || CHAIN_STAGES[0];
+      const termChips = active.terms.map(function (tid) {
+        const tName = termMap[tid] || tid;
+        return `<button type="button" class="link-chip" onclick="jumpToTerm('${tid}')">פתח בלקסיקון: ${tName}</button>`;
+      }).join(``);
+
+      detailEl.innerHTML = `
+        <div class="section-head">
+          <h3 class="section-title">שלב ${active.num}: ${active.title}</h3>
+          <span class="badge ${active.num === '01' ? 'badge-axiom' : 'badge-eng'}">${active.type}</span>
+        </div>
+        <p class="term-text" style="font-size: 1.03rem; margin-bottom: var(--space-md);"><strong>מהות השלב:</strong> ${active.summary}</p>
+        <div class="observation-well" style="margin-bottom: var(--space-md);">
+          <span class="term-block-label term-block-label--sky">מדוע השלב הזה חיוני לשרשרת?</span>
+          <p class="term-text">${active.whyNeeded}</p>
+        </div>
+        <div class="term-analogy" style="margin-bottom: var(--space-md);">
+          <span class="term-block-label">מה קורס אם מדלגים על שלב זה?</span>
+          <span>${active.withoutIt}</span>
+        </div>
+        <div class="term-links">
+          <span style="font-size: 0.82rem; color: var(--on-surface-variant);">המושגים המרכיבים שלב זה:</span>
+          ${termChips}
+        </div>
+      `;
+    }
+
+    // === CHARTS (Chart.js using :root tokens) ===
+    function renderClimateChart() {
+      const canvas = document.getElementById(`climateChart`);
+      if (!canvas || typeof Chart === `undefined`) return;
+      if (climateChartInstance) {
+        climateChartInstance.destroy();
+      }
+
+      const styles = getComputedStyle(document.documentElement);
+      const colText = styles.getPropertyValue(`--on-surface`).trim();
+      const colMuted = styles.getPropertyValue(`--on-surface-variant`).trim();
+      const colGrid = styles.getPropertyValue(`--outline-variant`).trim();
+      const colCoral = styles.getPropertyValue(`--data-4`).trim();
+      const colMint = styles.getPropertyValue(`--data-3`).trim();
+      const colBrass = styles.getPropertyValue(`--data-1`).trim();
+
+      climateChartInstance = new Chart(canvas.getContext(`2d`), {
+        type: `bar`,
+        data: {
+          labels: [
+            `טביעת הרגל של הקוונטים (2040)`,
+            `חיסכון ממומש ב-2040 (10–15%)`,
+            `פוטנציאל מלא בשנה (נקודת אמצע)`
+          ],
+          datasets: [{
+            label: `גיגה-טון CO₂e בשנה`,
+            data: [0.09, 0.625, 5.0],
+            backgroundColor: [colCoral, colBrass, colMint],
+            borderRadius: 4
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              rtl: true,
+              textDirection: `rtl`
+            }
+          },
+          scales: {
+            x: {
+              ticks: { color: colText, font: { family: `Heebo` } },
+              grid: { display: false }
+            },
+            y: {
+              beginAtZero: true,
+              title: { display: true, text: `Gt CO₂e / שנה`, color: colMuted },
+              ticks: { color: colMuted, font: { family: `JetBrains Mono` } },
+              grid: { color: colGrid }
+            }
+          }
+        }
+      });
+    }
+
+    function renderInvestmentChart() {
+      const canvas = document.getElementById(`investmentChart`);
+      if (!canvas || typeof Chart === `undefined`) return;
+      if (investmentChartInstance) {
+        investmentChartInstance.destroy();
+      }
+
+      const styles = getComputedStyle(document.documentElement);
+      const colText = styles.getPropertyValue(`--on-surface`).trim();
+      const colMuted = styles.getPropertyValue(`--on-surface-variant`).trim();
+      const colGrid = styles.getPropertyValue(`--outline-variant`).trim();
+      const colContext = styles.getPropertyValue(`--data-context`).trim();
+      const colSky = styles.getPropertyValue(`--data-2`).trim();
+      const colBrass = styles.getPropertyValue(`--data-1`).trim();
+      const colMint = styles.getPropertyValue(`--data-3`).trim();
+
+      investmentChartInstance = new Chart(canvas.getContext(`2d`), {
+        type: `bar`,
+        data: {
+          labels: [
+            `השקעה גלובלית 2024`,
+            `השקעה גלובלית 2025 (פי 6.3)`,
+            `ישראל 2025 (~9% פרטי עולמי)`,
+            `תחזית שוק פנימי 2035 (אמצע)`
+          ],
+          datasets: [{
+            label: `מיליארדי דולרים ($B)`,
+            data: [2.0, 12.6, 0.5, 80.0],
+            backgroundColor: [colContext, colBrass, colSky, colMint],
+            borderRadius: 4
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              rtl: true,
+              textDirection: `rtl`
+            }
+          },
+          scales: {
+            x: {
+              ticks: { color: colText, font: { family: `Heebo` } },
+              grid: { display: false }
+            },
+            y: {
+              beginAtZero: true,
+              title: { display: true, text: `מיליארדי דולרים ($B)`, color: colMuted },
+              ticks: { color: colMuted, font: { family: `JetBrains Mono` } },
+              grid: { color: colGrid }
+            }
+          }
+        }
+      });
+    }
+
+    // === INITIALIZE ON LOAD ===
+    window.addEventListener(`DOMContentLoaded`, function () {
+      const firstTaskBtn = document.querySelector(`#task-selector button`);
+      selectTask(`molecule`, firstTaskBtn);
+      renderLexicon();
+      renderChain();
+      renderClimateChart();
+      updateBlochSim();
+      updateThresholdSim();
+    });
+
+    window.addEventListener(`resize`, function () {
+      const lexPanel = document.getElementById(`panel-lexicon`);
+      if (lexPanel && lexPanel.classList.contains(`active`)) {
+        updateBlochSim();
+        updateThresholdSim();
+      }
+    });
+  </script>
+</body>
+</html>
