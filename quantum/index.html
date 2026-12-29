@@ -12,7 +12,7 @@
   <meta property="og:locale" content="he_IL">
   <link rel="canonical" href="https://yoyafe.github.io/ishshkolot/quantum/">
   <link rel="icon" type="image/png" href="../favicon-32.png">
-  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=Frank+Ruhl+Libre:wght@400;500;700&family=Heebo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
   <style>
     :root {
@@ -50,10 +50,10 @@
       --data-context: #4a5d80;
 
       /* Fonts (Hebrew families listed first) */
-      --font-headline: 'Frank Ruhl Libre', 'EB Garamond', serif;
-      --font-body: 'Heebo', sans-serif;
-      --font-label: 'Heebo', 'JetBrains Mono', monospace;
-      --font-mono: 'JetBrains Mono', 'Heebo', monospace;
+      --font-headline: 'Rubik', sans-serif;
+      --font-body: 'Rubik', sans-serif;
+      --font-label: 'Rubik', sans-serif;
+      --font-mono: 'Rubik', sans-serif;
 
       /* Shape */
       --rounded: 0.25rem;
@@ -780,6 +780,34 @@
     .resource-card img.r-mindmap { width: 100%; border-radius: var(--rounded); border: var(--hairline); margin-top: 0.3rem; }
     .resources-note { margin-top: 1.25rem; font-size: 0.82rem; color: var(--on-surface-variant); line-height: 1.6; background: var(--surface-container-low); border: var(--hairline); border-radius: var(--rounded); padding: 0.9rem 1.1rem; }
     .resources-note strong { color: var(--on-primary-container); }
+
+    /* Sub-tabs: break dense sections into one-screen-at-a-time pieces */
+    .subtab-bar { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.25rem; }
+    .subtab-btn {
+      font-family: var(--font-label); font-size: 0.82rem; color: var(--on-surface-variant);
+      background: var(--surface-container-low); border: var(--hairline); border-radius: var(--rounded-full);
+      padding: 0.5rem 1rem; cursor: pointer; transition: all .15s ease; white-space: nowrap;
+    }
+    .subtab-btn:hover { border-color: var(--tertiary); color: var(--on-surface); }
+    .subtab-btn.active { background: var(--primary-container); border-color: var(--primary); color: var(--on-primary-container); font-weight: 600; }
+    .subtab-panel { display: none; }
+    .subtab-panel.active { display: block; animation: fadeInSub .2s ease; }
+    @keyframes fadeInSub { from { opacity: 0; } to { opacity: 1; } }
+
+    /* Lexicon: one-term-at-a-time picker, instead of a crowded grid of 14 cards */
+    .term-picker { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.25rem; }
+    .term-pill {
+      font-family: var(--font-label); font-size: 0.82rem; border-radius: var(--rounded-full);
+      padding: 0.45rem 0.95rem; cursor: pointer; border: var(--hairline); background: var(--surface-container-low);
+      color: var(--on-surface-variant); transition: all .15s ease;
+    }
+    .term-pill:hover { border-color: var(--tertiary); color: var(--on-surface); }
+    .term-pill.active.axiom-pill { background: var(--primary-container); border-color: var(--primary); color: var(--on-primary-container); font-weight: 600; }
+    .term-pill.active.eng-pill { background: rgba(124,196,232,0.16); border-color: var(--tertiary); color: var(--on-surface); font-weight: 600; }
+    .term-detail-wrap { max-width: 640px; }
+
+    /* Schrodinger's-cat-atom mark */
+    .brand-mark { display: inline-flex; vertical-align: -0.5rem; margin-left: 0.6rem; }
   </style>
 </head>
 <body>
@@ -794,6 +822,24 @@
         <span>·</span>
         <bdi dir="ltr">2024–2026</bdi>
       </div>
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="46" height="46" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <g fill="none" stroke="var(--tertiary)" stroke-width="3">
+            <ellipse cx="50" cy="50" rx="46" ry="18" transform="rotate(0 50 50)"/>
+            <ellipse cx="50" cy="50" rx="46" ry="18" transform="rotate(60 50 50)"/>
+            <ellipse cx="50" cy="50" rx="46" ry="18" transform="rotate(120 50 50)"/>
+          </g>
+          <g>
+            <path d="M33 38 L40 24 L48 38 Z" fill="var(--primary)"/>
+            <path d="M67 38 L60 24 L52 38 Z" fill="var(--primary)"/>
+            <circle cx="50" cy="50" r="19" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2.5"/>
+            <circle cx="43" cy="48" r="2.4" fill="var(--on-primary-container)"/>
+            <circle cx="57" cy="48" r="2.4" fill="var(--on-primary-container)"/>
+            <path d="M46 57 Q50 60 54 57" stroke="var(--on-primary-container)" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <path d="M41 53 L33 51 M41 55 L32 56 M59 53 L67 51 M59 55 L68 56" stroke="var(--on-primary-container)" stroke-width="1.3" stroke-linecap="round"/>
+          </g>
+        </svg>
+      </span>
       <h1 class="title">המדריך והלקסיקון לעידן <span class="brass-accent">המחשוב הקוונטי</span></h1>
       <p class="deck-lead">
         מיפוי בהיר וללא הגדרות מעגליות: הפרדה מפורשת בין חוקי הטבע האקסיומטיים לבין האדריכלות ההנדסית שנבנתה מעליהם, שרשרת ההמשגה המלאה, השוואה מול מחשב רגיל במודל היברידי ותמונת המצב בישראל ובעולם.
@@ -851,8 +897,15 @@
         <span class="section-deck">ללא ז׳רגון קוונטי סגור · מבוסס על דוחות 2024–2026</span>
       </div>
 
-      <div class="two-col-even">
-        <!-- Q1 -->
+      <div class="subtab-bar" role="tablist" aria-label="שאלות הפתיחה">
+        <button type="button" class="subtab-btn active" data-group="overview" data-sub="q1" onclick="switchSubTab('overview','q1')">01 · מהו מחשב קוונטי?</button>
+        <button type="button" class="subtab-btn" data-group="overview" data-sub="q2" onclick="switchSubTab('overview','q2')">02 · יתרונות והמודל ההיברידי</button>
+        <button type="button" class="subtab-btn" data-group="overview" data-sub="task" onclick="switchSubTab('overview','task')">בוחן משימות</button>
+        <button type="button" class="subtab-btn" data-group="overview" data-sub="q3" onclick="switchSubTab('overview','q3')">03 · למה זה חשוב?</button>
+        <button type="button" class="subtab-btn" data-group="overview" data-sub="q4" onclick="switchSubTab('overview','q4')">04 · מי מפתח?</button>
+      </div>
+
+      <div class="subtab-panel active" data-group="overview" data-sub="q1">
         <article class="qa-card">
           <div class="qa-index">שאלה 01 · הגדרה בסיסית</div>
           <h3 class="term-title">מהו "קוונטי" ומהו מחשב קוונטי?</h3>
@@ -872,8 +925,9 @@
             </p>
           </div>
         </article>
+      </div>
 
-        <!-- Q2 -->
+      <div class="subtab-panel" data-group="overview" data-sub="q2">
         <article class="qa-card">
           <div class="qa-index">שאלה 02 · ארכיטקטורה</div>
           <h3 class="term-title">יתרונות מול מחשב רגיל והמודל ההיברידי</h3>
@@ -892,67 +946,70 @@
         </article>
       </div>
 
-      <!-- Interactive Hybrid Task Explorer -->
-      <div class="panel">
-        <div class="section-head">
-          <h3 class="section-title">בוחן המשימות: מחשב רגיל, קוונטי או היברידי?</h3>
-          <span class="section-deck">בחרו משימה כדי לראות מי מבצע מה במודל ההיברידי</span>
-        </div>
-        <div class="task-btn-group" id="task-selector">
-          <button type="button" class="btn btn-active-filter" onclick="selectTask('molecule', this)">סימולציית מולקולה לתרופה / סוללה</button>
-          <button type="button" class="btn" onclick="selectTask('logistics', this)">אופטימיזציית מסלולי תעופה ולוגיסטיקה</button>
-          <button type="button" class="btn" onclick="selectTask('crypto', this)">פירוק מספרים ראשוניים והצפנה (Shor)</button>
-          <button type="button" class="btn" onclick="selectTask('everyday', this)">גלישה, עיבוד וידאו ומיון טבלאות</button>
-        </div>
-        <div id="task-detail-box" class="observation-well" style="margin-top: var(--space-md);">
-          <!-- Populated by JS -->
-        </div>
-      </div>
-
-      <!-- Q3 & Q4: Why do we need it + BCG Chart + Who develops -->
-      <div class="two-col-asymmetric">
-        <article class="qa-card">
-          <div class="qa-index">שאלה 03 · נחיצות וחשיבות</div>
-          <h3 class="term-title">למה חשוב שיהיה מחשב קוונטי?</h3>
-          <ul class="bullet-list">
-            <li>
-              <strong>הדמיה מולקולרית וחומרים חדשים (מעבר אנרגיה ואקלים):</strong> תכנון זרז לייצור אמוניה ירוקה, אלקטרודה לסוללה או חומר ללכידת פחמן דורש חישוב אינטראקציות בין אלקטרונים. אפילו על מחשב-העל החזק בעולם, סימולציה מדויקת של מולקולה קטנה תימשך אלפי שנים. לפי דוח <bdi dir="ltr">BCG (2026)</bdi>, 9 יישומים קוונטיים ממוקדים יכולים לפתוח חיסכון של <bdi dir="ltr">3–7 Gt</bdi> פליטות גזי חממה בשנה (כ-80% בסקטורים קשים להפחתה כמו פלדה, מלט, כימיקלים ותעופה), עם יחס תועלת אקלימית של <bdi dir="ltr">60:1</bdi> מול צריכת החשמל של המחשבים הקוונטיים עצמם (<bdi dir="ltr">~0.09 Gt</bdi> ב-2040).
-            </li>
-            <li>
-              <strong>שדרוג רפואה, מזון ואנרגיה:</strong> הורדת עלות לכידת פחמן ישירה (<bdi dir="ltr">DAC</bdi>) מכ-<bdi dir="ltr">$600–$1,000</bdi> לטון לכיוון <bdi dir="ltr">$100</bdi> לטון ("תרמוסטט פחמן"), הפחתת התלות של דשנים סינתטיים (שמאכילים כמחצית מאוכלוסיית העולם) בגז טבעי, וסוללות שיאפשרו אגירה והפחתת קיצוצי אנרגיה מתחדשת.
-            </li>
-            <li>
-              <strong>אבטחת מידע והגנה מפני "אסוף-כעת פענח-בעתיד":</strong> אלגוריתם שור (1994) הראה שמחשב קוונטי מספיק גדול יוכל לשבור הצפנת מפתח ציבורי (<bdi dir="ltr">RSA / ECC</bdi>). ב-2026 ירדו הערכות המשאבים בחדות — עד לכ-<bdi dir="ltr">1,200</bdi> קיוביטים לוגיים ו-90 מיליון שערי טופולי לפיצוח <bdi dir="ltr">secp256k1</bdi> — מה שמחייב מעבר מוקדם להצפנה עמידה לקוונטים (<bdi dir="ltr">PQC</bdi>).
-            </li>
-            <li>
-              <strong>האתגר התעשייתי:</strong> בגלל שמפעלי פלדה וכימיקלים פועלים 20–40 שנה, רק <bdi dir="ltr">10%–15%</bdi> מפוטנציאל האקלים יתממש עד 2040 בקצב החלפת נכסים רגיל — ולכן חברות נערכות כבר עכשיו.
-            </li>
-          </ul>
-        </article>
-
+      <div class="subtab-panel" data-group="overview" data-sub="task">
         <div class="panel">
           <div class="section-head">
-            <h3 class="section-title">תועלת אקלימית מול טביעת רגל (<bdi dir="ltr">BCG 2026</bdi>)</h3>
-            <span class="section-deck">מיליארדי טון <bdi dir="ltr">CO₂e</bdi> בשנה</span>
+            <h3 class="section-title">בוחן המשימות: מחשב רגיל, קוונטי או היברידי?</h3>
+            <span class="section-deck">בחרו משימה כדי לראות מי מבצע מה במודל ההיברידי</span>
           </div>
-          <p class="term-text" style="color: var(--on-surface-variant); margin-bottom: var(--space-md);">
-            בניגוד ל-AI הדורש אלפי מרכזי נתונים (<bdi dir="ltr">>11,000</bdi>), צי גלובלי משוער של <bdi dir="ltr">230–1,400</bdi> מחשבים קוונטיים (<bdi dir="ltr">~1 MW</bdi> ליחידה) צפוי לייצר רק כ-<bdi dir="ltr">0.09 Gt</bdi> ב-2040 — שבריר זניח מול הפוטנציאל שהוא פותח.
-          </p>
-          <div class="chart-box">
-            <canvas id="climateChart" aria-label="תרשים השוואת טביעת רגל קוונטית מול חיסכון פוטנציאלי"></canvas>
+          <div class="task-btn-group" id="task-selector">
+            <button type="button" class="btn btn-active-filter" onclick="selectTask('molecule', this)">סימולציית מולקולה לתרופה / סוללה</button>
+            <button type="button" class="btn" onclick="selectTask('logistics', this)">אופטימיזציית מסלולי תעופה ולוגיסטיקה</button>
+            <button type="button" class="btn" onclick="selectTask('crypto', this)">פירוק מספרים ראשוניים והצפנה (Shor)</button>
+            <button type="button" class="btn" onclick="selectTask('everyday', this)">גלישה, עיבוד וידאו ומיון טבלאות</button>
+          </div>
+          <div id="task-detail-box" class="observation-well" style="margin-top: var(--space-md);">
+            <!-- Populated by JS -->
           </div>
         </div>
       </div>
 
-      <!-- Q4 Summary -->
-      <article class="qa-card">
-        <div class="qa-index">שאלה 04 · שחקנים מובילים</div>
-        <h3 class="term-title">מי עוסק בפיתוח בעולם ובישראל? (סיכום מהיר)</h3>
-        <p class="term-text">
-          <strong>בעולם:</strong> הפיתוח מתחלק בין ענקיות טכנולוגיה (<bdi dir="ltr">IBM, Google Quantum AI, Microsoft, AWS, Intel</bdi>) לחברות קוונטים מתמחות (<bdi dir="ltr">Quantinuum, IonQ, QuEra, PsiQuantum, Xanadu, Atom Computing</bdi>), כאשר מעל 300 תאגידים כמו איירבוס, <bdi dir="ltr">JPMorgan Chase</bdi> ו-BMW כבר משלבים פיילוטים בענן. ב-2025 זינקו ההשקעות בסטארטאפים קוונטיים פי 6.3 ל-<bdi dir="ltr">$12.6B</bdi>.<br>
-          <strong>בישראל:</strong> ישראל מדורגת במקום ה-4 בעולם בהשקעות פרטיות בקוונטום (כ-<bdi dir="ltr">$500M</bdi> ב-2025, כ-9% מההשקעות בעולם), עם יחס של <bdi dir="ltr">1:2.71</bdi> השקעה פרטית מול ציבורית. לצד המרכז הראשון באוניברסיטת תל אביב (<bdi dir="ltr">IQCC</bdi>, 2024 בניהול <bdi dir="ltr">Quantum Machines</bdi>), הוכרז בדצמבר 2026 המרכז הלאומי השני בירושלים (<bdi dir="ltr">QUARC-IL</bdi>) ב-250 מיליון ש"ח, ו-<bdi dir="ltr">Classiq</bdi> הישראלית חתמה בסוף אוקטובר 2026 על הסכם מחייב להירכש בידי אינטל תמורת כ-2.3 מיליארד דולר (העסקה טרם נסגרה — סגירה צפויה במחצית הראשונה של 2027), במטרה להוביל את שכבת התוכנה העולמית של אינטל מישראל. פירוט מלא בלשונית 04.
-        </p>
-      </article>
+      <div class="subtab-panel" data-group="overview" data-sub="q3">
+        <div class="two-col-asymmetric">
+          <article class="qa-card">
+            <div class="qa-index">שאלה 03 · נחיצות וחשיבות</div>
+            <h3 class="term-title">למה חשוב שיהיה מחשב קוונטי?</h3>
+            <ul class="bullet-list">
+              <li>
+                <strong>הדמיה מולקולרית וחומרים חדשים (מעבר אנרגיה ואקלים):</strong> תכנון זרז לייצור אמוניה ירוקה, אלקטרודה לסוללה או חומר ללכידת פחמן דורש חישוב אינטראקציות בין אלקטרונים. אפילו על מחשב-העל החזק בעולם, סימולציה מדויקת של מולקולה קטנה תימשך אלפי שנים. לפי דוח <bdi dir="ltr">BCG (2026)</bdi>, 9 יישומים קוונטיים ממוקדים יכולים לפתוח חיסכון של <bdi dir="ltr">3–7 Gt</bdi> פליטות גזי חממה בשנה (כ-80% בסקטורים קשים להפחתה כמו פלדה, מלט, כימיקלים ותעופה), עם יחס תועלת אקלימית של <bdi dir="ltr">60:1</bdi> מול צריכת החשמל של המחשבים הקוונטיים עצמם (<bdi dir="ltr">~0.09 Gt</bdi> ב-2040).
+              </li>
+              <li>
+                <strong>שדרוג רפואה, מזון ואנרגיה:</strong> הורדת עלות לכידת פחמן ישירה (<bdi dir="ltr">DAC</bdi>) מכ-<bdi dir="ltr">$600–$1,000</bdi> לטון לכיוון <bdi dir="ltr">$100</bdi> לטון ("תרמוסטט פחמן"), הפחתת התלות של דשנים סינתטיים (שמאכילים כמחצית מאוכלוסיית העולם) בגז טבעי, וסוללות שיאפשרו אגירה והפחתת קיצוצי אנרגיה מתחדשת.
+              </li>
+              <li>
+                <strong>אבטחת מידע והגנה מפני "אסוף-כעת פענח-בעתיד":</strong> אלגוריתם שור (1994) הראה שמחשב קוונטי מספיק גדול יוכל לשבור הצפנת מפתח ציבורי (<bdi dir="ltr">RSA / ECC</bdi>). ב-2026 ירדו הערכות המשאבים בחדות — עד לכ-<bdi dir="ltr">1,200</bdi> קיוביטים לוגיים ו-90 מיליון שערי טופולי לפיצוח <bdi dir="ltr">secp256k1</bdi> — מה שמחייב מעבר מוקדם להצפנה עמידה לקוונטים (<bdi dir="ltr">PQC</bdi>).
+              </li>
+              <li>
+                <strong>האתגר התעשייתי:</strong> בגלל שמפעלי פלדה וכימיקלים פועלים 20–40 שנה, רק <bdi dir="ltr">10%–15%</bdi> מפוטנציאל האקלים יתממש עד 2040 בקצב החלפת נכסים רגיל — ולכן חברות נערכות כבר עכשיו.
+              </li>
+            </ul>
+          </article>
+
+          <div class="panel">
+            <div class="section-head">
+              <h3 class="section-title">תועלת אקלימית מול טביעת רגל (<bdi dir="ltr">BCG 2026</bdi>)</h3>
+              <span class="section-deck">מיליארדי טון <bdi dir="ltr">CO₂e</bdi> בשנה</span>
+            </div>
+            <p class="term-text" style="color: var(--on-surface-variant); margin-bottom: var(--space-md);">
+              בניגוד ל-AI הדורש אלפי מרכזי נתונים (<bdi dir="ltr">>11,000</bdi>), צי גלובלי משוער של <bdi dir="ltr">230–1,400</bdi> מחשבים קוונטיים (<bdi dir="ltr">~1 MW</bdi> ליחידה) צפוי לייצר רק כ-<bdi dir="ltr">0.09 Gt</bdi> ב-2040 — שבריר זניח מול הפוטנציאל שהוא פותח.
+            </p>
+            <div class="chart-box">
+              <canvas id="climateChart" aria-label="תרשים השוואת טביעת רגל קוונטית מול חיסכון פוטנציאלי"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="subtab-panel" data-group="overview" data-sub="q4">
+        <article class="qa-card">
+          <div class="qa-index">שאלה 04 · שחקנים מובילים</div>
+          <h3 class="term-title">מי עוסק בפיתוח בעולם ובישראל? (סיכום מהיר)</h3>
+          <p class="term-text">
+            <strong>בעולם:</strong> הפיתוח מתחלק בין ענקיות טכנולוגיה (<bdi dir="ltr">IBM, Google Quantum AI, Microsoft, AWS, Intel</bdi>) לחברות קוונטים מתמחות (<bdi dir="ltr">Quantinuum, IonQ, QuEra, PsiQuantum, Xanadu, Atom Computing</bdi>), כאשר מעל 300 תאגידים כמו איירבוס, <bdi dir="ltr">JPMorgan Chase</bdi> ו-BMW כבר משלבים פיילוטים בענן. ב-2025 זינקו ההשקעות בסטארטאפים קוונטיים פי 6.3 ל-<bdi dir="ltr">$12.6B</bdi>.<br>
+            <strong>בישראל:</strong> ישראל מדורגת במקום ה-4 בעולם בהשקעות פרטיות בקוונטום (כ-<bdi dir="ltr">$500M</bdi> ב-2025, כ-9% מההשקעות בעולם), עם יחס של <bdi dir="ltr">1:2.71</bdi> השקעה פרטית מול ציבורית. לצד המרכז הראשון באוניברסיטת תל אביב (<bdi dir="ltr">IQCC</bdi>, 2024 בניהול <bdi dir="ltr">Quantum Machines</bdi>), הוכרז בדצמבר 2026 המרכז הלאומי השני בירושלים (<bdi dir="ltr">QUARC-IL</bdi>) ב-250 מיליון ש"ח, ו-<bdi dir="ltr">Classiq</bdi> הישראלית חתמה בסוף אוקטובר 2026 על הסכם מחייב להירכש בידי אינטל תמורת כ-2.3 מיליארד דולר (העסקה טרם נסגרה — סגירה צפויה במחצית הראשונה של 2027), במטרה להוביל את שכבת התוכנה העולמית של אינטל מישראל. פירוט מלא בלשונית 04.
+          </p>
+        </article>
+      </div>
     </section>
 
     <!-- TAB 2: LEXICON (AXIOMATIC VS ENGINEERED) + SIMULATORS -->
@@ -1064,10 +1121,10 @@
         </div>
       </div>
 
-      <!-- Lexicon Grid -->
-      <div id="lexicon-grid" class="card-grid" aria-live="polite">
-        <!-- Populated by JS -->
-      </div>
+      <!-- Lexicon term picker: one term at a time instead of all 14 at once -->
+      <p class="term-text" style="color: var(--on-surface-variant); margin-bottom: var(--space-sm);">לחצו על מושג כדי לפתוח את ההסבר המלא שלו — מוצג מושג אחד בכל פעם.</p>
+      <div id="lexicon-picker" class="term-picker" role="tablist" aria-label="בחירת מושג"></div>
+      <div id="lexicon-detail" class="term-detail-wrap" aria-live="polite"></div>
     </section>
 
     <!-- TAB 3: CONCEPTUAL CHAIN -->
@@ -1115,28 +1172,28 @@
 
               <!-- Node 1: Axioms -->
               <rect x="25" y="14" width="410" height="60" rx="6" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5"/>
-              <text x="230" y="39" text-anchor="middle" fill="var(--primary)" font-family="Heebo, sans-serif" font-size="14" font-weight="700">1. חוקי הטבע (אקסיומות)</text>
-              <text x="230" y="59" text-anchor="middle" fill="var(--on-surface)" font-family="Heebo, sans-serif" font-size="12">בדידות · אי-ודאות · סופרפוזיציה וקריסה · שזירה · אי-שכפול</text>
+              <text x="230" y="39" text-anchor="middle" fill="var(--primary)" font-family="Rubik, sans-serif" font-size="14" font-weight="700">1. חוקי הטבע (אקסיומות)</text>
+              <text x="230" y="59" text-anchor="middle" fill="var(--on-surface)" font-family="Rubik, sans-serif" font-size="12">בדידות · אי-ודאות · סופרפוזיציה וקריסה · שזירה · אי-שכפול</text>
 
               <!-- Node 2: Representation -->
               <rect x="45" y="110" width="370" height="48" rx="6" fill="var(--surface-container-high)" stroke="var(--tertiary)" stroke-width="1.5"/>
-              <text x="230" y="132" text-anchor="middle" fill="var(--tertiary)" font-family="Heebo, sans-serif" font-size="13" font-weight="700">2. ייצוג המידע והגיאומטריה</text>
-              <text x="230" y="149" text-anchor="middle" fill="var(--on-surface)" font-family="Heebo, sans-serif" font-size="11.5">קיוביט (מול ביט) · אמפליטודת התאבכות · ספירת בלוך</text>
+              <text x="230" y="132" text-anchor="middle" fill="var(--tertiary)" font-family="Rubik, sans-serif" font-size="13" font-weight="700">2. ייצוג המידע והגיאומטריה</text>
+              <text x="230" y="149" text-anchor="middle" fill="var(--on-surface)" font-family="Rubik, sans-serif" font-size="11.5">קיוביט (מול ביט) · אמפליטודת התאבכות · ספירת בלוך</text>
 
               <!-- Node 3: Computation -->
               <rect x="45" y="194" width="370" height="48" rx="6" fill="var(--surface-container-high)" stroke="var(--tertiary)" stroke-width="1.5"/>
-              <text x="230" y="216" text-anchor="middle" fill="var(--tertiary)" font-family="Heebo, sans-serif" font-size="13" font-weight="700">3. תכנות והרצת החישוב</text>
-              <text x="230" y="233" text-anchor="middle" fill="var(--on-surface)" font-family="Heebo, sans-serif" font-size="11.5">שערים קוונטיים (סיבובים והתאבכות) ⟵ מדידה וקריסה</text>
+              <text x="230" y="216" text-anchor="middle" fill="var(--tertiary)" font-family="Rubik, sans-serif" font-size="13" font-weight="700">3. תכנות והרצת החישוב</text>
+              <text x="230" y="233" text-anchor="middle" fill="var(--on-surface)" font-family="Rubik, sans-serif" font-size="11.5">שערים קוונטיים (סיבובים והתאבכות) ⟵ מדידה וקריסה</text>
 
               <!-- Node 4: Noise & NISQ -->
               <rect x="45" y="278" width="370" height="48" rx="6" fill="var(--coral-tint)" stroke="var(--data-4)" stroke-width="1.5"/>
-              <text x="230" y="300" text-anchor="middle" fill="var(--data-4)" font-family="Heebo, sans-serif" font-size="13" font-weight="700">4. מגבלת המציאות הפיזית</text>
-              <text x="230" y="317" text-anchor="middle" fill="var(--on-surface)" font-family="Heebo, sans-serif" font-size="11.5">רעש סביבתי ודה-קוהרנטיות ⟵ עידן ה-NISQ הרועש</text>
+              <text x="230" y="300" text-anchor="middle" fill="var(--data-4)" font-family="Rubik, sans-serif" font-size="13" font-weight="700">4. מגבלת המציאות הפיזית</text>
+              <text x="230" y="317" text-anchor="middle" fill="var(--on-surface)" font-family="Rubik, sans-serif" font-size="11.5">רעש סביבתי ודה-קוהרנטיות ⟵ עידן ה-NISQ הרועש</text>
 
               <!-- Node 5: Error Correction & Hybrid -->
               <rect x="25" y="362" width="410" height="62" rx="6" fill="var(--mint-tint)" stroke="var(--data-3)" stroke-width="1.5"/>
-              <text x="230" y="387" text-anchor="middle" fill="var(--data-3)" font-family="Heebo, sans-serif" font-size="14" font-weight="700">5–6. תיקון שגיאות ⟵ מחשב עמיד במודל היברידי</text>
-              <text x="230" y="407" text-anchor="middle" fill="var(--on-surface)" font-family="Heebo, sans-serif" font-size="11.5">קיוביט לוגי · קוד משטח · חציית הסף הקריטי ⟵ מאיץ לצד CPU/GPU</text>
+              <text x="230" y="387" text-anchor="middle" fill="var(--data-3)" font-family="Rubik, sans-serif" font-size="14" font-weight="700">5–6. תיקון שגיאות ⟵ מחשב עמיד במודל היברידי</text>
+              <text x="230" y="407" text-anchor="middle" fill="var(--on-surface)" font-family="Rubik, sans-serif" font-size="11.5">קיוביט לוגי · קוד משטח · חציית הסף הקריטי ⟵ מאיץ לצד CPU/GPU</text>
             </svg>
           </div>
         </div>
@@ -1150,6 +1207,12 @@
         <span class="section-deck">נתוני 2025–2026: 7 גישות חומרה, השקעות גלובליות, אקזיט Classiq ומרכז QUARC-IL</span>
       </div>
 
+      <div class="subtab-bar" role="tablist" aria-label="הזירה העולמית וישראל">
+        <button type="button" class="subtab-btn active" data-group="landscape" data-sub="tech" onclick="switchSubTab('landscape','tech')">7 טכנולוגיות חומרה</button>
+        <button type="button" class="subtab-btn" data-group="landscape" data-sub="israel" onclick="switchSubTab('landscape','israel')">הזירה הישראלית והשקעות</button>
+      </div>
+
+      <div class="subtab-panel active" data-group="landscape" data-sub="tech">
       <!-- 7 Modalities Table -->
       <div class="panel">
         <div class="section-head">
@@ -1221,7 +1284,9 @@
           </table>
         </div>
       </div>
+      </div>
 
+      <div class="subtab-panel" data-group="landscape" data-sub="israel">
       <!-- Israel Focus + Global Investment Chart -->
       <div class="two-col-asymmetric">
         <article class="qa-card">
@@ -1258,6 +1323,7 @@
             <canvas id="investmentChart" aria-label="תרשים השקעות ושוק המחשוב הקוונטי"></canvas>
           </div>
         </div>
+      </div>
       </div>
     </section>
 
@@ -1559,6 +1625,7 @@
 
     // === STATE ===
     let currentLexFilter = `all`;
+    let currentTermId = null;
     let currentChainStageId = `stage1`;
     let climateChartInstance = null;
     let investmentChartInstance = null;
@@ -1586,12 +1653,33 @@
           updateThresholdSim();
         }, 40);
       }
+      // Charts live inside a sub-tab now (overview/q3, landscape/israel) — they are
+      // rendered lazily by switchSubTab() once their canvas actually becomes visible.
       if (tabKey === `overview`) {
-        setTimeout(renderClimateChart, 40);
+        setTimeout(function () { renderChartIfVisible(`climateChart`, renderClimateChart); }, 40);
       }
       if (tabKey === `landscape`) {
-        setTimeout(renderInvestmentChart, 40);
+        setTimeout(function () { renderChartIfVisible(`investmentChart`, renderInvestmentChart); }, 40);
       }
+    }
+
+    // === SUB-TAB NAVIGATION (one question/screen at a time inside a main tab) ===
+    function switchSubTab(groupKey, subKey) {
+      document.querySelectorAll(`.subtab-btn[data-group="${groupKey}"]`).forEach(function (b) {
+        b.classList.toggle(`active`, b.getAttribute(`data-sub`) === subKey);
+      });
+      document.querySelectorAll(`.subtab-panel[data-group="${groupKey}"]`).forEach(function (p) {
+        p.classList.toggle(`active`, p.getAttribute(`data-sub`) === subKey);
+      });
+      setTimeout(function () {
+        renderChartIfVisible(`climateChart`, renderClimateChart);
+        renderChartIfVisible(`investmentChart`, renderInvestmentChart);
+      }, 40);
+    }
+
+    function renderChartIfVisible(canvasId, renderFn) {
+      const el = document.getElementById(canvasId);
+      if (el && el.offsetParent !== null) renderFn();
     }
 
     // === TAB 1: HYBRID TASK EXPLORER ===
@@ -1647,8 +1735,16 @@
     function jumpToTerm(termId) {
       const searchEl = document.getElementById(`lex-search`);
       if (searchEl) searchEl.value = ``;
-      setLexFilter(`all`);
+      currentTermId = termId;
+      currentLexFilter = `all`;
+      const btnAll = document.getElementById(`filter-all`);
+      const btnAxiom = document.getElementById(`filter-axiom`);
+      const btnEng = document.getElementById(`filter-eng`);
+      if (btnAll) btnAll.className = `btn btn-active-filter`;
+      if (btnAxiom) btnAxiom.className = `btn`;
+      if (btnEng) btnEng.className = `btn`;
       switchTab(`lexicon`);
+      renderLexicon();
       setTimeout(function () {
         const card = document.getElementById(`card-${termId}`);
         if (card) {
@@ -1661,9 +1757,17 @@
       }, 100);
     }
 
+    function selectTerm(termId) {
+      currentTermId = termId;
+      renderLexicon();
+      const detail = document.getElementById(`lexicon-detail`);
+      if (detail) detail.scrollIntoView({ behavior: `smooth`, block: `start` });
+    }
+
     function renderLexicon() {
-      const grid = document.getElementById(`lexicon-grid`);
-      if (!grid) return;
+      const picker = document.getElementById(`lexicon-picker`);
+      const detail = document.getElementById(`lexicon-detail`);
+      if (!picker || !detail) return;
       const searchInput = document.getElementById(`lex-search`);
       const query = searchInput ? searchInput.value.trim().toLowerCase() : ``;
 
@@ -1676,8 +1780,9 @@
       });
 
       if (filtered.length === 0) {
-        grid.innerHTML = `
-          <div class="panel" style="grid-column: 1 / -1; text-align: center;">
+        picker.innerHTML = ``;
+        detail.innerHTML = `
+          <div class="panel" style="text-align: center;">
             <p class="term-text" style="color: var(--on-surface-variant);">לא נמצאו מושגים התואמים לחיפוש "${query}".</p>
             <button type="button" class="btn btn-primary" style="margin-top: var(--space-sm);" onclick="resetLexSearch()">נקה חיפוש והצג הכל</button>
           </div>
@@ -1685,47 +1790,58 @@
         return;
       }
 
+      // Keep the current term selected if it is still in the filtered set; otherwise pick the first.
+      if (!currentTermId || !filtered.some(function (t) { return t.id === currentTermId; })) {
+        currentTermId = filtered[0].id;
+      }
+      const item = LEXICON_TERMS.find(function (t) { return t.id === currentTermId; });
+
+      // One pill per term — click to display just that term below, instead of a wall of 14 open cards.
+      picker.innerHTML = filtered.map(function (t) {
+        const isAxiom = t.category === `axiom`;
+        const isActive = t.id === currentTermId;
+        return `<button type="button" class="term-pill ${isAxiom ? 'axiom-pill' : 'eng-pill'} ${isActive ? 'active' : ''}" onclick="selectTerm('${t.id}')">${t.title}</button>`;
+      }).join(``);
+
       const termMap = {};
       LEXICON_TERMS.forEach(function (t) { termMap[t.id] = t.title; });
 
-      grid.innerHTML = filtered.map(function (item) {
-        const isAxiom = item.category === `axiom`;
-        const badgeHtml = isAxiom
-          ? `<span class="badge badge-axiom">אקסיומה · חוק טבע</span>`
-          : `<span class="badge badge-eng">הנדסה · בנוי בידי אדם</span>`;
-        const linksHtml = item.links.map(function (lid) {
-          const label = termMap[lid] || lid;
-          return `<button type="button" class="link-chip" onclick="jumpToTerm('${lid}')">← ${label}</button>`;
-        }).join(``);
-
-        return `
-          <article id="card-${item.id}" class="term-card ${isAxiom ? 'axiom-card' : 'eng-card'}">
-            <div class="term-header">
-              <div>
-                <h3 class="term-title">${item.title}</h3>
-                <span class="term-en"><bdi dir="ltr">${item.en}</bdi></span>
-              </div>
-              ${badgeHtml}
-            </div>
-            <div>
-              <span class="term-block-label ${isAxiom ? '' : 'term-block-label--sky'}">הסבר פשוט (ללא הגדרות מעגליות)</span>
-              <p class="term-text">${item.plain}</p>
-            </div>
-            <div class="term-analogy">
-              <span class="term-block-label term-block-label--mint">אנלוגיה מפיזיקה של תיכון / יומיום</span>
-              <span>${item.analogy}</span>
-            </div>
-            <div>
-              <span class="term-block-label term-block-label--sky">היישום במחשוב קוונטי</span>
-              <p class="term-text">${item.inComputing}</p>
-            </div>
-            <div class="term-links">
-              <span style="font-size: 0.78rem; color: var(--on-surface-variant); margin-left: 4px;">מושגים קשורים:</span>
-              ${linksHtml}
-            </div>
-          </article>
-        `;
+      const isAxiom = item.category === `axiom`;
+      const badgeHtml = isAxiom
+        ? `<span class="badge badge-axiom">אקסיומה · חוק טבע</span>`
+        : `<span class="badge badge-eng">הנדסה · בנוי בידי אדם</span>`;
+      const linksHtml = item.links.map(function (lid) {
+        const label = termMap[lid] || lid;
+        return `<button type="button" class="link-chip" onclick="jumpToTerm('${lid}')">← ${label}</button>`;
       }).join(``);
+
+      detail.innerHTML = `
+        <article id="card-${item.id}" class="term-card ${isAxiom ? 'axiom-card' : 'eng-card'}">
+          <div class="term-header">
+            <div>
+              <h3 class="term-title">${item.title}</h3>
+              <span class="term-en"><bdi dir="ltr">${item.en}</bdi></span>
+            </div>
+            ${badgeHtml}
+          </div>
+          <div>
+            <span class="term-block-label ${isAxiom ? '' : 'term-block-label--sky'}">הסבר פשוט (ללא הגדרות מעגליות)</span>
+            <p class="term-text">${item.plain}</p>
+          </div>
+          <div class="term-analogy">
+            <span class="term-block-label term-block-label--mint">אנלוגיה מפיזיקה של תיכון / יומיום</span>
+            <span>${item.analogy}</span>
+          </div>
+          <div>
+            <span class="term-block-label term-block-label--sky">היישום במחשוב קוונטי</span>
+            <p class="term-text">${item.inComputing}</p>
+          </div>
+          <div class="term-links">
+            <span style="font-size: 0.78rem; color: var(--on-surface-variant); margin-left: 4px;">מושגים קשורים:</span>
+            ${linksHtml}
+          </div>
+        </article>
+      `;
     }
 
     function resetLexSearch() {
@@ -1811,7 +1927,7 @@
 
       // Labels |0> and |1>
       ctx.fillStyle = colSky;
-      ctx.font = `600 12px "JetBrains Mono", monospace`;
+      ctx.font = `600 12px Rubik, sans-serif`;
       ctx.textAlign = `center`;
       ctx.fillText(`|0⟩`, sphereCx, sphereCy - radius - 8);
       ctx.fillStyle = colBrass;
@@ -1837,7 +1953,7 @@
       ctx.fill();
 
       ctx.fillStyle = colMuted;
-      ctx.font = `500 11px Heebo, sans-serif`;
+      ctx.font = `500 11px Rubik, sans-serif`;
       ctx.fillText(`ספירת בלוך`, sphereCx, 18);
 
       // Right half: Wave Interference visualization
@@ -1898,7 +2014,7 @@
       ctx.stroke();
 
       ctx.fillStyle = colText;
-      ctx.font = `500 11px Heebo, sans-serif`;
+      ctx.font = `500 11px Rubik, sans-serif`;
       ctx.textAlign = `center`;
       ctx.fillText(`גל סכום (התאבכות בונה/הורסת)`, waveLeft + waveW * 0.5, 18);
     }
@@ -1984,7 +2100,7 @@
       ctx.setLineDash([]);
 
       ctx.fillStyle = colMuted;
-      ctx.font = `500 10px "JetBrains Mono", monospace`;
+      ctx.font = `500 10px Rubik, sans-serif`;
       ctx.textAlign = `right`;
       ctx.fillText(`Physical (${pPct.toFixed(2)}%)`, padL + plotW, Math.max(padT + 10, refY - 5));
 
@@ -2006,17 +2122,17 @@
         ctx.fillRect(bx, by, barW, h);
 
         ctx.fillStyle = colText;
-        ctx.font = `600 11px "JetBrains Mono", monospace`;
+        ctx.font = `600 11px Rubik, sans-serif`;
         ctx.textAlign = `center`;
         ctx.fillText(`${b.val < 0.1 ? b.val.toFixed(3) : b.val.toFixed(2)}%`, bx + barW / 2, Math.max(padT + 10, by - 6));
 
         ctx.fillStyle = colMuted;
-        ctx.font = `500 11px Heebo, sans-serif`;
+        ctx.font = `500 11px Rubik, sans-serif`;
         ctx.fillText(b.label, bx + barW / 2, padT + plotH + 18);
       });
 
       ctx.fillStyle = colText;
-      ctx.font = `500 11px Heebo, sans-serif`;
+      ctx.font = `500 11px Rubik, sans-serif`;
       ctx.textAlign = `left`;
       ctx.fillText(`שיעור שגיאה לוגי (ככל שנמוך יותר — אמין יותר)`, padL, 16);
     }
@@ -2116,13 +2232,13 @@
           },
           scales: {
             x: {
-              ticks: { color: colText, font: { family: `Heebo` } },
+              ticks: { color: colText, font: { family: `Rubik` } },
               grid: { display: false }
             },
             y: {
               beginAtZero: true,
               title: { display: true, text: `Gt CO₂e / שנה`, color: colMuted },
-              ticks: { color: colMuted, font: { family: `JetBrains Mono` } },
+              ticks: { color: colMuted, font: { family: `Rubik` } },
               grid: { color: colGrid }
             }
           }
@@ -2174,13 +2290,13 @@
           },
           scales: {
             x: {
-              ticks: { color: colText, font: { family: `Heebo` } },
+              ticks: { color: colText, font: { family: `Rubik` } },
               grid: { display: false }
             },
             y: {
               beginAtZero: true,
               title: { display: true, text: `מיליארדי דולרים ($B)`, color: colMuted },
-              ticks: { color: colMuted, font: { family: `JetBrains Mono` } },
+              ticks: { color: colMuted, font: { family: `Rubik` } },
               grid: { color: colGrid }
             }
           }
