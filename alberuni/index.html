@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>הודו של אל-בירוני | איששכולות</title>
+  <meta name="description" content="אתר תדמית ומרכז תוצרים: מבוא לאל-בירוני ולעולם שבו כתב את 'הודו' (1030), וכל תוצרי המולטימדיה שהופקו ב-NotebookLM על שני כרכי הספר — וידאו, פודקאסטים, קומיקס, מצגות ואינפוגרפיקות.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="הודו של אל-בירוני">
+  <meta property="og:description" content="מבוא לאיש, לעולם שבו חי, ומרכז תוצרי המולטימדיה על ספרו 'הודו' — איששכולות.">
+  <meta property="og:url" content="https://yoyafe.github.io/ishshkolot/alberuni/">
+  <meta property="og:locale" content="he_IL">
+  <link rel="canonical" href="https://yoyafe.github.io/ishshkolot/alberuni/">
+  <link rel="icon" type="image/png" href="../favicon-32.png">
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --background: #0a101d;
+      --surface-container-low: #0e1626;
+      --surface-container: #111b2e;
+      --surface-container-high: #17243c;
+      --on-surface: #f2ece1;
+      --on-surface-variant: #9ba8bf;
+      --outline: #384d73;
+      --outline-variant: #21304d;
+      --primary: #dfaa5b;
+      --on-primary: #0a101d;
+      --primary-container: #2b261c;
+      --on-primary-container: #f5dcb0;
+      --secondary: #687a99;
+      --tertiary: #7cc4e8;
+      --error: #f27474;
+      --on-error: #1a0606;
+      --data-1: #dfaa5b;
+      --data-2: #7cc4e8;
+      --data-3: #52d19c;
+      --data-4: #e07a5f;
+      --data-context: #4a5d80;
+      --font-headline: 'Rubik', sans-serif;
+      --font-body: 'Rubik', sans-serif;
+      --font-label: 'Rubik', sans-serif;
+      --font-mono: 'Rubik', sans-serif;
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 9999px;
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-highlight: inset 0 1px 0 rgba(242, 236, 225, 0.05);
+      --brass-glow: radial-gradient(circle at 12% 14%, rgba(223, 170, 91, 0.09), transparent 46%);
+      --sky-tint: color-mix(in srgb, var(--tertiary) 12%, transparent);
+      --brass-tint: color-mix(in srgb, var(--primary) 14%, transparent);
+      --mint-tint: color-mix(in srgb, var(--data-3) 14%, transparent);
+      --coral-tint: color-mix(in srgb, var(--data-4) 14%, transparent);
+      --display-size: clamp(1.9rem, 1.45rem + 1.5vw, 2.65rem);
+      --headline-size: clamp(1.3rem, 1.12rem + 0.55vw, 1.65rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.2rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.15vw, 1.02rem);
+      --label-size: 0.78rem;
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --dur-short: 220ms;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip; margin: 0; padding: 0;
+      background-color: var(--background); color: var(--on-surface);
+      font-family: var(--font-body); font-size: var(--body-size); line-height: 1.6;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+    :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+    .page-grid { display: grid; gap: var(--space-lg); padding: var(--space-lg); max-width: 1240px; margin: 0 auto; overflow: hidden; }
+    .page-grid * { min-width: 0; }
+    .site-topbar { margin-bottom: 0.25rem; }
+    .site-topbar a.back-link {
+      color: var(--tertiary); text-decoration: none; font-family: var(--font-label); font-size: 0.85rem;
+      border: var(--hairline-strong); padding: 0.4rem 1rem; border-radius: var(--rounded-full); display: inline-flex; align-items: center; gap: 0.4rem;
+      transition: border-color .15s ease, color .15s ease;
+    }
+    .site-topbar a.back-link:hover { border-color: var(--tertiary); color: var(--on-surface); }
+    .hero-header { background-color: var(--background); background-image: var(--brass-glow); border-bottom: var(--hairline); padding-bottom: var(--space-lg); }
+    .coord-label { font-family: var(--font-mono); font-size: var(--label-size); color: var(--tertiary); display: inline-flex; align-items: center; gap: var(--space-sm); flex-wrap: wrap; }
+    .title { font-family: var(--font-headline); font-weight: 500; font-size: var(--display-size); line-height: 1.12; color: var(--on-surface); margin: var(--space-sm) 0 var(--space-xs); }
+    .brass-accent { color: var(--primary); font-style: normal; }
+    .deck-lead { color: var(--on-surface-variant); max-width: 72ch; margin: 0; font-size: var(--subhead-size); line-height: 1.55; }
+    .panel { background: var(--surface-container); border: var(--hairline); box-shadow: var(--panel-highlight); border-radius: var(--rounded-lg); padding: var(--space-lg); }
+    .panel-compact { background: var(--surface-container); border: var(--hairline); box-shadow: var(--panel-highlight); border-radius: var(--rounded-lg); padding: var(--space-md); }
+    .observation-well { background: var(--background); border: var(--hairline); border-radius: var(--rounded); padding: var(--space-md); }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: var(--space-md); }
+    .kpi-card { background: var(--surface-container-low); border: var(--hairline); box-shadow: var(--panel-highlight); border-radius: var(--rounded-lg); padding: var(--space-md) var(--space-lg); display: flex; flex-direction: column; gap: var(--space-xs); }
+    .kpi-label { font-size: var(--label-size); color: var(--on-surface-variant); font-weight: 500; }
+    .kpi-value { font-family: var(--font-headline); font-weight: 500; font-size: clamp(1.55rem, 1.3rem + 0.8vw, 2.05rem); line-height: 1.1; color: var(--on-surface); font-variant-numeric: tabular-nums; }
+    .kpi-sub { font-size: 0.84rem; color: var(--tertiary); }
+    .tab-bar { display: flex; flex-wrap: wrap; gap: var(--space-sm); border-bottom: var(--hairline); padding-bottom: var(--space-md); }
+    .tab-btn {
+      min-height: 44px; padding: var(--space-sm) var(--space-md); background: var(--surface-container-low); color: var(--on-surface-variant);
+      border: var(--hairline); border-radius: var(--rounded); font-size: 0.94rem; font-weight: 500; cursor: pointer; display: inline-flex; align-items: center; gap: var(--space-sm);
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .tab-btn:hover { background: var(--surface-container-high); color: var(--on-surface); }
+    .tab-btn[aria-selected="true"] { background: var(--primary); color: var(--on-primary); font-weight: 600; box-shadow: 0 0 0 1px var(--primary); }
+    .tab-panel { display: none; gap: var(--space-lg); }
+    .tab-panel.active { display: grid; animation: panelFade var(--dur-short) var(--ease-out); }
+    @keyframes panelFade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-sm); border-bottom: var(--hairline); padding-bottom: var(--space-sm); margin-bottom: var(--space-md); }
+    .section-title { font-family: var(--font-headline); font-weight: 500; font-size: var(--headline-size); color: var(--on-surface); margin: 0; }
+    .section-deck { font-size: var(--label-size); color: var(--primary); font-weight: 500; }
+    .badge { display: inline-flex; align-items: center; gap: var(--space-xs); border-radius: var(--rounded); padding: 0.2rem 0.55rem; font-size: var(--label-size); font-weight: 600; line-height: 1.3; }
+    .badge-vol1 { background: var(--brass-tint); color: var(--primary); border: 1px solid color-mix(in srgb, var(--primary) 40%, transparent); }
+    .badge-vol2 { background: var(--sky-tint); color: var(--tertiary); border: 1px solid color-mix(in srgb, var(--tertiary) 40%, transparent); }
+    .chapter-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: var(--space-lg); }
+    .chapter-grid p { color: var(--on-surface); line-height: 1.75; margin: 0 0 0.9rem; }
+    .chapter-grid p:last-child { margin-bottom: 0; }
+    .chapter-grid h3 { font-family: var(--font-headline); color: var(--on-primary-container); font-size: 1.15rem; margin: 0 0 0.6rem; }
+    .chapter-grid .deck { color: var(--on-surface-variant); font-size: 0.9rem; margin: 0 0 0.9rem; }
+    .resources-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+    .resource-card {
+      background: var(--surface-container-low); border: var(--hairline); border-radius: var(--rounded-lg);
+      padding: 1.1rem 1.2rem; display: flex; flex-direction: column; gap: 0.5rem; text-decoration: none; color: var(--on-surface);
+      transition: border-color .15s ease, transform .15s ease;
+    }
+    .resource-card.pdf-flip-card { cursor: pointer; }
+    .resource-card .r-icon { font-size: 1.5rem; }
+    .resource-card .r-title { font-family: var(--font-headline); font-size: 1.05rem; color: var(--on-primary-container); }
+    .resource-card .r-desc { font-size: 0.85rem; color: var(--on-surface-variant); line-height: 1.5; }
+    .resource-card .r-go { font-size: 0.8rem; color: var(--tertiary); font-family: var(--font-label); margin-top: auto; }
+    .resource-card audio, .resource-card video { width: 100%; margin-top: 0.3rem; border-radius: var(--rounded); }
+    .resource-card img.r-img { width: 100%; border-radius: var(--rounded); border: var(--hairline); margin-top: 0.3rem; }
+    .resource-card .r-actions { display: flex; gap: 0.6rem; margin-top: auto; flex-wrap: wrap; align-items: center; }
+    .resource-card .r-actions a { font-size: 0.78rem; color: var(--on-surface-variant); font-family: var(--font-label); text-decoration: underline; }
+    .resources-note { margin-top: 1.25rem; font-size: 0.82rem; color: var(--on-surface-variant); line-height: 1.6; background: var(--surface-container-low); border: var(--hairline); border-radius: var(--rounded); padding: 0.9rem 1.1rem; }
+    .resources-note strong { color: var(--on-primary-container); }
+    .sources-footer { border-top: var(--hairline); padding-top: var(--space-lg); margin-top: var(--space-md); color: var(--on-surface-variant); font-size: 0.85rem; line-height: 1.65; }
+
+    /* PDF page-flip viewer (shared mechanic + synthesized page-turn sound) */
+    .pdf-reader-overlay { position: fixed; inset: 0; z-index: 999; background: rgba(5,8,14,.94); display: flex; flex-direction: column; }
+    .pdf-reader-overlay[hidden] { display: none; }
+    .pdf-reader-bar { display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 1rem; background: var(--surface-container); border-bottom: var(--hairline); }
+    .pdf-reader-title { font-family: var(--font-headline); color: var(--on-surface); font-size: 1rem; flex: 1; text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .pdf-reader-close, .pdf-reader-mute { background: none; border: var(--hairline); color: var(--on-surface-variant); border-radius: var(--rounded-full); width: 2.3rem; height: 2.3rem; cursor: pointer; font-size: 1rem; flex: 0 0 auto; }
+    .pdf-reader-close:hover, .pdf-reader-mute:hover { border-color: var(--tertiary); color: var(--on-surface); }
+    .pdf-reader-body { flex: 1; position: relative; display: flex; flex-direction: column; min-height: 0; }
+    .pdf-page-frame { flex: 1; position: relative; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 1.25rem; }
+    .pdf-stage { position: relative; perspective: 2600px; }
+    .pdf-stage canvas { display: block; max-width: 100%; max-height: calc(100vh - 170px); border-radius: 4px; box-shadow: 0 20px 60px -12px rgba(0,0,0,.6); background: #fff; }
+    .pdf-leaf { position: absolute; inset: 0; transform-style: preserve-3d; z-index: 5; }
+    .pdf-leaf .pdf-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; overflow: hidden; border-radius: 4px; }
+    .pdf-leaf .pdf-face.back { transform: rotateY(180deg); }
+    .pdf-leaf .pdf-face canvas { max-height: calc(100vh - 170px); }
+    .pdf-leaf .pdf-shade { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .35s; background: linear-gradient(90deg, #0000, #00000055); border-radius: 4px; }
+    .pdf-loading { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: var(--on-surface-variant); font-family: var(--font-body); }
+    .pdf-nav { position: absolute; top: 0; bottom: 0; width: 32%; background: none; border: 0; cursor: pointer; color: transparent; z-index: 2; }
+    .pdf-nav:hover { color: rgba(255,255,255,.12); font-size: 2rem; display: flex; align-items: center; justify-content: center; }
+    .pdf-nav.prev { right: 0; }
+    .pdf-nav.next { left: 0; }
+    .pdf-reader-footer { text-align: center; padding: 0.6rem; color: var(--on-surface-variant); font-family: var(--font-label); font-size: 0.82rem; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <div class="site-topbar"><a class="back-link" href="../">&#8592; איששכולות</a></div>
+
+    <header class="hero-header">
+      <div class="coord-label">
+        <span>אתר תדמית ומרכז תוצרים</span>
+        <span>·</span>
+        <span>מקור: Gemini Notebook (NotebookLM)</span>
+        <span>·</span>
+        <bdi dir="ltr">1030</bdi>
+      </div>
+      <h1 class="title">הודו של <span class="brass-accent">אל-בירוני</span></h1>
+      <p class="deck-lead">
+        איך הצליח חוקר-מלומד מחוֹוארזם, שבוי מדיני בחצרו של הסולטאן הכובש, לחבר בשנת 1030 את המחקר ההשוואתי המקיף והישר ביותר שנכתב בימי הביניים על תרבות הודו — דתה, מדעיה ולוחות השנה שלה? כאן מרוכזים שני פרקי מבוא היסטוריים, וכל תוצרי המולטימדיה שהופקו בסטודיו של NotebookLM על שני כרכי הספר.
+      </p>
+      <div class="kpi-grid" style="margin-top: var(--space-lg);">
+        <div class="kpi-card">
+          <span class="kpi-label">פורמטים שהופקו</span>
+          <span class="kpi-value">7</span>
+          <span class="kpi-sub">14 הפקות אינטראקטיביות שונות</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">שנת השלמת הספר</span>
+          <span class="kpi-value">1030</span>
+          <span class="kpi-sub">ללא הקדמה מלכותית — מפאת הפוליטיקה</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">היקף החיבור המלא</span>
+          <span class="kpi-value">80 פרקים</span>
+          <span class="kpi-sub">48 בכרך א' · 32 בכרך ב'</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">שנות חיי המחבר</span>
+          <span class="kpi-value" dir="ltr">973–1048</span>
+          <span class="kpi-sub">מחוֹוארזם לעיזנה ובחזרה למדע</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Intro chapter 1: the man -->
+    <section class="panel">
+      <div class="section-head">
+        <h3 class="section-title">פרק מבוא א' &mdash; אל-בירוני האיש</h3>
+        <span class="section-deck">מבוסס על הקדמת המתרגם ועל קורות החיים</span>
+      </div>
+      <p class="deck" style="color: var(--on-surface-variant); margin: -0.4rem 0 1rem;">
+        שבוי פוליטי, דיפלומט זהיר וחוקר שאינו מוכן לעגל פינות — על גלות כפויה מחוֹוארזם, על יחסים קפואים עם השליט הכובש (ולמה זה הסתיים דווקא רע יותר דווקא לפולמוסן המתון), ועל הפנסיה המלכותית שהפכה מדען משרת למחמיא סדרתי.
+      </p>
+      <div class="chapter-grid">
+        <div>
+          <p>
+            בשנת 1017 מחה הסולטאן הכובש מחמוד מע'זנה את מלכות חוֹוארזם, מולדתו של אבו ריחאן מוחמד בן אחמד אל-בירוני — חוקר אסטרונום, מתמטיקאי ופוליגלוט שהיה כבר אז, בגיל 44, בעל שם עולמי. אל-בירוני נלקח בשבי לעיזנה (היום בדרום אפגניסטן) יחד עם שרידי החצר המדעית המדוכמדת של חוֹוארזם, ונאלץ לבנות מחדש את חייו ואת מחקרו תחת חסותו של האיש שהחריב את ביתו.
+          </p>
+          <p>
+            היחסים בינו לבין מחמוד היו קפואים ומנומסים — לא עוינות גלויה, אך גם לא קרבה. אל-בירוני לא היה מוכן להחניף, ובניגוד לפייטנים ולחצרנים אחרים שהצטיינו בשבחי הכובש, המשיך לכתוב במדויק ובביקורתיות, גם כשהדבר עלה לו בזכויות ובפרסים. הפרדוקס: דווקא חכם החצר האחר, אבו-נצר מנצור, שהצטיין בהחנפה, מת מר-נפש ועני; אל-בירוני, שלא התרפס, זכה בסופו של דבר לפרסה מלכותית (קצבה) ששחררה אותו להקדיש את שנותיו האחרונות כולן למחקר.
+          </p>
+        </div>
+        <div>
+          <p>
+            שלושה דורות של תהפוכות פקדו את המחקר המדויק במחמוד ובממימדי: חסן אבן אל-היית'ם (1038-957), אבו מחמד אל-בירוני עצמו (1048-973) ואבו-עלי אבן סינא (1037-980) — שלושתם חיו וכתבו תחת אותה שושלת כובשת, והיחסים בין המדע לשלטון מתוארים כאן כציר מרכזי: לא כפייה פתוחה, אלא תלות מביכה שגם היא עיצבה מה נכתב, איך, ומתי.
+          </p>
+          <p>
+            "הודו" עצמה (שהושלמה ב-1030) היא פרי שנות עבודה שבהן רכש אל-בירוני סנסקריט, קרא את המקורות ההינדואיים בשפתם, והחליט לכתוב השוואה הוגנת — לא פולמוס מיסיונרי ולא תיעוד קולוניאלי — אלא ניסיון אמיתי להבין תרבות אחרת לפי אמות המידה שלה.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Intro chapter 2: the era / geography -->
+    <section class="panel">
+      <div class="section-head">
+        <h3 class="section-title">פרק מבוא ב' &mdash; התקופה והמפה</h3>
+        <span class="section-deck">העולם האסלאמי והודו בשנת 1030</span>
+      </div>
+      <p class="deck" style="color: var(--on-surface-variant); margin: -0.4rem 0 1rem;">
+        על קו השבר שבין עיזנה לקנוג' — ממסע הפשיטות החוזרות ונשנות של מחמוד לתוך צפון הודו, ועד מוקדי המדע ההינדואי שהתבצרו בקשמיר ובבנארס — המפגש הסוער שבתוכו נולד המחקר.
+      </p>
+      <div class="chapter-grid">
+        <div>
+          <p>
+            בין 1001 ל-1026 ניהל הסולטאן מחמוד מע'זנה כ-17 מסעות צבאיים לתוך צפון-מערב הודו, שהביאו הרס נרחב למקדשים ולמוסדות הלימוד ההינדואיים — ובמקביל פתחו, בעל כורחם, צוהר שדרכו יכלו מלומדים מוסלמים כאל-בירוני להיחשף למקורות סנסקריט שלא היו נגישים קודם. אל-בירוני עצמו לא השתתף בפשיטות ולא תמך בהן; הוא מתאר את ההרס בכאב גלוי, ומבקר בחריפות את האופן שבו האלימות סגרה את הדלת בפני שיתוף פעולה מדעי אמיתי בין שתי התרבויות.
+          </p>
+        </div>
+        <div>
+          <p>
+            המפגש הסוער הזה הצמיח גם קו שבר גיאוגרפי ותרבותי ברור: מרכזי השלטון האסלאמי (עיזנה ולהור) מול מוקדי החכמה ההינדואית ששרדו ונצברו בקשמיר ובבנארס (קאשי) — ערים שבהן המשיכו לפעול אסטרונומים, מתמטיקאים ופילוסופים הינדואים, ושמהן שאב אל-בירוני חלק ניכר מהידע שעליו הוא מבסס את "הודו". המתח המתמשך הזה בין בגדאד, עיזנה וקנוג' (לאורך המאות ה-8 עד ה-11) הוא הרקע שעליו נכתב הספר — לא ניטרלי, אלא מתוך מודעות חדה לכך שהמחקר עצמו מתנהל על קו תפר רגיש.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Studio outputs -->
+    <section class="panel">
+      <div class="section-head">
+        <h3 class="section-title">מרכז תוצרי הסטודיו</h3>
+        <span class="section-deck">כל מה שהופק ב-Gemini Notebook עבור כרך א' וכרך ב'</span>
+      </div>
+      <div class="tab-bar" role="tablist" aria-label="בחירת כרך">
+        <button class="tab-btn" role="tab" aria-selected="true" data-tab="all">הכל</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="v1">כרך א' <span class="tab-num badge badge-vol1">פרקים 1–48</span></button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="v2">כרך ב' <span class="tab-num badge badge-vol2">פרקים 49–80</span></button>
+      </div>
+
+      <div class="tab-panel active" data-panel="all">
+        <div class="resources-grid" id="grid-all"></div>
+      </div>
+      <div class="tab-panel" data-panel="v1">
+        <div class="resources-grid" id="grid-v1"></div>
+      </div>
+      <div class="tab-panel" data-panel="v2">
+        <div class="resources-grid" id="grid-v2"></div>
+      </div>
+
+      <p class="resources-note">
+        <strong>הערה:</strong> מפות החשיבה והחידונים האינטראקטיביים של שני הכרכים הופקו גם הם בסטודיו, אך אינם ניתנים להורדה כקובץ — הם נותרים זמינים לצפייה במחברת המקורית. חמשת הפורמטים שלמעלה (וידאו, סקירה קולית, קומיקס, מצגת ואינפוגרפיקה) הם כל התוצרים שאפשר היה להוריד ולארח כאן באופן עצמאי, לכל אחד משני הכרכים.
+      </p>
+    </section>
+
+    <footer class="sources-footer">
+      <strong>מקורות:</strong>
+      א' סכאו (Edward C. Sachau), <bdi dir="ltr">Alberuni's India</bdi> (תרגום לאנגלית עם הקדמת המתרגם) — המקור שעליו התבססו שני פרקי המבוא; תוצרי המולטימדיה הופקו ב-<bdi dir="ltr">Gemini Notebook</bdi> (NotebookLM) מתוך אותו מקור ומתוך גוף הספר.
+    </footer>
+  </div>
+
+  <!-- PDF page-flip reader overlay -->
+  <div class="pdf-reader-overlay" id="pdfReaderOverlay" hidden role="dialog" aria-modal="true" aria-label="קריאת PDF בדפדוף">
+    <div class="pdf-reader-bar">
+      <button type="button" class="pdf-reader-close" id="pdfReaderClose" aria-label="סגירה" title="סגירה">&#10005;</button>
+      <span class="pdf-reader-title" id="pdfReaderTitle"></span>
+      <button type="button" class="pdf-reader-mute" id="pdfReaderMute" aria-label="השתקת צליל דפדוף" title="השתקת צליל דפדוף">&#128266;</button>
+    </div>
+    <div class="pdf-reader-body">
+      <div class="pdf-page-frame" id="pdfPageFrame">
+        <div class="pdf-stage" id="pdfStage"></div>
+        <div class="pdf-loading" id="pdfLoading">טוען את הקובץ&hellip;</div>
+        <button type="button" class="pdf-nav prev" id="pdfPrev" aria-label="העמוד הקודם">&#8249;</button>
+        <button type="button" class="pdf-nav next" id="pdfNext" aria-label="העמוד הבא">&#8250;</button>
+      </div>
+      <div class="pdf-reader-footer" id="pdfPageIndicator"></div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js" defer></script>
+  <script>
+    // ---- Resource data (volume 1 + volume 2) ----
+    const RESOURCES = [
+      { vol: 'v1', icon: '&#127909;', title: 'חוקר סקרן מול יקום אינסופי — כרך א׳', desc: 'וידאו מסביר קצר על אל-בירוני כחוקר אמפיריקן, מחקרו המשווה את תפיסות הזמן, החלל והמדע בין העולם האסלאמי להודו.', kind: 'video', src: 'assets/video-vol1.mp4' },
+      { vol: 'v1', icon: '&#127911;', title: 'כיצד אל-בירוני פיענח את הודו העתיקה — כרך א׳', desc: 'סקירה קולית (פודקאסט) על שיטת המחקר ההשוואתית והבלתי-תלויה של אל-בירוני, וקריאתו הביקורתית בטקסטים הודיים במקור.', kind: 'audio', src: 'assets/deep-dive-vol1.m4a' },
+      { vol: 'v1', icon: '&#128196;', title: 'אל-בירוני בהודו: הקומיקס — כרך א׳', desc: 'קומיקס מצויר המדמיין את מפגשו של אל-בירוני עם חכמי הודו ועם מקורות הסנסקריט, לאורך פרקי הכרך הראשון.', kind: 'pdf', src: 'assets/comic-vol1.pdf' },
+      { vol: 'v1', icon: '&#128196;', title: 'המדריך היוקרתי להודו של המאה ה-11 — כרך א׳', desc: 'מצגת-אינפוגרפיקה המסכמת את יסודות הקוסמולוגיה, החברה והזמן ההודי לפי כרך א׳ (פרקים 1–48).', kind: 'pdf', src: 'assets/slides-vol1.pdf' },
+      { vol: 'v1', icon: '&#128202;', title: 'הודו של אל-בירוני (כרך א׳) — קוסמוס, חברה וזמן', desc: 'אינפוגרפיקה חזותית אחת המרכזת את עיקרי התפיסות ההודיות של קוסמוס, מבנה חברתי ומדידת זמן, כפי שתיאר אל-בירוני.', kind: 'img', src: 'assets/infographic-vol1.png' },
+      { vol: 'v2', icon: '&#127909;', title: 'זמן, כוכבים ומנהגים בהודו העתיקה — כרך ב׳', desc: 'וידאו מסביר על לוח השנה ההודי, האסטרונומיה והמנהגים החברתיים כפי שתועדו בכרך השני.', kind: 'video', src: 'assets/video-vol2.mp4' },
+      { vol: 'v2', icon: '&#127911;', title: 'אל-בירוני בין מדע למיתוס בהודו — כרך ב׳', desc: 'סקירה קולית על המתח שבין תיאור מדעי-אמפירי לבין מיתולוגיה הינדואית, ועל הדרך שבה אל-בירוני ניווט בין השניים.', kind: 'audio', src: 'assets/deep-dive-vol2.m4a' },
+      { vol: 'v2', icon: '&#128196;', title: 'אל-בירוני בהודו: הקומיקס — כרך ב׳', desc: 'המשך הקומיקס המצויר, על פרקי הכרך השני ועל לוח השנה והאסטרולוגיה ההודיים.', kind: 'pdf', src: 'assets/comic-vol2.pdf' },
+      { vol: 'v2', icon: '&#128196;', title: 'המדריך היוקרתי ללוח השנה והחברה ההודית — כרך ב׳', desc: 'מצגת-אינפוגרפיקה המסכמת את לוח השנה ההודי, את ההיבטים החברתיים ואת מערכת הקאסטות לפי כרך ב׳ (פרקים 49–80).', kind: 'pdf', src: 'assets/slides-vol2.pdf' },
+      { vol: 'v2', icon: '&#128202;', title: 'הודו של אל-בירוני (כרך ב׳) — אסטרונומיה, חברה ואסטרולוגיה', desc: 'אינפוגרפיקה המרכזת את עיקרי התפיסות ההודיות באסטרונומיה, אסטרולוגיה ומבנה חברתי, לפי כרך ב׳.', kind: 'img', src: 'assets/infographic-vol2.png' },
+    ];
+
+    function cardHtml(r) {
+      if (r.kind === 'video') {
+        return `<div class="resource-card"><span class="r-icon">${r.icon}</span><span class="r-title">${r.title}</span><span class="r-desc">${r.desc}</span><video controls preload="none" src="${r.src}"></video></div>`;
+      }
+      if (r.kind === 'audio') {
+        return `<div class="resource-card"><span class="r-icon">${r.icon}</span><span class="r-title">${r.title}</span><span class="r-desc">${r.desc}</span><audio controls preload="none" src="${r.src}"></audio></div>`;
+      }
+      if (r.kind === 'img') {
+        return `<div class="resource-card"><span class="r-icon">${r.icon}</span><span class="r-title">${r.title}</span><span class="r-desc">${r.desc}</span><img class="r-img" src="${r.src}" alt="${r.title}" loading="lazy"></div>`;
+      }
+      // pdf flip card
+      return `<div class="resource-card pdf-flip-card" onclick="openPdfViewer('${r.src}','${r.title.replace(/'/g, "\\'")}')" role="button" tabindex="0" onkeydown="if(event.key==='Enter')openPdfViewer('${r.src}','${r.title.replace(/'/g, "\\'")}')">
+        <span class="r-icon">${r.icon}</span><span class="r-title">${r.title}</span><span class="r-desc">${r.desc}</span>
+        <span class="r-actions"><span class="r-go">דפדוף בעמודים &#8592;</span><a href="${r.src}" target="_blank" rel="noopener" onclick="event.stopPropagation()">הורדה</a></span>
+      </div>`;
+    }
+
+    document.getElementById('grid-all').innerHTML = RESOURCES.map(cardHtml).join('');
+    document.getElementById('grid-v1').innerHTML = RESOURCES.filter(r => r.vol === 'v1').map(cardHtml).join('');
+    document.getElementById('grid-v2').innerHTML = RESOURCES.filter(r => r.vol === 'v2').map(cardHtml).join('');
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.setAttribute('aria-selected', 'false'));
+        btn.setAttribute('aria-selected', 'true');
+        const target = btn.dataset.tab;
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.dataset.panel === target));
+      });
+    });
+
+    // ---- PDF page-flip reader (identical mechanic + synthesized page-turn sound as quantum/sefer-atar viewers) ----
+    let pdfDoc = null, pdfCur = 1, pdfTotal = 0, pdfBusy = false, pdfMuted = false, pdfPageCache = {};
+    const PDF_RENDER_SCALE = 1.6, PDF_FLIP_DUR = 650;
+
+    function ensurePdfLib() {
+      if (window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
+      return new Promise((resolve) => {
+        const check = setInterval(() => {
+          if (window.pdfjsLib) {
+            clearInterval(check);
+            window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
+            resolve(window.pdfjsLib);
+          }
+        }, 50);
+      });
+    }
+
+    function openPdfViewer(url, title) {
+      const overlay = document.getElementById('pdfReaderOverlay');
+      const loading = document.getElementById('pdfLoading');
+      const stage = document.getElementById('pdfStage');
+      const indicator = document.getElementById('pdfPageIndicator');
+      document.getElementById('pdfReaderTitle').textContent = title;
+      stage.innerHTML = '';
+      indicator.textContent = '';
+      loading.style.display = 'flex';
+      loading.textContent = 'טוען את הקובץ…';
+      overlay.hidden = false;
+      pdfPageCache = {}; pdfCur = 1; pdfTotal = 0; pdfDoc = null;
+      ensurePdfLib().then((pdfjsLib) => pdfjsLib.getDocument(url).promise).then((doc) => {
+        pdfDoc = doc; pdfTotal = doc.numPages;
+        return renderPdfPage(1);
+      }).then((canvas) => {
+        loading.style.display = 'none';
+        stage.appendChild(canvas);
+        updatePdfIndicator();
+        prefetchPdfNeighbors();
+      }).catch((err) => {
+        loading.textContent = 'שגיאה בטעינת הקובץ. אפשר לנסות שוב, או להוריד את ה-PDF ישירות.';
+        console.error(err);
+      });
+    }
+
+    function closePdfViewer() {
+      document.getElementById('pdfReaderOverlay').hidden = true;
+      document.getElementById('pdfStage').innerHTML = '';
+      pdfDoc = null; pdfPageCache = {};
+    }
+
+    function renderPdfPage(n) {
+      if (pdfPageCache[n]) return Promise.resolve(pdfPageCache[n]);
+      return pdfDoc.getPage(n).then((page) => {
+        const viewport = page.getViewport({ scale: PDF_RENDER_SCALE });
+        const canvas = document.createElement('canvas');
+        canvas.width = viewport.width; canvas.height = viewport.height;
+        const ctx = canvas.getContext('2d');
+        return page.render({ canvasContext: ctx, viewport }).promise.then(() => {
+          pdfPageCache[n] = canvas;
+          return canvas;
+        });
+      });
+    }
+
+    function prefetchPdfNeighbors() {
+      [pdfCur + 1, pdfCur - 1].forEach((n) => {
+        if (n >= 1 && n <= pdfTotal && !pdfPageCache[n]) renderPdfPage(n).catch(() => {});
+      });
+    }
+
+    function updatePdfIndicator() {
+      document.getElementById('pdfPageIndicator').textContent = pdfTotal ? `עמוד ${pdfCur} מתוך ${pdfTotal}` : '';
+    }
+
+    function showStaticPdf() {
+      const stage = document.getElementById('pdfStage');
+      stage.innerHTML = '';
+      const c = pdfPageCache[pdfCur];
+      if (c) stage.appendChild(c);
+      updatePdfIndicator();
+      prefetchPdfNeighbors();
+    }
+
+    function makePdfLeaf(frontCanvas) {
+      const lf = document.createElement('div'); lf.className = 'pdf-leaf';
+      lf.style.transformOrigin = 'right center';
+      const front = document.createElement('div'); front.className = 'pdf-face front';
+      if (frontCanvas) front.appendChild(frontCanvas);
+      const shade = document.createElement('div'); shade.className = 'pdf-shade';
+      front.appendChild(shade);
+      const back = document.createElement('div'); back.className = 'pdf-face back';
+      lf.appendChild(front); lf.appendChild(back);
+      return lf;
+    }
+
+    function animatePdfLeaf(lf, from, to, done) {
+      lf.style.transform = `rotateY(${from}deg)`;
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          lf.style.transition = `transform ${PDF_FLIP_DUR}ms cubic-bezier(.45,.05,.25,1)`;
+          lf.style.transform = `rotateY(${to}deg)`;
+          const sh = lf.querySelector('.pdf-shade'); if (sh) sh.style.opacity = 1;
+        });
+      });
+      setTimeout(done, PDF_FLIP_DUR + 40);
+    }
+
+    function pdfGo(dir) {
+      if (pdfBusy || !pdfDoc) return;
+      const n = pdfCur + dir;
+      if (n < 1 || n > pdfTotal) return;
+      pdfBusy = true;
+      playFlip();
+      const stage = document.getElementById('pdfStage');
+      renderPdfPage(n).then((newCanvas) => {
+        if (dir > 0) {
+          const oldCanvas = pdfPageCache[pdfCur];
+          stage.innerHTML = '';
+          stage.appendChild(newCanvas);
+          const lf = makePdfLeaf(oldCanvas);
+          stage.appendChild(lf);
+          animatePdfLeaf(lf, 0, 165, () => { pdfCur = n; showStaticPdf(); pdfBusy = false; });
+          setTimeout(() => { lf.style.transition += ',opacity .25s'; lf.style.opacity = 0; }, PDF_FLIP_DUR * 0.6);
+        } else {
+          const lf = makePdfLeaf(newCanvas);
+          stage.appendChild(lf);
+          animatePdfLeaf(lf, 165, 0, () => { pdfCur = n; showStaticPdf(); pdfBusy = false; });
+        }
+      });
+    }
+
+    document.getElementById('pdfReaderClose').addEventListener('click', closePdfViewer);
+    document.getElementById('pdfReaderMute').addEventListener('click', function () {
+      pdfMuted = !pdfMuted;
+      this.textContent = pdfMuted ? '🔇' : '🔊';
+    });
+    document.getElementById('pdfPrev').addEventListener('click', () => pdfGo(-1));
+    document.getElementById('pdfNext').addEventListener('click', () => pdfGo(1));
+    document.addEventListener('keydown', (e) => {
+      if (document.getElementById('pdfReaderOverlay').hidden) return;
+      if (e.key === 'ArrowLeft') pdfGo(1);
+      else if (e.key === 'ArrowRight') pdfGo(-1);
+      else if (e.key === 'Escape') closePdfViewer();
+    });
+
+    let pdfActx = null;
+    function playFlip() {
+      if (pdfMuted) return;
+      try {
+        pdfActx = pdfActx || new (window.AudioContext || window.webkitAudioContext)();
+        const d = 0.42, sr = pdfActx.sampleRate, buf = pdfActx.createBuffer(1, sr * d, sr), ch = buf.getChannelData(0);
+        for (let i = 0; i < ch.length; i++) { const t = i / ch.length; ch[i] = (Math.random() * 2 - 1) * Math.pow(Math.sin(Math.PI * Math.min(1, t * 1.4)), 2) * (1 - t); }
+        const src = pdfActx.createBufferSource(); src.buffer = buf;
+        const f = pdfActx.createBiquadFilter(); f.type = 'bandpass'; f.Q.value = 0.7; f.frequency.setValueAtTime(900, pdfActx.currentTime); f.frequency.linearRampToValueAtTime(3200, pdfActx.currentTime + d);
+        const g = pdfActx.createGain(); g.gain.value = 0.5; src.connect(f); f.connect(g); g.connect(pdfActx.destination); src.start();
+      } catch (e) {}
+    }
+  </script>
+</body>
+</html>
