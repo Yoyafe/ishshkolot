@@ -143,15 +143,20 @@
     .mm-pair { display: grid; grid-template-columns: 1fr; gap: var(--space-xl); }
     .mm-unit-head { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.75rem; }
     .mm-unit-title { font-family: var(--font-headline); font-size: 1rem; color: var(--on-primary-container); }
-    .mm-wrap { position: relative; overflow-x: auto; overflow-y: hidden; background: var(--background); border: var(--hairline); border-radius: var(--rounded-lg); padding: 1.25rem 1rem; }
-    .mm-tree { position: relative; display: flex; flex-direction: row; align-items: center; gap: 2.6rem; direction: rtl; width: max-content; min-width: 100%; }
-    .mm-col { display: flex; flex-direction: column; justify-content: center; gap: 0.9rem; }
-    .mm-node-wrap { display: flex; align-items: center; gap: 0.4rem; }
+    .mm-wrap { position: relative; overflow: auto; max-height: 70vh; background: var(--background); border: var(--hairline); border-radius: var(--rounded-lg); padding: 1.25rem 1rem; }
+    /* Absolutely-positioned canvas: every node's (x, y) is computed in JS
+       from how many leaves are currently visible, so the diagram grows
+       exactly as tall as it needs to and nodes never collide, however many
+       branches are open at once (unlike a flex layout, which centers each
+       branch independently and makes them pile on top of each other). */
+    .mm-canvas { position: relative; direction: rtl; }
+    .mm-node-wrap { position: absolute; display: flex; align-items: center; gap: 0.4rem; transition: top .2s ease, right .2s ease; }
     .mm-node { position: relative; font-family: var(--font-body); font-size: 0.86rem; line-height: 1.35; color: var(--on-surface); background: var(--surface-container-high); border: var(--hairline-strong); border-radius: var(--rounded-lg); padding: 0.55rem 0.9rem; white-space: nowrap; }
-    .mm-node[data-depth="0"] { background: var(--brass-tint); border-color: color-mix(in srgb, var(--primary) 55%, transparent); font-weight: 600; font-size: 0.95rem; }
+    .mm-node { white-space: normal; max-width: 250px; }
+    .mm-node[data-depth="0"] { background: var(--brass-tint); border-color: color-mix(in srgb, var(--primary) 55%, transparent); font-weight: 600; font-size: 0.95rem; max-width: 220px; }
     .mm-node[data-depth="1"] { background: var(--sky-tint); border-color: color-mix(in srgb, var(--tertiary) 45%, transparent); font-weight: 500; }
-    .mm-node[data-depth="2"] { background: var(--mint-tint); border-color: color-mix(in srgb, var(--data-3) 40%, transparent); white-space: normal; max-width: 260px; }
-    .mm-node[data-depth="3"] { background: var(--surface-container-low); white-space: normal; max-width: 240px; font-size: 0.82rem; color: var(--on-surface-variant); }
+    .mm-node[data-depth="2"] { background: var(--mint-tint); border-color: color-mix(in srgb, var(--data-3) 40%, transparent); }
+    .mm-node[data-depth="3"] { background: var(--surface-container-low); font-size: 0.82rem; color: var(--on-surface-variant); }
     .mm-toggle {
       flex: 0 0 auto; width: 1.4rem; height: 1.4rem; border-radius: 50%; border: var(--hairline-strong); background: var(--surface-container);
       color: var(--tertiary); cursor: pointer; font-size: 0.75rem; line-height: 1; display: flex; align-items: center; justify-content: center;
@@ -438,33 +443,83 @@
       return '<svg viewBox="0 0 10 10"><path d="M8 1 L2 5 L8 9 Z"/></svg>';
     }
 
-    // Renders one tree as nested RTL columns (root rightmost, since the
-    // wrapper's direction is rtl — each child column sits visually to the
-    // left of its parent) with real SVG connector lines drawn between every
-    // parent node and each of its visible children, redrawn after any toggle.
+    // Renders one tree on an absolutely-positioned canvas whose height is
+    // computed from how many leaves are currently visible (so it grows and
+    // shrinks as branches open/close, instead of squeezing everything into
+    // a fixed-height row — that was the earlier, flex-based version's bug).
+    // Every open toggle triggers a full re-layout; the trees here are small
+    // (well under 20 visible nodes at once) so that's cheap.
     function renderMindmap(container, data) {
-      container.innerHTML = '';
       let idSeq = 0;
+      (function initState(node, depth) {
+        node.__id = 'n' + (idSeq++);
+        node.__depth = depth;
+        node.__open = depth === 0; // only the root starts expanded
+        (node.children || []).forEach(c => initState(c, depth + 1));
+      })(data, 0);
 
-      const tree = document.createElement('div');
-      tree.className = 'mm-tree';
+      const ROW_H = 64;   // vertical spacing between adjacent leaf slots (tall enough for a wrapped two-line node)
+      const COL_W = 272;  // horizontal budget per depth level
+      const PAD = 28;
 
+      container.innerHTML = '';
+      const canvas = document.createElement('div');
+      canvas.className = 'mm-canvas';
       const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
       svg.setAttribute('class', 'mm-lines');
-      tree.appendChild(svg);
+      canvas.appendChild(svg);
+      container.appendChild(canvas);
 
-      const rootCol = buildColumn([data], 0, null);
-      tree.appendChild(rootCol);
-      container.appendChild(tree);
-      scheduleRelayout();
+      function visibleKids(node) {
+        return (node.__open && node.children && node.children.length) ? node.children : null;
+      }
 
-      function buildColumn(nodes, depth, parentId) {
-        const col = document.createElement('div');
-        col.className = 'mm-col';
-        nodes.forEach(node => {
-          const id = 'n' + (idSeq++);
+      // Bottom-up: every visible leaf gets its own row slot; a parent's y
+      // is the midpoint of its visible children's y — classic tidy-tree.
+      function assignY() {
+        let slot = 0;
+        (function walk(node) {
+          const kids = visibleKids(node);
+          if (kids) {
+            kids.forEach(walk);
+            const ys = kids.map(k => k.__y);
+            node.__y = (Math.min(...ys) + Math.max(...ys)) / 2;
+          } else {
+            node.__y = slot * ROW_H;
+            slot += 1;
+          }
+        })(data);
+        return slot;
+      }
+
+      function maxVisibleDepth() {
+        let m = 0;
+        (function walk(node) {
+          m = Math.max(m, node.__depth);
+          const kids = visibleKids(node);
+          if (kids) kids.forEach(walk);
+        })(data);
+        return m;
+      }
+
+      function render() {
+        const totalSlots = assignY();
+        const maxDepth = maxVisibleDepth();
+        const height = Math.max(totalSlots - 1, 0) * ROW_H + PAD * 2 + 40;
+        const width = (maxDepth + 1) * COL_W + PAD * 2;
+        canvas.style.height = height + 'px';
+        canvas.style.width = width + 'px';
+        canvas.querySelectorAll('.mm-node-wrap').forEach(el => el.remove());
+
+        const connections = []; // {x1,y1,x2,y2}
+        (function place(node) {
+          const right = PAD + node.__depth * COL_W;
+          const top = PAD + node.__y + 10;
           const row = document.createElement('div');
           row.className = 'mm-node-wrap';
+          row.style.right = right + 'px';
+          row.style.top = top + 'px';
+          row.style.transform = 'translateY(-50%)';
 
           const hasKids = Array.isArray(node.children) && node.children.length;
           let toggle = null;
@@ -472,8 +527,9 @@
             toggle = document.createElement('button');
             toggle.className = 'mm-toggle';
             toggle.type = 'button';
-            toggle.setAttribute('aria-expanded', depth < 1 ? 'true' : 'false');
+            toggle.setAttribute('aria-expanded', node.__open ? 'true' : 'false');
             toggle.innerHTML = mmChevron();
+            toggle.addEventListener('click', () => { node.__open = !node.__open; render(); });
           } else {
             const spacer = document.createElement('span');
             spacer.className = 'mm-leaf-spacer';
@@ -482,71 +538,41 @@
 
           const label = document.createElement('div');
           label.className = 'mm-node';
-          label.dataset.depth = depth;
-          label.dataset.id = id;
-          if (parentId !== null) label.dataset.parentId = parentId;
+          label.dataset.depth = node.__depth;
+          label.dataset.id = node.__id;
           label.textContent = node.title;
 
           if (toggle) row.appendChild(toggle);
           row.appendChild(label);
-          col.appendChild(row);
+          canvas.appendChild(row);
 
-          if (hasKids) {
-            let childCol = null;
-            const open = depth < 1;
-            if (open) {
-              // tree is appended to the container by the caller once the
-              // whole initial build is done, so `col` has no parent yet at
-              // this point — append to `tree` directly (it's the right
-              // place in RTL-flex order: later DOM children sit further
-              // left, i.e. deeper) rather than insertAdjacentElement,
-              // which requires an already-attached sibling and silently
-              // no-ops when there is none.
-              childCol = buildColumn(node.children, depth + 1, id);
-              tree.appendChild(childCol);
-            }
-            toggle.addEventListener('click', () => {
-              const expanded = toggle.getAttribute('aria-expanded') === 'true';
-              if (expanded) {
-                if (childCol) { childCol.remove(); childCol = null; }
-                toggle.setAttribute('aria-expanded', 'false');
-              } else {
-                childCol = buildColumn(node.children, depth + 1, id);
-                tree.appendChild(childCol);
-                toggle.setAttribute('aria-expanded', 'true');
-              }
-              scheduleRelayout();
+          const kids = visibleKids(node);
+          if (kids) {
+            kids.forEach(k => {
+              connections.push({ parentRight: right, parentTop: top, childDepth: k.__depth, childTop: PAD + k.__y + 10 });
+              place(k);
             });
           }
-        });
-        return col;
-      }
+        })(data);
 
-      // Draw a smooth connector from every node with a parent to that
-      // parent — parent sits to the node's right in RTL, so the line runs
-      // from the parent's left edge to the child's right edge.
-      function relayout() {
-        const crect = tree.getBoundingClientRect();
-        const w = tree.scrollWidth, h = tree.scrollHeight;
-        svg.setAttribute('width', w);
-        svg.setAttribute('height', h);
-        svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
-        const nodesById = {};
-        tree.querySelectorAll('.mm-node[data-id]').forEach(el => { nodesById[el.dataset.id] = el; });
+        svg.setAttribute('width', width);
+        svg.setAttribute('height', height);
+        svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
         let d = '';
-        tree.querySelectorAll('.mm-node[data-parent-id]').forEach(child => {
-          const parent = nodesById[child.dataset.parentId];
-          if (!parent) return;
-          const p = parent.getBoundingClientRect(), c = child.getBoundingClientRect();
-          const x1 = p.left - crect.left, y1 = p.top - crect.top + p.height / 2;
-          const x2 = c.right - crect.left, y2 = c.top - crect.top + c.height / 2;
+        connections.forEach(c => {
+          // parent's node sits to the child's right (RTL): connect the
+          // parent box's left-ish edge to the child box's right-ish edge,
+          // using the column boundary as a stable approximation of each
+          // box's actual edge (box widths vary slightly with text length).
+          const x1 = width - c.parentRight - COL_W * 0.55, y1 = c.parentTop;
+          const x2 = width - (PAD + c.childDepth * COL_W), y2 = c.childTop;
           const mx = (x1 + x2) / 2;
           d += `M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2} `;
         });
         svg.innerHTML = `<path d="${d}" stroke="var(--outline)" stroke-opacity="0.55" stroke-width="1.6" fill="none"/>`;
       }
-      function scheduleRelayout() { requestAnimationFrame(relayout); }
-      addEventListener('resize', scheduleRelayout, { passive: true });
+
+      render();
     }
 
     renderMindmap(document.getElementById('mmV1'), MINDMAPS.v1);
