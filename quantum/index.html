@@ -808,6 +808,32 @@
 
     /* Schrodinger's-cat-atom mark */
     .brand-mark { display: inline-flex; vertical-align: -0.5rem; margin-left: 0.6rem; }
+
+    /* PDF page-flip reader (same leaf-flip mechanic & sound as the ספרים חיצוניים book viewer) */
+    .pdf-reader-overlay { position: fixed; inset: 0; z-index: 999; background: rgba(5,8,14,.94); display: flex; flex-direction: column; }
+    .pdf-reader-overlay[hidden] { display: none; }
+    .pdf-reader-bar { display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 1rem; background: var(--surface-container); border-bottom: var(--hairline); }
+    .pdf-reader-title { font-family: var(--font-headline); color: var(--on-surface); font-size: 1rem; flex: 1; text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .pdf-reader-close, .pdf-reader-mute { background: none; border: var(--hairline); color: var(--on-surface-variant); border-radius: var(--rounded-full); width: 2.3rem; height: 2.3rem; cursor: pointer; font-size: 1rem; flex: 0 0 auto; }
+    .pdf-reader-close:hover, .pdf-reader-mute:hover { border-color: var(--tertiary); color: var(--on-surface); }
+    .pdf-reader-body { flex: 1; position: relative; display: flex; flex-direction: column; min-height: 0; }
+    .pdf-page-frame { flex: 1; position: relative; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 1.25rem; }
+    .pdf-stage { position: relative; perspective: 2600px; }
+    .pdf-stage canvas { display: block; max-width: 100%; max-height: calc(100vh - 170px); border-radius: 4px; box-shadow: 0 20px 60px -12px rgba(0,0,0,.6); background: #fff; }
+    .pdf-leaf { position: absolute; inset: 0; transform-style: preserve-3d; z-index: 5; }
+    .pdf-leaf .pdf-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; overflow: hidden; border-radius: 4px; }
+    .pdf-leaf .pdf-face.back { transform: rotateY(180deg); }
+    .pdf-leaf .pdf-face canvas { max-height: calc(100vh - 170px); }
+    .pdf-leaf .pdf-shade { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .35s; background: linear-gradient(90deg, #0000, #00000055); border-radius: 4px; }
+    .pdf-loading { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: var(--on-surface-variant); font-family: var(--font-body); }
+    .pdf-nav { position: absolute; top: 0; bottom: 0; width: 32%; background: none; border: 0; cursor: pointer; color: transparent; z-index: 2; }
+    .pdf-nav:hover { color: rgba(255,255,255,.12); font-size: 2rem; display: flex; align-items: center; justify-content: center; }
+    .pdf-nav.prev { right: 0; }
+    .pdf-nav.next { left: 0; }
+    .pdf-reader-footer { text-align: center; padding: 0.6rem; color: var(--on-surface-variant); font-family: var(--font-label); font-size: 0.82rem; }
+    .resource-card.pdf-flip-card { cursor: pointer; }
+    .resource-card .r-actions { display: flex; gap: 0.6rem; margin-top: auto; flex-wrap: wrap; }
+    .resource-card .r-actions a { font-size: 0.78rem; color: var(--on-surface-variant); font-family: var(--font-label); text-decoration: underline; }
   </style>
 </head>
 <body>
@@ -1347,18 +1373,24 @@
       <h2>חומרי המקור המלאים מהמחברת</h2>
       <p class="resources-lead">המדריך שלמעלה מתמצת ומסנתז 15 מקורות. מי שרוצה להעמיק — התוצרים המלאים להורדה ולהאזנה:</p>
       <div class="resources-grid">
-        <a class="resource-card" href="assets/qubit-technologies-race.pdf" target="_blank" rel="noopener">
+        <div class="resource-card pdf-flip-card" onclick="openPdfViewer('assets/qubit-technologies-race.pdf','המרוץ לחומרת הקוונטום')" role="button" tabindex="0" onkeydown="if(event.key==='Enter')openPdfViewer('assets/qubit-technologies-race.pdf','המרוץ לחומרת הקוונטום')">
           <span class="r-icon">&#128196;</span>
           <span class="r-title">המרוץ לחומרת הקוונטום</span>
           <span class="r-desc">מצגת־אינפוגרפיקה (PDF) על שבע גישות החומרה המתחרות — מוליכי-על, יונים כלואים, אטומים ניטרליים, פוטוניקה, ספין בסיליקון, פגמי יהלום וטופולוגי — כולל חברות ישראליות מובילות בכל תחום.</span>
-          <span class="r-go">פתיחת ה-PDF &#8592;</span>
-        </a>
-        <a class="resource-card" href="assets/sane-guide-to-quantum-computing.pdf" target="_blank" rel="noopener">
+          <span class="r-actions">
+            <span class="r-go">דפדוף בעמודים &#8592;</span>
+            <a href="assets/qubit-technologies-race.pdf" target="_blank" rel="noopener" onclick="event.stopPropagation()">הורדה</a>
+          </span>
+        </div>
+        <div class="resource-card pdf-flip-card" onclick="openPdfViewer('assets/sane-guide-to-quantum-computing.pdf','המדריך השפוי למחשוב קוונטי')" role="button" tabindex="0" onkeydown="if(event.key==='Enter')openPdfViewer('assets/sane-guide-to-quantum-computing.pdf','המדריך השפוי למחשוב קוונטי')">
           <span class="r-icon">&#128196;</span>
           <span class="r-title">המדריך השפוי למחשוב קוונטי</span>
           <span class="r-desc">הסבר מצויר ונגיש ליסודות: ביט מול קיוביט, ספירת בלוך, חמש האקסיומות (בדידות, אי-ודאות, סופרפוזיציה וקריסה, שזירה, אי-שכפול) וסיכום מצב התחום.</span>
-          <span class="r-go">פתיחת ה-PDF &#8592;</span>
-        </a>
+          <span class="r-actions">
+            <span class="r-go">דפדוף בעמודים &#8592;</span>
+            <a href="assets/sane-guide-to-quantum-computing.pdf" target="_blank" rel="noopener" onclick="event.stopPropagation()">הורדה</a>
+          </span>
+        </div>
         <div class="resource-card">
           <span class="r-icon">&#127911;</span>
           <span class="r-title">סקירה קולית: בין פריצת הצפנות להצלת האקלים</span>
@@ -1379,6 +1411,24 @@
         גם האומדן ל-secp256k1 (כ-1,200 קיוביטים לוגיים) הוא הערכה ממאמרים אקדמיים (על בסיס אותה שיטה שהביאה ל-RSA-2048 תחת מיליון קיוביטים פיזיים ב-2025) ולא תקן מוסכם.
       </p>
     </section>
+  </div>
+
+  <!-- PDF page-flip reader overlay -->
+  <div class="pdf-reader-overlay" id="pdfReaderOverlay" hidden role="dialog" aria-modal="true" aria-label="קריאת PDF בדפדוף">
+    <div class="pdf-reader-bar">
+      <button type="button" class="pdf-reader-close" id="pdfReaderClose" aria-label="סגירה" title="סגירה">&#10005;</button>
+      <span class="pdf-reader-title" id="pdfReaderTitle"></span>
+      <button type="button" class="pdf-reader-mute" id="pdfReaderMute" aria-label="השתקת צליל דפדוף" title="השתקת צליל דפדוף">&#128266;</button>
+    </div>
+    <div class="pdf-reader-body">
+      <div class="pdf-page-frame" id="pdfPageFrame">
+        <div class="pdf-stage" id="pdfStage"></div>
+        <div class="pdf-loading" id="pdfLoading">טוען את הקובץ&hellip;</div>
+        <button type="button" class="pdf-nav prev" id="pdfPrev" aria-label="העמוד הקודם">&#8249;</button>
+        <button type="button" class="pdf-nav next" id="pdfNext" aria-label="העמוד הבא">&#8250;</button>
+      </div>
+      <div class="pdf-reader-footer" id="pdfPageIndicator"></div>
+    </div>
   </div>
 
   <script>
@@ -2322,6 +2372,172 @@
         updateThresholdSim();
       }
     });
+
+    // === PDF PAGE-FLIP READER (same leaf-flip mechanic & synthesized sound as the ספרים חיצוניים book viewer) ===
+    let pdfDoc = null, pdfCur = 1, pdfTotal = 0, pdfBusy = false, pdfMuted = false, pdfPageCache = {};
+    const PDF_RENDER_SCALE = 1.6, PDF_FLIP_DUR = 650;
+
+    function ensurePdfLib() {
+      if (window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
+      if (window.__pdfLibPromise) return window.__pdfLibPromise;
+      window.__pdfLibPromise = new Promise(function (resolve, reject) {
+        const s = document.createElement(`script`);
+        s.src = `https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js`;
+        s.onload = function () {
+          window.pdfjsLib.GlobalWorkerOptions.workerSrc = `https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js`;
+          resolve(window.pdfjsLib);
+        };
+        s.onerror = function () { reject(new Error(`pdf.js failed to load`)); };
+        document.head.appendChild(s);
+      });
+      return window.__pdfLibPromise;
+    }
+
+    function openPdfViewer(url, title) {
+      const overlay = document.getElementById(`pdfReaderOverlay`);
+      const loading = document.getElementById(`pdfLoading`);
+      const stage = document.getElementById(`pdfStage`);
+      const indicator = document.getElementById(`pdfPageIndicator`);
+      document.getElementById(`pdfReaderTitle`).textContent = title;
+      stage.innerHTML = ``;
+      indicator.textContent = ``;
+      loading.style.display = `flex`;
+      loading.textContent = `טוען את הקובץ…`;
+      overlay.hidden = false;
+      pdfPageCache = {}; pdfCur = 1; pdfTotal = 0; pdfDoc = null;
+      ensurePdfLib().then(function (pdfjsLib) {
+        return pdfjsLib.getDocument(url).promise;
+      }).then(function (doc) {
+        pdfDoc = doc;
+        pdfTotal = doc.numPages;
+        return renderPdfPage(1);
+      }).then(function (canvas) {
+        loading.style.display = `none`;
+        stage.appendChild(canvas);
+        updatePdfIndicator();
+        prefetchPdfNeighbors();
+      }).catch(function (err) {
+        loading.textContent = `שגיאה בטעינת הקובץ. אפשר לנסות שוב, או להוריד את ה-PDF ישירות.`;
+        console.error(err);
+      });
+    }
+
+    function closePdfViewer() {
+      document.getElementById(`pdfReaderOverlay`).hidden = true;
+      document.getElementById(`pdfStage`).innerHTML = ``;
+      pdfDoc = null; pdfPageCache = {};
+    }
+
+    function renderPdfPage(n) {
+      if (pdfPageCache[n]) return Promise.resolve(pdfPageCache[n]);
+      return pdfDoc.getPage(n).then(function (page) {
+        const viewport = page.getViewport({ scale: PDF_RENDER_SCALE });
+        const canvas = document.createElement(`canvas`);
+        canvas.width = viewport.width; canvas.height = viewport.height;
+        const ctx = canvas.getContext(`2d`);
+        return page.render({ canvasContext: ctx, viewport: viewport }).promise.then(function () {
+          pdfPageCache[n] = canvas;
+          return canvas;
+        });
+      });
+    }
+
+    function prefetchPdfNeighbors() {
+      [pdfCur + 1, pdfCur - 1].forEach(function (n) {
+        if (n >= 1 && n <= pdfTotal && !pdfPageCache[n]) renderPdfPage(n).catch(function () {});
+      });
+    }
+
+    function updatePdfIndicator() {
+      document.getElementById(`pdfPageIndicator`).textContent = pdfTotal ? `עמוד ${pdfCur} מתוך ${pdfTotal}` : ``;
+    }
+
+    function showStaticPdf() {
+      const stage = document.getElementById(`pdfStage`);
+      stage.innerHTML = ``;
+      const c = pdfPageCache[pdfCur];
+      if (c) stage.appendChild(c);
+      updatePdfIndicator();
+      prefetchPdfNeighbors();
+    }
+
+    function makePdfLeaf(frontCanvas) {
+      const lf = document.createElement(`div`); lf.className = `pdf-leaf`;
+      lf.style.transformOrigin = `right center`;
+      const front = document.createElement(`div`); front.className = `pdf-face front`;
+      if (frontCanvas) front.appendChild(frontCanvas);
+      const shade = document.createElement(`div`); shade.className = `pdf-shade`;
+      front.appendChild(shade);
+      const back = document.createElement(`div`); back.className = `pdf-face back`;
+      lf.appendChild(front); lf.appendChild(back);
+      return lf;
+    }
+
+    function animatePdfLeaf(lf, from, to, done) {
+      lf.style.transform = `rotateY(${from}deg)`;
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          lf.style.transition = `transform ${PDF_FLIP_DUR}ms cubic-bezier(.45,.05,.25,1)`;
+          lf.style.transform = `rotateY(${to}deg)`;
+          const sh = lf.querySelector(`.pdf-shade`); if (sh) sh.style.opacity = 1;
+        });
+      });
+      setTimeout(done, PDF_FLIP_DUR + 40);
+    }
+
+    function pdfGo(dir) {
+      if (pdfBusy || !pdfDoc) return;
+      const n = pdfCur + dir;
+      if (n < 1 || n > pdfTotal) return;
+      pdfBusy = true;
+      playFlip();
+      const stage = document.getElementById(`pdfStage`);
+      renderPdfPage(n).then(function (newCanvas) {
+        if (dir > 0) {
+          // The old page lifts away as a leaf, revealing the new page already placed beneath it.
+          const oldCanvas = pdfPageCache[pdfCur];
+          stage.innerHTML = ``;
+          stage.appendChild(newCanvas);
+          const lf = makePdfLeaf(oldCanvas);
+          stage.appendChild(lf);
+          animatePdfLeaf(lf, 0, 165, function () { pdfCur = n; showStaticPdf(); pdfBusy = false; });
+          setTimeout(function () { lf.style.transition += `,opacity .25s`; lf.style.opacity = 0; }, PDF_FLIP_DUR * 0.6);
+        } else {
+          // The target page swings in from the fold and settles flat on top.
+          const lf = makePdfLeaf(newCanvas);
+          stage.appendChild(lf);
+          animatePdfLeaf(lf, 165, 0, function () { pdfCur = n; showStaticPdf(); pdfBusy = false; });
+        }
+      });
+    }
+
+    document.getElementById(`pdfReaderClose`).addEventListener(`click`, closePdfViewer);
+    document.getElementById(`pdfReaderMute`).addEventListener(`click`, function () {
+      pdfMuted = !pdfMuted;
+      this.textContent = pdfMuted ? `🔇` : `🔊`;
+    });
+    document.getElementById(`pdfPrev`).addEventListener(`click`, function () { pdfGo(-1); });
+    document.getElementById(`pdfNext`).addEventListener(`click`, function () { pdfGo(1); });
+    document.addEventListener(`keydown`, function (e) {
+      if (document.getElementById(`pdfReaderOverlay`).hidden) return;
+      if (e.key === `ArrowLeft`) pdfGo(1);
+      else if (e.key === `ArrowRight`) pdfGo(-1);
+      else if (e.key === `Escape`) closePdfViewer();
+    });
+
+    // Same synthesized page-rustle sound used across the sefer-atar book viewer and yafe-library reader.
+    let pdfActx = null;
+    function playFlip() {
+      if (pdfMuted) return;
+      try {
+        pdfActx = pdfActx || new (window.AudioContext || window.webkitAudioContext)();
+        const d = 0.42, sr = pdfActx.sampleRate, buf = pdfActx.createBuffer(1, sr * d, sr), ch = buf.getChannelData(0);
+        for (let i = 0; i < ch.length; i++) { const t = i / ch.length; ch[i] = (Math.random() * 2 - 1) * Math.pow(Math.sin(Math.PI * Math.min(1, t * 1.4)), 2) * (1 - t); }
+        const src = pdfActx.createBufferSource(); src.buffer = buf;
+        const f = pdfActx.createBiquadFilter(); f.type = `bandpass`; f.Q.value = 0.7; f.frequency.setValueAtTime(900, pdfActx.currentTime); f.frequency.linearRampToValueAtTime(3200, pdfActx.currentTime + d);
+        const g = pdfActx.createGain(); g.gain.value = 0.5; src.connect(f); f.connect(g); g.connect(pdfActx.destination); src.start();
+      } catch (e) {}
+    }
   </script>
 </body>
 </html>

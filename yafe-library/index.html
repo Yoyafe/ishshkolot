@@ -115,10 +115,12 @@ footer{text-align:center;color:#8a7554;font-size:13px;font-weight:300;margin-top
 .reader-nav:hover{color:rgba(43,28,12,.65)}
 .reader-nav.prev{right:0;justify-content:flex-end;padding-left:0;padding-right:8px}
 .reader-nav.next{left:0;justify-content:flex-start;padding-right:0;padding-left:8px}
-.flip-next{animation:flipNext .28s ease}
-.flip-prev{animation:flipPrev .28s ease}
-@keyframes flipNext{0%{transform:perspective(1200px) rotateY(0deg);opacity:1}45%{transform:perspective(1200px) rotateY(-10deg);opacity:.5}100%{transform:perspective(1200px) rotateY(0deg);opacity:1}}
-@keyframes flipPrev{0%{transform:perspective(1200px) rotateY(0deg);opacity:1}45%{transform:perspective(1200px) rotateY(10deg);opacity:.5}100%{transform:perspective(1200px) rotateY(0deg);opacity:1}}
+#reader-viewer{perspective:1800px;backface-visibility:hidden}
+.reader-shade{position:absolute;inset:0;z-index:4;pointer-events:none;opacity:0;background:linear-gradient(90deg,#0000,#2a190a73 48%,#0000)}
+.flip-next{animation:flipNext .6s cubic-bezier(.45,.05,.25,1)}
+.flip-prev{animation:flipPrev .6s cubic-bezier(.45,.05,.25,1)}
+@keyframes flipNext{0%{transform:rotateY(0deg);transform-origin:right center}50%{transform:rotateY(-92deg);transform-origin:right center}100%{transform:rotateY(0deg);transform-origin:right center}}
+@keyframes flipPrev{0%{transform:rotateY(0deg);transform-origin:left center}50%{transform:rotateY(92deg);transform-origin:left center}100%{transform:rotateY(0deg);transform-origin:left center}}
 @media(max-width:600px){.reader-bar h3{font-size:12px}.reader-bar .btn{padding:6px 10px;font-size:11px}.reader-bar{padding:7px 6px;gap:4px}.reader-close,.reader-mute,.reader-font,.reader-toc{width:30px;height:30px;font-size:13px}.reader-font{font-size:11px}.reader-toc{padding:0 7px;font-size:11px}}
 </style>
 </head>
@@ -136,6 +138,7 @@ footer{text-align:center;color:#8a7554;font-size:13px;font-weight:300;margin-top
   <div class="reader-body" id="reader-body">
     <div class="reader-page-frame" id="reader-page-frame">
       <div id="reader-viewer"></div>
+      <div class="reader-shade" id="reader-shade"></div>
       <div class="reader-loading" id="reader-loading">טוען את הספר…</div>
       <button class="reader-nav prev" id="reader-prev" aria-label="הדף הקודם">‹</button>
       <button class="reader-nav next" id="reader-next" aria-label="הדף הבא">›</button>
@@ -237,20 +240,39 @@ putBack();
 
 /* --- online reader (epub.js) --- */
 let readerBook=null, readerRendition=null, readerMuted=false, resizeTimer=null;
-const flipSound=new Audio('assets/sfx/page-turn.mp3'); flipSound.preload='auto'; flipSound.volume=.55;
+// Same synthesized page-rustle sound used in the ספרים חיצוניים book viewer (no audio file —
+// a short noise burst shaped by an envelope and a swept band-pass filter).
+let flipActx=null;
 function playFlip(){
   if(readerMuted) return;
-  try{ flipSound.currentTime=0; flipSound.play().catch(()=>{}); }catch(e){}
+  try{
+    flipActx=flipActx||new (window.AudioContext||window.webkitAudioContext)();
+    const d=0.42,sr=flipActx.sampleRate,buf=flipActx.createBuffer(1,sr*d,sr),ch=buf.getChannelData(0);
+    for(let i=0;i<ch.length;i++){const t=i/ch.length;ch[i]=(Math.random()*2-1)*Math.pow(Math.sin(Math.PI*Math.min(1,t*1.4)),2)*(1-t);}
+    const src=flipActx.createBufferSource();src.buffer=buf;
+    const f=flipActx.createBiquadFilter();f.type='bandpass';f.Q.value=0.7;f.frequency.setValueAtTime(900,flipActx.currentTime);f.frequency.linearRampToValueAtTime(3200,flipActx.currentTime+d);
+    const g=flipActx.createGain();g.gain.value=0.5;src.connect(f);f.connect(g);g.connect(flipActx.destination);src.start();
+  }catch(e){}
 }
-function flipAnim(dir){
+function flipAnim(dir,onMid){
   const v=document.getElementById('reader-viewer');
+  const shade=document.getElementById('reader-shade');
   v.classList.remove('flip-next','flip-prev');
   void v.offsetWidth;
   v.classList.add(dir==='next'?'flip-next':'flip-prev');
-  setTimeout(()=>v.classList.remove('flip-next','flip-prev'),280);
+  if(shade){
+    shade.style.transition='opacity .28s ease';
+    shade.style.opacity='1';
+    setTimeout(()=>{shade.style.opacity='0';},280);
+  }
+  // Swap the page content right at the edge-on midpoint of the flip (the viewer is
+  // momentarily invisible there, same trick the sefer-atar book engine uses), so the
+  // new page is already in place when the flip turns back to face the reader.
+  setTimeout(function(){ if(onMid) onMid(); },300);
+  setTimeout(()=>v.classList.remove('flip-next','flip-prev'),620);
 }
-function goNext(){ if(!readerRendition) return; playFlip(); flipAnim('next'); readerRendition.next(); }
-function goPrev(){ if(!readerRendition) return; playFlip(); flipAnim('prev'); readerRendition.prev(); }
+function goNext(){ if(!readerRendition) return; playFlip(); flipAnim('next',function(){readerRendition.next();}); }
+function goPrev(){ if(!readerRendition) return; playFlip(); flipAnim('prev',function(){readerRendition.prev();}); }
 let readerFontPct=100;
 function openReader(id){
   const b=BOOKS[id];
