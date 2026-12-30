@@ -440,18 +440,29 @@
 
     // Renders one tree as nested RTL columns (root rightmost, since the
     // wrapper's direction is rtl — each child column sits visually to the
-    // left of its parent, i.e. "flowing" leftward as you go deeper).
+    // left of its parent) with real SVG connector lines drawn between every
+    // parent node and each of its visible children, redrawn after any toggle.
     function renderMindmap(container, data) {
       container.innerHTML = '';
+      let idSeq = 0;
+
       const tree = document.createElement('div');
       tree.className = 'mm-tree';
-      tree.appendChild(buildColumn([data], 0));
-      container.appendChild(tree);
 
-      function buildColumn(nodes, depth) {
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svg.setAttribute('class', 'mm-lines');
+      tree.appendChild(svg);
+
+      const rootCol = buildColumn([data], 0, null);
+      tree.appendChild(rootCol);
+      container.appendChild(tree);
+      scheduleRelayout();
+
+      function buildColumn(nodes, depth, parentId) {
         const col = document.createElement('div');
         col.className = 'mm-col';
         nodes.forEach(node => {
+          const id = 'n' + (idSeq++);
           const row = document.createElement('div');
           row.className = 'mm-node-wrap';
 
@@ -472,6 +483,8 @@
           const label = document.createElement('div');
           label.className = 'mm-node';
           label.dataset.depth = depth;
+          label.dataset.id = id;
+          if (parentId !== null) label.dataset.parentId = parentId;
           label.textContent = node.title;
 
           if (toggle) row.appendChild(toggle);
@@ -481,28 +494,59 @@
           if (hasKids) {
             let childCol = null;
             const open = depth < 1;
-            if (open) { childCol = buildColumn(node.children, depth + 1); tree.appendChild(childCol); }
+            if (open) {
+              // tree is appended to the container by the caller once the
+              // whole initial build is done, so `col` has no parent yet at
+              // this point — append to `tree` directly (it's the right
+              // place in RTL-flex order: later DOM children sit further
+              // left, i.e. deeper) rather than insertAdjacentElement,
+              // which requires an already-attached sibling and silently
+              // no-ops when there is none.
+              childCol = buildColumn(node.children, depth + 1, id);
+              tree.appendChild(childCol);
+            }
             toggle.addEventListener('click', () => {
               const expanded = toggle.getAttribute('aria-expanded') === 'true';
               if (expanded) {
                 if (childCol) { childCol.remove(); childCol = null; }
                 toggle.setAttribute('aria-expanded', 'false');
               } else {
-                childCol = buildColumn(node.children, depth + 1);
-                // insert right after this node's own column in DOM order
-                let after = col;
-                while (after.nextSibling && tree.contains(after.nextSibling) && after.nextSibling.dataset && +after.nextSibling.dataset.parentDepth > depth) {
-                  after = after.nextSibling;
-                }
-                tree.insertBefore(childCol, after.nextSibling);
+                childCol = buildColumn(node.children, depth + 1, id);
+                tree.appendChild(childCol);
                 toggle.setAttribute('aria-expanded', 'true');
               }
+              scheduleRelayout();
             });
           }
         });
-        col.dataset.parentDepth = depth;
         return col;
       }
+
+      // Draw a smooth connector from every node with a parent to that
+      // parent — parent sits to the node's right in RTL, so the line runs
+      // from the parent's left edge to the child's right edge.
+      function relayout() {
+        const crect = tree.getBoundingClientRect();
+        const w = tree.scrollWidth, h = tree.scrollHeight;
+        svg.setAttribute('width', w);
+        svg.setAttribute('height', h);
+        svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+        const nodesById = {};
+        tree.querySelectorAll('.mm-node[data-id]').forEach(el => { nodesById[el.dataset.id] = el; });
+        let d = '';
+        tree.querySelectorAll('.mm-node[data-parent-id]').forEach(child => {
+          const parent = nodesById[child.dataset.parentId];
+          if (!parent) return;
+          const p = parent.getBoundingClientRect(), c = child.getBoundingClientRect();
+          const x1 = p.left - crect.left, y1 = p.top - crect.top + p.height / 2;
+          const x2 = c.right - crect.left, y2 = c.top - crect.top + c.height / 2;
+          const mx = (x1 + x2) / 2;
+          d += `M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2} `;
+        });
+        svg.innerHTML = `<path d="${d}" stroke="var(--outline)" stroke-opacity="0.55" stroke-width="1.6" fill="none"/>`;
+      }
+      function scheduleRelayout() { requestAnimationFrame(relayout); }
+      addEventListener('resize', scheduleRelayout, { passive: true });
     }
 
     renderMindmap(document.getElementById('mmV1'), MINDMAPS.v1);
