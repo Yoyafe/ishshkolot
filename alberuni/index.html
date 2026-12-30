@@ -4,10 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>הודו של אל-בירוני | איששכולות</title>
-  <meta name="description" content="אתר תדמית ומרכז תוצרים: מבוא לאל-בירוני ולעולם שבו כתב את 'הודו' (1030), וכל תוצרי המולטימדיה שהופקו ב-NotebookLM על שני כרכי הספר — וידאו, פודקאסטים, קומיקס, מצגות ואינפוגרפיקות.">
+  <meta name="description" content="מבוא לאל-בירוני ולעולם שבו כתב את 'הודו' (1030), וגלריית תוצרים על שני כרכי הספר — וידאו, סקירות קוליות, קומיקס, מצגות, אינפוגרפיקות ומפות מושגים.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="הודו של אל-בירוני">
-  <meta property="og:description" content="מבוא לאיש, לעולם שבו חי, ומרכז תוצרי המולטימדיה על ספרו 'הודו' — איששכולות.">
+  <meta property="og:description" content="מבוא לאיש, לעולם שבו חי, וגלריית תוצרים על ספרו 'הודו' — איששכולות.">
   <meta property="og:url" content="https://yoyafe.github.io/ishshkolot/alberuni/">
   <meta property="og:locale" content="he_IL">
   <link rel="canonical" href="https://yoyafe.github.io/ishshkolot/alberuni/">
@@ -138,6 +138,31 @@
     .resource-card .r-actions a { font-size: 0.78rem; color: var(--on-surface-variant); font-family: var(--font-label); text-decoration: underline; }
     .resources-note { margin-top: 1.25rem; font-size: 0.82rem; color: var(--on-surface-variant); line-height: 1.6; background: var(--surface-container-low); border: var(--hairline); border-radius: var(--rounded); padding: 0.9rem 1.1rem; }
     .resources-note strong { color: var(--on-primary-container); }
+
+    /* Mind maps: interactive, collapsible, flowing right-to-left */
+    .mm-pair { display: grid; grid-template-columns: 1fr; gap: var(--space-xl); }
+    .mm-unit-head { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.75rem; }
+    .mm-unit-title { font-family: var(--font-headline); font-size: 1rem; color: var(--on-primary-container); }
+    .mm-wrap { position: relative; overflow-x: auto; overflow-y: hidden; background: var(--background); border: var(--hairline); border-radius: var(--rounded-lg); padding: 1.25rem 1rem; }
+    .mm-tree { position: relative; display: flex; flex-direction: row; align-items: center; gap: 2.6rem; direction: rtl; width: max-content; min-width: 100%; }
+    .mm-col { display: flex; flex-direction: column; justify-content: center; gap: 0.9rem; }
+    .mm-node-wrap { display: flex; align-items: center; gap: 0.4rem; }
+    .mm-node { position: relative; font-family: var(--font-body); font-size: 0.86rem; line-height: 1.35; color: var(--on-surface); background: var(--surface-container-high); border: var(--hairline-strong); border-radius: var(--rounded-lg); padding: 0.55rem 0.9rem; white-space: nowrap; }
+    .mm-node[data-depth="0"] { background: var(--brass-tint); border-color: color-mix(in srgb, var(--primary) 55%, transparent); font-weight: 600; font-size: 0.95rem; }
+    .mm-node[data-depth="1"] { background: var(--sky-tint); border-color: color-mix(in srgb, var(--tertiary) 45%, transparent); font-weight: 500; }
+    .mm-node[data-depth="2"] { background: var(--mint-tint); border-color: color-mix(in srgb, var(--data-3) 40%, transparent); white-space: normal; max-width: 260px; }
+    .mm-node[data-depth="3"] { background: var(--surface-container-low); white-space: normal; max-width: 240px; font-size: 0.82rem; color: var(--on-surface-variant); }
+    .mm-toggle {
+      flex: 0 0 auto; width: 1.4rem; height: 1.4rem; border-radius: 50%; border: var(--hairline-strong); background: var(--surface-container);
+      color: var(--tertiary); cursor: pointer; font-size: 0.75rem; line-height: 1; display: flex; align-items: center; justify-content: center;
+      transition: background-color .15s ease, transform .15s ease;
+    }
+    .mm-toggle:hover { background: var(--surface-container-high); }
+    .mm-toggle[aria-expanded="true"] svg { transform: rotate(90deg); }
+    .mm-toggle svg { width: 0.6rem; height: 0.6rem; transition: transform .15s ease; fill: currentColor; }
+    .mm-leaf-spacer { width: 1.4rem; flex: 0 0 auto; }
+    .mm-lines { position: absolute; inset: 0; pointer-events: none; overflow: visible; }
+    .mm-lines path { fill: none; stroke-width: 1.6; }
     .sources-footer { border-top: var(--hairline); padding-top: var(--space-lg); margin-top: var(--space-md); color: var(--on-surface-variant); font-size: 0.85rem; line-height: 1.65; }
 
     /* PDF page-flip viewer (shared mechanic + synthesized page-turn sound) */
@@ -174,15 +199,13 @@
 
     <header class="hero-header">
       <div class="coord-label">
-        <span>אתר תדמית ומרכז תוצרים</span>
-        <span>·</span>
-        <span>מקור: Gemini Notebook (NotebookLM)</span>
+        <span>אתר תדמית וגלריית תוצרים</span>
         <span>·</span>
         <bdi dir="ltr">1030</bdi>
       </div>
       <h1 class="title">הודו של <span class="brass-accent">אל-בירוני</span></h1>
       <p class="deck-lead">
-        איך הצליח חוקר-מלומד מחוֹוארזם, שבוי מדיני בחצרו של הסולטאן הכובש, לחבר בשנת 1030 את המחקר ההשוואתי המקיף והישר ביותר שנכתב בימי הביניים על תרבות הודו — דתה, מדעיה ולוחות השנה שלה? כאן מרוכזים שני פרקי מבוא היסטוריים, וכל תוצרי המולטימדיה שהופקו בסטודיו של NotebookLM על שני כרכי הספר.
+        איך הצליח חוקר-מלומד מחוֹוארזם, שבוי מדיני בחצרו של הסולטאן הכובש, לחבר בשנת 1030 את המחקר ההשוואתי המקיף והישר ביותר שנכתב בימי הביניים על תרבות הודו — דתה, מדעיה ולוחות השנה שלה? כאן מרוכזים שני פרקי מבוא היסטוריים, וגלריית התוצרים על שני כרכי הספר.
       </p>
       <div class="kpi-grid" style="margin-top: var(--space-lg);">
         <div class="kpi-card">
@@ -260,36 +283,41 @@
       </div>
     </section>
 
-    <!-- Studio outputs -->
+    <!-- Products gallery, organized by kind of product rather than by volume -->
     <section class="panel">
       <div class="section-head">
-        <h3 class="section-title">מרכז תוצרי הסטודיו</h3>
-        <span class="section-deck">כל מה שהופק ב-Gemini Notebook עבור כרך א' וכרך ב'</span>
+        <h3 class="section-title">גלריית התוצרים</h3>
+        <span class="section-deck">לפי נושא, לשני הכרכים</span>
       </div>
-      <div class="tab-bar" role="tablist" aria-label="בחירת כרך">
-        <button class="tab-btn" role="tab" aria-selected="true" data-tab="all">הכל</button>
-        <button class="tab-btn" role="tab" aria-selected="false" data-tab="v1">כרך א' <span class="tab-num badge badge-vol1">פרקים 1–48</span></button>
-        <button class="tab-btn" role="tab" aria-selected="false" data-tab="v2">כרך ב' <span class="tab-num badge badge-vol2">פרקים 49–80</span></button>
-      </div>
-
-      <div class="tab-panel active" data-panel="all">
-        <div class="resources-grid" id="grid-all"></div>
-      </div>
-      <div class="tab-panel" data-panel="v1">
-        <div class="resources-grid" id="grid-v1"></div>
-      </div>
-      <div class="tab-panel" data-panel="v2">
-        <div class="resources-grid" id="grid-v2"></div>
+      <div class="tab-bar" role="tablist" aria-label="בחירת קטגוריה">
+        <button class="tab-btn" role="tab" aria-selected="true" data-tab="videos">סרטי הסבר</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="audio">סקירות קוליות</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="reading">קריאה מצוירת</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="infographics">אינפוגרפיקות</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="mindmaps">מפות מושגים</button>
       </div>
 
-      <p class="resources-note">
-        <strong>הערה:</strong> החידונים האינטראקטיביים של שני הכרכים הופקו גם הם בסטודיו, אך הם אינטראקטיביים בלבד ואינם ניתנים להורדה כקובץ — הם נותרים זמינים לצפייה במחברת המקורית. כל שאר הפורמטים — כולל מפות החשיבה, שצולמו ונוספו כאן כתמונות — מאורחים כעת באופן עצמאי, לכל אחד משני הכרכים.
-      </p>
+      <div class="tab-panel active" data-panel="videos"><div class="resources-grid" id="grid-videos"></div></div>
+      <div class="tab-panel" data-panel="audio"><div class="resources-grid" id="grid-audio"></div></div>
+      <div class="tab-panel" data-panel="reading"><div class="resources-grid" id="grid-reading"></div></div>
+      <div class="tab-panel" data-panel="infographics"><div class="resources-grid" id="grid-infographics"></div></div>
+      <div class="tab-panel" data-panel="mindmaps">
+        <div class="mm-pair">
+          <div class="mm-unit">
+            <div class="mm-unit-head"><span class="badge badge-vol1">כרך א'</span><span class="mm-unit-title">מבוא להודו של אל-בירוני</span></div>
+            <div class="mm-wrap" id="mmV1"></div>
+          </div>
+          <div class="mm-unit">
+            <div class="mm-unit-head"><span class="badge badge-vol2">כרך ב'</span><span class="mm-unit-title">הודו של אל-בירוני (פרקים 49–80)</span></div>
+            <div class="mm-wrap" id="mmV2"></div>
+          </div>
+        </div>
+      </div>
     </section>
 
     <footer class="sources-footer">
       <strong>מקורות:</strong>
-      א' סכאו (Edward C. Sachau), <bdi dir="ltr">Alberuni's India</bdi> (תרגום לאנגלית עם הקדמת המתרגם) — המקור שעליו התבססו שני פרקי המבוא; תוצרי המולטימדיה הופקו ב-<bdi dir="ltr">Gemini Notebook</bdi> (NotebookLM) מתוך אותו מקור ומתוך גוף הספר.
+      א' סכאו (Edward C. Sachau), <bdi dir="ltr">Alberuni's India</bdi> (תרגום לאנגלית עם הקדמת המתרגם) — המקור שעליו התבססו שני פרקי המבוא וגלריית התוצרים.
     </footer>
   </div>
 
@@ -313,45 +341,172 @@
 
   <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js" defer></script>
   <script>
-    // ---- Resource data (volume 1 + volume 2) ----
+    // ---- Resource data, grouped by category (not by volume) ----
     const RESOURCES = [
-      { vol: 'v1', icon: '&#127909;', title: 'חוקר סקרן מול יקום אינסופי — כרך א׳', desc: 'וידאו מסביר קצר על אל-בירוני כחוקר אמפיריקן, מחקרו המשווה את תפיסות הזמן, החלל והמדע בין העולם האסלאמי להודו.', kind: 'video', src: 'assets/video-vol1.mp4' },
-      { vol: 'v1', icon: '&#127911;', title: 'כיצד אל-בירוני פיענח את הודו העתיקה — כרך א׳', desc: 'סקירה קולית (פודקאסט) על שיטת המחקר ההשוואתית והבלתי-תלויה של אל-בירוני, וקריאתו הביקורתית בטקסטים הודיים במקור.', kind: 'audio', src: 'assets/deep-dive-vol1.m4a' },
-      { vol: 'v1', icon: '&#128196;', title: 'אל-בירוני בהודו: הקומיקס — כרך א׳', desc: 'קומיקס מצויר המדמיין את מפגשו של אל-בירוני עם חכמי הודו ועם מקורות הסנסקריט, לאורך פרקי הכרך הראשון.', kind: 'pdf', src: 'assets/comic-vol1.pdf' },
-      { vol: 'v1', icon: '&#128196;', title: 'המדריך היוקרתי להודו של המאה ה-11 — כרך א׳', desc: 'מצגת-אינפוגרפיקה המסכמת את יסודות הקוסמולוגיה, החברה והזמן ההודי לפי כרך א׳ (פרקים 1–48).', kind: 'pdf', src: 'assets/slides-vol1.pdf' },
-      { vol: 'v1', icon: '&#128202;', title: 'הודו של אל-בירוני (כרך א׳) — קוסמוס, חברה וזמן', desc: 'אינפוגרפיקה חזותית אחת המרכזת את עיקרי התפיסות ההודיות של קוסמוס, מבנה חברתי ומדידת זמן, כפי שתיאר אל-בירוני.', kind: 'img', src: 'assets/infographic-vol1.png' },
-      { vol: 'v1', icon: '&#129504;', title: 'מפת חשיבה: מבוא להודו של אל-בירוני — כרך א׳', desc: 'מפת חשיבה לפי חמש חטיבות: הקדמות ומתודולוגיה מדעית; דת, פילוסופיה ומטפיזיקה; ספרות, מדעים ומנהגים; גאוגרפיה וקוסמוגרפיה; כרונולוגיה ומחזורי זמן.', kind: 'img', src: 'assets/mindmap-vol1.png' },
-      { vol: 'v2', icon: '&#127909;', title: 'מדריך ההישרדות להודו — כרך ב׳', desc: 'וידאו מסביר על לוח השנה ההודי, האסטרונומיה והמנהגים החברתיים כפי שתועדו בכרך השני. מתארח ביוטיוב.', kind: 'youtube', src: 'k-fgH8PngiM' },
-      { vol: 'v2', icon: '&#127911;', title: 'אל-בירוני בין מדע למיתוס בהודו — כרך ב׳', desc: 'סקירה קולית על המתח שבין תיאור מדעי-אמפירי לבין מיתולוגיה הינדואית, ועל הדרך שבה אל-בירוני ניווט בין השניים.', kind: 'audio', src: 'assets/deep-dive-vol2.mp3' },
-      { vol: 'v2', icon: '&#128196;', title: 'אל-בירוני בהודו: הקומיקס — כרך ב׳', desc: 'המשך הקומיקס המצויר, על פרקי הכרך השני ועל לוח השנה והאסטרולוגיה ההודיים.', kind: 'pdf', src: 'assets/comic-vol2.pdf' },
-      { vol: 'v2', icon: '&#128196;', title: 'המדריך היוקרתי ללוח השנה והחברה ההודית — כרך ב׳', desc: 'מצגת-אינפוגרפיקה המסכמת את לוח השנה ההודי, את ההיבטים החברתיים ואת מערכת הקאסטות לפי כרך ב׳ (פרקים 49–80).', kind: 'pdf', src: 'assets/slides-vol2.pdf' },
-      { vol: 'v2', icon: '&#128202;', title: 'הודו של אל-בירוני (כרך ב׳) — אסטרונומיה, חברה ואסטרולוגיה', desc: 'אינפוגרפיקה המרכזת את עיקרי התפיסות ההודיות באסטרונומיה, אסטרולוגיה ומבנה חברתי, לפי כרך ב׳.', kind: 'img', src: 'assets/infographic-vol2.png' },
-      { vol: 'v2', icon: '&#129504;', title: 'מפת חשיבה: הודו של אל-בירוני — כרך ב׳ (פרקים 49–80)', desc: 'מפת חשיבה לפי ארבע חטיבות: כרונולוגיה, אסטרונומיה ומדידת זמן; חברה, חוק, מנהגים וטקסים; עקרונות האסטרולוגיה ההודית; והערות מתודולוגיות וביקורתיות.', kind: 'img', src: 'assets/mindmap-vol2.png' },
+      // סרטי הסבר
+      { cat: 'videos', vol: 'v1', icon: '&#127909;', title: 'חוקר סקרן מול יקום אינסופי — כרך א׳', desc: 'וידאו מסביר קצר על אל-בירוני כחוקר אמפיריקן, מחקרו המשווה את תפיסות הזמן, החלל והמדע בין העולם האסלאמי להודו.', kind: 'video', src: 'assets/video-vol1.mp4' },
+      { cat: 'videos', vol: 'v2', icon: '&#127909;', title: 'מדריך ההישרדות להודו — כרך ב׳', desc: 'וידאו מסביר על לוח השנה ההודי, האסטרונומיה והמנהגים החברתיים כפי שתועדו בכרך השני.', kind: 'youtube', src: 'k-fgH8PngiM' },
+      // סקירות קוליות
+      { cat: 'audio', vol: 'v1', icon: '&#127911;', title: 'כיצד אל-בירוני פיענח את הודו העתיקה — כרך א׳', desc: 'סקירה קולית על שיטת המחקר ההשוואתית והבלתי-תלויה של אל-בירוני, וקריאתו הביקורתית בטקסטים הודיים במקור.', kind: 'audio', src: 'assets/deep-dive-vol1.m4a' },
+      { cat: 'audio', vol: 'v2', icon: '&#127911;', title: 'אל-בירוני בין מדע למיתוס בהודו — כרך ב׳', desc: 'סקירה קולית על המתח שבין תיאור מדעי-אמפירי לבין מיתולוגיה הינדואית, ועל הדרך שבה אל-בירוני ניווט בין השניים.', kind: 'audio', src: 'assets/deep-dive-vol2.mp3' },
+      // קריאה מצוירת (קומיקס + מצגות, שתיהן בדפדוף)
+      { cat: 'reading', vol: 'v1', icon: '&#128196;', title: 'אל-בירוני בהודו: הקומיקס — כרך א׳', desc: 'קומיקס מצויר המדמיין את מפגשו של אל-בירוני עם חכמי הודו ועם מקורות הסנסקריט, לאורך פרקי הכרך הראשון.', kind: 'pdf', src: 'assets/comic-vol1.pdf' },
+      { cat: 'reading', vol: 'v2', icon: '&#128196;', title: 'אל-בירוני בהודו: הקומיקס — כרך ב׳', desc: 'המשך הקומיקס המצויר, על פרקי הכרך השני ועל לוח השנה והאסטרולוגיה ההודיים.', kind: 'pdf', src: 'assets/comic-vol2.pdf' },
+      { cat: 'reading', vol: 'v1', icon: '&#128214;', title: 'המדריך היוקרתי להודו של המאה ה-11 — כרך א׳', desc: 'מצגת המסכמת את יסודות הקוסמולוגיה, החברה והזמן ההודי לפי כרך א׳ (פרקים 1–48).', kind: 'pdf', src: 'assets/slides-vol1.pdf' },
+      { cat: 'reading', vol: 'v2', icon: '&#128214;', title: 'המדריך היוקרתי ללוח השנה והחברה ההודית — כרך ב׳', desc: 'מצגת המסכמת את לוח השנה ההודי, את ההיבטים החברתיים ואת מערכת הקאסטות לפי כרך ב׳ (פרקים 49–80).', kind: 'pdf', src: 'assets/slides-vol2.pdf' },
+      // אינפוגרפיקות
+      { cat: 'infographics', vol: 'v1', icon: '&#128202;', title: 'הודו של אל-בירוני (כרך א׳) — קוסמוס, חברה וזמן', desc: 'אינפוגרפיקה חזותית אחת המרכזת את עיקרי התפיסות ההודיות של קוסמוס, מבנה חברתי ומדידת זמן, כפי שתיאר אל-בירוני.', kind: 'img', src: 'assets/infographic-vol1.png' },
+      { cat: 'infographics', vol: 'v2', icon: '&#128202;', title: 'הודו של אל-בירוני (כרך ב׳) — אסטרונומיה, חברה ואסטרולוגיה', desc: 'אינפוגרפיקה המרכזת את עיקרי התפיסות ההודיות באסטרונומיה, אסטרולוגיה ומבנה חברתי, לפי כרך ב׳.', kind: 'img', src: 'assets/infographic-vol2.png' },
     ];
 
+    function volBadge(vol) { return vol === 'v1' ? '<span class="badge badge-vol1">כרך א\u2019</span>' : '<span class="badge badge-vol2">כרך ב\u2019</span>'; }
+
     function cardHtml(r) {
+      const badge = volBadge(r.vol);
       if (r.kind === 'video') {
-        return `<div class="resource-card"><span class="r-icon">${r.icon}</span><span class="r-title">${r.title}</span><span class="r-desc">${r.desc}</span><video controls preload="none" src="${r.src}"></video></div>`;
+        return `<div class="resource-card">${badge}<span class="r-icon">${r.icon}</span><span class="r-title">${r.title}</span><span class="r-desc">${r.desc}</span><video controls preload="none" src="${r.src}"></video></div>`;
       }
       if (r.kind === 'youtube') {
-        return `<div class="resource-card"><span class="r-icon">${r.icon}</span><span class="r-title">${r.title}</span><span class="r-desc">${r.desc}</span><div class="r-video-wrap"><iframe src="https://www.youtube.com/embed/${r.src}" title="${r.title}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div></div>`;
+        return `<div class="resource-card">${badge}<span class="r-icon">${r.icon}</span><span class="r-title">${r.title}</span><span class="r-desc">${r.desc}</span><div class="r-video-wrap"><iframe src="https://www.youtube.com/embed/${r.src}" title="${r.title}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div></div>`;
       }
       if (r.kind === 'audio') {
-        return `<div class="resource-card"><span class="r-icon">${r.icon}</span><span class="r-title">${r.title}</span><span class="r-desc">${r.desc}</span><audio controls preload="none" src="${r.src}"></audio></div>`;
+        return `<div class="resource-card">${badge}<span class="r-icon">${r.icon}</span><span class="r-title">${r.title}</span><span class="r-desc">${r.desc}</span><audio controls preload="none" src="${r.src}"></audio></div>`;
       }
       if (r.kind === 'img') {
-        return `<div class="resource-card"><span class="r-icon">${r.icon}</span><span class="r-title">${r.title}</span><span class="r-desc">${r.desc}</span><img class="r-img" src="${r.src}" alt="${r.title}" loading="lazy"></div>`;
+        return `<div class="resource-card">${badge}<span class="r-icon">${r.icon}</span><span class="r-title">${r.title}</span><span class="r-desc">${r.desc}</span><img class="r-img" src="${r.src}" alt="${r.title}" loading="lazy"></div>`;
       }
       // pdf flip card
       return `<div class="resource-card pdf-flip-card" onclick="openPdfViewer('${r.src}','${r.title.replace(/'/g, "\\'")}')" role="button" tabindex="0" onkeydown="if(event.key==='Enter')openPdfViewer('${r.src}','${r.title.replace(/'/g, "\\'")}')">
-        <span class="r-icon">${r.icon}</span><span class="r-title">${r.title}</span><span class="r-desc">${r.desc}</span>
+        ${badge}<span class="r-icon">${r.icon}</span><span class="r-title">${r.title}</span><span class="r-desc">${r.desc}</span>
         <span class="r-actions"><span class="r-go">דפדוף בעמודים &#8592;</span><a href="${r.src}" target="_blank" rel="noopener" onclick="event.stopPropagation()">הורדה</a></span>
       </div>`;
     }
 
-    document.getElementById('grid-all').innerHTML = RESOURCES.map(cardHtml).join('');
-    document.getElementById('grid-v1').innerHTML = RESOURCES.filter(r => r.vol === 'v1').map(cardHtml).join('');
-    document.getElementById('grid-v2').innerHTML = RESOURCES.filter(r => r.vol === 'v2').map(cardHtml).join('');
+    ['videos', 'audio', 'reading', 'infographics'].forEach(cat => {
+      document.getElementById('grid-' + cat).innerHTML = RESOURCES.filter(r => r.cat === cat).map(cardHtml).join('');
+    });
+
+    // ---- Mind maps: interactive, collapsible, flowing right-to-left ----
+    const MINDMAPS = {
+      v1: {
+        title: 'מבוא להודו של אל-בירוני — כרך א׳',
+        children: [
+          { title: 'הקדמות ומתודולוגיה מדעית', children: [
+            { title: 'הצהרת השיטה: עדות ישירה וטקסט מקור על פני שמועה' },
+            { title: 'הקשיים שמנה אל-בירוני עצמו בחקר הודו — שפה, דת, מרחק' },
+          ]},
+          { title: 'דת, פילוסופיה ומטפיזיקה', children: [
+            { title: 'תפיסת האל האחד מול ריבוי האלים בפולחן העממי' },
+            { title: 'הנפש, הגלגול והשחרור (מוקשה)' },
+          ]},
+          { title: 'ספרות, מדעים ומנהגים', children: [
+            { title: 'הספרות הסנסקריטית והמקורות שאל-בירוני תרגם וסקר' },
+            { title: 'מדעים מדויקים: חשבון, הנדסה ורפואה הודיים' },
+          ]},
+          { title: 'גאוגרפיה וקוסמוגרפיה', children: [
+            { title: 'תיאור תת-היבשת, הנהרות וגבולות הודו' },
+            { title: 'מבנה היקום לפי הקוסמולוגיה ההודית' },
+          ]},
+          { title: 'כרונולוגיה ומחזורי זמן', children: [
+            { title: 'יחידות הזמן ההודיות ויחסן ללוחות שנה אחרים' },
+            { title: 'מחזורי העולם (יוגות) בזמן קוסמי עצום' },
+          ]},
+        ],
+      },
+      v2: {
+        title: 'הודו של אל-בירוני — כרך ב׳ (פרקים 49–80)',
+        children: [
+          { title: 'כרונולוגיה, אסטרונומיה ומדידת זמן (49–62)', children: [
+            { title: 'לוח השנה ההודי: חודשים, עיבורים וחגים' },
+            { title: 'תצפיות ושיטות חישוב אסטרונומיות' },
+          ]},
+          { title: 'חברה, חוק, מנהגים וטקסים (63–79)', children: [
+            { title: 'מערכת הקאסטות וחוקי הטהרה' },
+            { title: 'טקסי חיים: נישואין, ירושה ואבלות' },
+          ]},
+          { title: 'עקרונות האסטרולוגיה ההודית (80)', children: [
+            { title: 'יסודות המזלות והכוכבים בגרסה ההודית' },
+          ]},
+          { title: 'הערות מתודולוגיות וביקורתיות', children: [
+            { title: 'היכן אל-בירוני מסתייג ממקורותיו, ומדוע' },
+          ]},
+        ],
+      },
+    };
+
+    function mmChevron(){
+      return '<svg viewBox="0 0 10 10"><path d="M8 1 L2 5 L8 9 Z"/></svg>';
+    }
+
+    // Renders one tree as nested RTL columns (root rightmost, since the
+    // wrapper's direction is rtl — each child column sits visually to the
+    // left of its parent, i.e. "flowing" leftward as you go deeper).
+    function renderMindmap(container, data) {
+      container.innerHTML = '';
+      const tree = document.createElement('div');
+      tree.className = 'mm-tree';
+      tree.appendChild(buildColumn([data], 0));
+      container.appendChild(tree);
+
+      function buildColumn(nodes, depth) {
+        const col = document.createElement('div');
+        col.className = 'mm-col';
+        nodes.forEach(node => {
+          const row = document.createElement('div');
+          row.className = 'mm-node-wrap';
+
+          const hasKids = Array.isArray(node.children) && node.children.length;
+          let toggle = null;
+          if (hasKids) {
+            toggle = document.createElement('button');
+            toggle.className = 'mm-toggle';
+            toggle.type = 'button';
+            toggle.setAttribute('aria-expanded', depth < 1 ? 'true' : 'false');
+            toggle.innerHTML = mmChevron();
+          } else {
+            const spacer = document.createElement('span');
+            spacer.className = 'mm-leaf-spacer';
+            row.appendChild(spacer);
+          }
+
+          const label = document.createElement('div');
+          label.className = 'mm-node';
+          label.dataset.depth = depth;
+          label.textContent = node.title;
+
+          if (toggle) row.appendChild(toggle);
+          row.appendChild(label);
+          col.appendChild(row);
+
+          if (hasKids) {
+            let childCol = null;
+            const open = depth < 1;
+            if (open) { childCol = buildColumn(node.children, depth + 1); tree.appendChild(childCol); }
+            toggle.addEventListener('click', () => {
+              const expanded = toggle.getAttribute('aria-expanded') === 'true';
+              if (expanded) {
+                if (childCol) { childCol.remove(); childCol = null; }
+                toggle.setAttribute('aria-expanded', 'false');
+              } else {
+                childCol = buildColumn(node.children, depth + 1);
+                // insert right after this node's own column in DOM order
+                let after = col;
+                while (after.nextSibling && tree.contains(after.nextSibling) && after.nextSibling.dataset && +after.nextSibling.dataset.parentDepth > depth) {
+                  after = after.nextSibling;
+                }
+                tree.insertBefore(childCol, after.nextSibling);
+                toggle.setAttribute('aria-expanded', 'true');
+              }
+            });
+          }
+        });
+        col.dataset.parentDepth = depth;
+        return col;
+      }
+    }
+
+    renderMindmap(document.getElementById('mmV1'), MINDMAPS.v1);
+    renderMindmap(document.getElementById('mmV2'), MINDMAPS.v2);
 
     document.querySelectorAll('.tab-btn').forEach(btn => {
       btn.addEventListener('click', () => {
