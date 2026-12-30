@@ -1,0 +1,32 @@
+<svg width="256" height="256" viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#17243c"/>
+      <stop offset="100%" stop-color="#0a101d"/>
+    </radialGradient>
+  </defs>
+  <circle cx="128" cy="128" r="128" fill="url(#bg)"/>
+
+  <!-- the box -->
+  <g stroke="#dfaa5b" stroke-width="5" fill="none" opacity="0.9">
+    <path d="M58 120 L128 92 L198 120 L128 148 Z"/>
+    <path d="M58 120 L58 176 L128 204 L128 148"/>
+    <path d="M198 120 L198 176 L128 204"/>
+  </g>
+  <path d="M58 120 L128 148 L198 120" stroke="#dfaa5b" stroke-width="2" opacity="0.5" fill="none" stroke-dasharray="4 5"/>
+
+  <!-- orbit ring, echoing the quantum guide's own brand mark -->
+  <ellipse cx="128" cy="100" rx="56" ry="20" fill="none" stroke="#7cc4e8" stroke-width="3" opacity="0.85"/>
+  <circle cx="177" cy="92" r="5" fill="#7cc4e8"/>
+
+  <!-- the cat, half in the box: one eye open (alive), one closed (not) -->
+  <g>
+    <path d="M100 152 q28 -34 56 0 l0 26 q-28 20 -56 0 Z" fill="#f2ece1"/>
+    <path d="M104 128 l10 18 l-16 4 Z" fill="#f2ece1"/>
+    <path d="M152 128 l-10 18 l16 4 Z" fill="#f2ece1"/>
+    <circle cx="117" cy="150" r="4.5" fill="#0a101d"/>
+    <path d="M136 150 h9" stroke="#0a101d" stroke-width="3" stroke-linecap="round"/>
+    <path d="M122 162 q6 4 12 0" stroke="#0a101d" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <path d="M108 160 h-10 M108 164 h-11 M146 160 h10 M146 164 h11" stroke="#0a101d" stroke-width="1.6" stroke-linecap="round"/>
+  </g>
+</svg>

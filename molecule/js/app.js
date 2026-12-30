@@ -124,9 +124,11 @@ function buildNodeObject(node){
   const mesh = new THREE.Mesh(geo, mat);
   group.add(mesh);
 
-  // label, floating just above — always drawn on top so it never disappears behind glows
+  // label, floating clear above the glow (and any logo badge) — always drawn
+  // on top so it never disappears behind them, but far enough up that it
+  // never overlaps the star or its logo even at long camera distances
   const label = labelSprite(node.title, node.group === 'sun' ? '#ffe9bf' : '#eef1ff');
-  label.position.set(0, radius * 2.1 + 6, 0);
+  label.position.set(0, radius * 3.4 + 10, 0);
   group.add(label);
 
   // exposed for molecule/js/logos.js (per-site logo badges), which lives outside

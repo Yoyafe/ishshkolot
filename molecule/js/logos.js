@@ -47,6 +47,7 @@
     'east-side': './assets/logos/east-side.png',
     kitatanach: './assets/logos/kitatanach.png',
     drawing: './assets/logos/drawing.svg',
+    quantum: './assets/logos/quantum.svg',
   };
 
   function logoGroupFor(group){
