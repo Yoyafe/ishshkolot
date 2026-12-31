@@ -51,7 +51,40 @@ main{max-width:1180px}
 .progress{height:5px;background:#e2d2ae;border-radius:3px;margin-top:12px;overflow:hidden}
 .progress i{display:block;height:100%;background:#5C8E3A;width:0;transition:width .3s}
 @media(max-width:700px){.page{padding:18px 16px;min-height:calc(100vh - 205px);max-height:calc(100vh - 205px)}.controls button{min-width:84px;padding:8px 12px}.title-page h1{font-size:32px}}
-</style></head><body dir="rtl"><a class="back-to-library" href="../../" aria-label="חזרה לספרייה"><img src="../../../logo.png" alt="">חזרה לספרייה</a>
+
+/* library reader interface, same as other books */
+body{background:#1c140a;padding-top:0}
+.back-to-library{display:none}
+.reader-bar{position:sticky;top:0;z-index:100;display:flex;align-items:center;gap:6px;padding:10px 12px;background:linear-gradient(180deg,#3a2a18,#2b1f12);color:#f3e7cf;box-shadow:0 4px 14px rgba(0,0,0,.5);flex-wrap:nowrap;min-width:0;font-family:Rubik,sans-serif}
+.reader-bar h3{flex:1 1 auto;min-width:0;font-size:16px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0;text-align:right}
+.reader-bar h3 small{display:block;font-size:12px;font-weight:400;color:#d9c69a}
+.reader-close,.reader-mute,.reader-font,.reader-toc{background:linear-gradient(180deg,#f3e9cf,#e3c57c);border:1px solid #a97f33;color:#3d2c10;border-radius:999px;width:44px;height:44px;min-height:44px;font-size:16px;cursor:pointer;line-height:1;font-family:inherit;flex:0 0 auto;box-shadow:0 2px 6px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.6);display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.reader-close:hover,.reader-mute:hover,.reader-font:hover,.reader-toc:hover{background:linear-gradient(180deg,#f8f0dc,#eecf8e)}
+.reader-font{font-size:13px;font-weight:700}
+.reader-toc{width:auto;padding:0 14px;font-size:13px;font-weight:600}
+.reader-bar .btn{padding:8px 16px;font-size:14px;flex:0 0 auto;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center;border-radius:999px;background:linear-gradient(180deg,#f3e9cf,#e3c57c);border:1px solid #a97f33;color:#3d2c10;font-weight:700;text-decoration:none}
+main{max-width:1040px;padding:18px;position:relative}
+.book{background:#f8f0dc;border-radius:10px;padding:18px;box-shadow:inset 0 0 0 2px #d9b96a,inset 0 0 0 10px #f8f0dc,inset 0 0 0 12px #d9b96a,0 30px 70px -18px rgba(0,0,0,.75)}
+.page{background:transparent;border:0;box-shadow:none;border-radius:3px;min-height:calc(100vh - 190px);max-height:calc(100vh - 190px);padding:14px 44px}
+.reader-nav{position:absolute;top:0;bottom:0;width:64px;display:flex;align-items:center;background:none;border:0;cursor:pointer;color:rgba(43,28,12,.35);font-size:34px;z-index:3;direction:ltr;min-height:44px}
+.reader-nav:hover{color:rgba(43,28,12,.65)}
+.reader-nav.prev{right:0;justify-content:flex-end;padding-right:8px}
+.reader-nav.next{left:0;justify-content:flex-start;padding-left:8px}
+.reader-nav:disabled{opacity:.15;cursor:default}
+.progress{margin-top:14px;background:rgba(243,231,207,.25)}
+@media(max-width:700px){.page{padding:10px 34px;min-height:calc(100vh - 180px);max-height:calc(100vh - 180px)}.reader-bar h3{font-size:14px}.reader-bar .btn{padding:8px 10px}}
+@media print{.para{grid-template-columns:195px minmax(0,1fr);direction:ltr}.text{grid-column:2}.note-wrap{grid-column:1}.reader-bar,.reader-nav,.progress,.back-to-library{display:none!important}body{background:#fff}main{max-width:none;padding:0}.book{box-shadow:none;padding:0}.page{display:block!important;min-height:0;max-height:none;overflow:visible;page-break-after:always;padding:10mm}}
+</style></head><body dir="rtl"><div class="reader-bar" dir="rtl">
+<a class="reader-close" href="../../" aria-label="חזרה למדף" title="חזרה למדף">✕</a>
+<button type="button" class="reader-toc" id="tocbtn" aria-label="תוכן העניינים" title="תוכן העניינים">☰ תוכן</button>
+<h3>אגרת הרמב״ן לרבני צרפת<small><span id="counter"></span> · <span id="chap"></span></small></h3>
+<button type="button" class="reader-font" id="fontdn" aria-label="הקטנת אותיות" title="הקטנת אותיות">א-</button>
+<button type="button" class="reader-font" id="fontup" aria-label="הגדלת אותיות" title="הגדלת אותיות">א+</button>
+<button type="button" class="reader-mute" id="mute" aria-label="השתקת צליל דפדוף" title="השתקת צליל דפדוף">🔊</button>
+<a class="btn" href="Ramban_Letter_to_Rabbis_of_France.epub" download>EPUB</a>
+<a class="btn" href="book.pdf" download>PDF</a>
+</div>
+<a class="back-to-library" href="../../" aria-label="חזרה לספרייה"><img src="../../../logo.png" alt="">חזרה לספרייה</a>
 <main dir="rtl"><div class="book" id="book"><section class="page" data-chap="שער" dir="rtl"><div class="title-page"><div class="tp-orn">❧</div><h1>אגרת הרמב״ן לרבני צרפת</h1><div class="tp-sub">״טרם אענה אני שוגג״</div><div class="tp-meta">רבי משה בן נחמן · גירונה, תתקצ״ב לערך</div><div class="tp-note">עימוד חרוזים, ניקוד מלא ותקצירי שוליים בכתב יד</div></div></section><section class="page" data-chap="תוכן העניינים" dir="rtl"><h2 dir="rtl">תוכן העניינים</h2><ol class="toc"><li><button type="button" class="toc-btn" data-goto="2">הקדמה ורקע היסטורי<span class="toc-page">עמוד 3</span></button></li><li><button type="button" class="toc-btn" data-goto="3">א. פתיחה: ענווה ויראת כבוד מול חכמי צרפת<span class="toc-page">עמוד 4</span></button></li><li><button type="button" class="toc-btn" data-goto="10">ב. הגנה על כבודו ומפעלו של הרמב״ם<span class="toc-page">עמוד 11</span></button></li><li><button type="button" class="toc-btn" data-goto="22">ג. מצב הקהילות וביקורת על הכללת החרם<span class="toc-page">עמוד 23</span></button></li><li><button type="button" class="toc-btn" data-goto="27">ד. יישוב ההשגות על ״ספר המדע״<span class="toc-page">עמוד 28</span></button></li><li><button type="button" class="toc-btn" data-goto="41">ה. קריאה לשלום, פשרה ותשובת רב האי גאון<span class="toc-page">עמוד 42</span></button></li></ol></section><section class="page" data-chap="הקדמה ורקע היסטורי" dir="rtl"><h2 dir="rtl">הקדמה ורקע היסטורי</h2><p class="intro-sub">רדיפת הקתרים, האינקוויזיציה ופולמוס כתבי הרמב״ם</p><div class="intro-text" dir="rtl">
 <p>בראשית המאה ה-13 ניצבו הקהילות היהודיות בדרום צרפת (לנגדוק ופרובאנס) בעיצומו של שינוי היסטורי עמוק. מסע הצלב האלביגנזי (1209–1229) נגד הקתרים והקמת האינקוויזיציה האפיפיורית (סביב 1231) בידי הנזירים הדומיניקנים הביאו אל האזור אווירה של חשדנות דתית, צנזורה ושריפת ספרים.</p>
 <p>בתוך מציאות זו פרץ הפולמוס השני והחריף ביותר על כתבי הרמב״ם – <em>ספר המדע</em> ו<em>מורה נבוכים</em>. כאשר מתנגדי הרמב״ם במונפלייה ראו שהחרמות הפנימיים אינם מכריעים את המחלוקת, נעשה צעד טראגי של פנייה אל האינקוויזיציה הנוצרית, שהובילה לשריפת כתבי הרמב״ם בפומבי בשנת 1232 (לערך).</p>
@@ -865,12 +898,7 @@ main{max-width:1180px}
 הָעוֹמְדִים עַל אֲדוֹן כָּל הָאָרֶץ,‏<br>
 רָאוּי לָכֶם לְהַזְהִיר.‏</div></div></section></div>
 <div class="progress"><i id="bar"></i></div>
-<nav class="controls" dir="rtl" aria-label="דפדוף">
-<button type="button" id="prev">▶ הקודם</button>
-<div class="counter"><span id="counter"></span><span class="chap" id="chap"></span></div>
-<button type="button" id="mute" class="mute">השתק צליל</button>
-<button type="button" id="next">הבא ◀</button>
-</nav></main>
+<button type="button" class="reader-nav prev" id="prev" aria-label="הדף הקודם">‹</button><button type="button" class="reader-nav next" id="next" aria-label="הדף הבא">›</button></main>
 <script>
 (function(){
 var pages=[].slice.call(document.querySelectorAll('.page'));
@@ -878,18 +906,13 @@ var cur=0,muted=false,actx=null;
 var counter=document.getElementById('counter'),chapEl=document.getElementById('chap'),
 prev=document.getElementById('prev'),next=document.getElementById('next'),
 mute=document.getElementById('mute'),bar=document.getElementById('bar');
+var flipAudio=null;
 function sound(){
  if(muted)return;
  try{
-  actx=actx||new (window.AudioContext||window.webkitAudioContext)();
-  var t=actx.currentTime,dur=.28,buf=actx.createBuffer(1,actx.sampleRate*dur,actx.sampleRate),
-  d=buf.getChannelData(0);
-  for(var i=0;i<d.length;i++){d[i]=(Math.random()*2-1)*Math.sin(Math.PI*i/d.length);}
-  var src=actx.createBufferSource();src.buffer=buf;
-  var f=actx.createBiquadFilter();f.type='bandpass';f.Q.value=.8;
-  f.frequency.setValueAtTime(500,t);f.frequency.exponentialRampToValueAtTime(2400,t+dur);
-  var g=actx.createGain();g.gain.setValueAtTime(.16,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);
-  src.connect(f);f.connect(g);g.connect(actx.destination);src.start();
+  flipAudio=flipAudio||new Audio('../../assets/sfx/page-turn.mp3');
+  flipAudio.currentTime=0;
+  var pr=flipAudio.play(); if(pr&&pr.catch)pr.catch(function(){});
  }catch(e){}
 }
 function show(n,quiet){
@@ -905,7 +928,7 @@ function show(n,quiet){
 }
 next.addEventListener('click',function(){show(cur+1);});
 prev.addEventListener('click',function(){show(cur-1);});
-mute.addEventListener('click',function(){muted=!muted;mute.textContent=muted?'הפעל צליל':'השתק צליל';});
+mute.addEventListener('click',function(){muted=!muted;mute.textContent=muted?'🔇':'🔊';});
 document.querySelectorAll('.toc-btn').forEach(function(b){
  b.addEventListener('click',function(){show(parseInt(b.getAttribute('data-goto'),10));});});
 document.addEventListener('keydown',function(e){
@@ -916,6 +939,11 @@ document.addEventListener('touchstart',function(e){tx=e.touches[0].clientX;},{pa
 document.addEventListener('touchend',function(e){
  if(tx===null)return;var dx=e.changedTouches[0].clientX-tx;tx=null;
  if(dx>60)show(cur+1);else if(dx<-60)show(cur-1);},{passive:true});
+document.getElementById('tocbtn').addEventListener('click',function(){show(1);});
+var fscale=1;
+function setFont(d){fscale=Math.max(.8,Math.min(1.4,fscale+d));document.querySelectorAll('.text').forEach(function(t){t.style.fontSize=(18.5*fscale)+'px';});}
+document.getElementById('fontup').addEventListener('click',function(){setFont(.1);});
+document.getElementById('fontdn').addEventListener('click',function(){setFont(-.1);});
 var m=location.hash.match(/p=(\d+)/);
 show(m?parseInt(m[1],10)-1:0,true);
 })();
