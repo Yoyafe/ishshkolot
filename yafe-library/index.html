@@ -226,6 +226,7 @@ function select(id){
    '<div class="closed-wrap fade"><div class="closed"><button class="vol" onclick="openReader(\''+id+'\')" aria-label="פתיחת הספר '+b.title+' לקריאה מקוונת"><img class="cover" src="'+b.cover+'" alt="כריכת הספר '+b.title+'"><div class="pages"></div><div class="spineedge"></div></button></div>'
   +'<p class="opencap">לחץ על הכריכה לפתיחת הספר</p>'
   +'<div class="stageActions"><a class="btn ghost small" href="'+b.epub+'" target="_blank" rel="noopener">הורדת EPUB</a>'
+    +(b.pdf?'<a class="btn ghost small" href="'+b.pdf+'" target="_blank" rel="noopener">הורדת PDF</a>':'')
   +'<button class="btn ghost small" onclick="putBack()">חזרה למדף</button></div></div>';
   requestAnimationFrame(()=>{
     document.querySelector('.table').scrollIntoView({behavior:'smooth',block:'start'});
