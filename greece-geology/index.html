@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>הדרמה הטקטונית של יוון</title>
+<meta name="description" content="אתר לימודי בעברית על גיאולוגיית יוון: הקשת ההלנית, מפרץ קורינתוס, סנטוריני, מטאורה, דלפי ורעידות אדמה היסטוריות.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:'Rubik',sans-serif;background:#f7f1e3;color:#22303a;line-height:1.65;overflow-x:hidden;text-align:right}
+a{color:#0f6b6e}
+.hero{background:linear-gradient(160deg,#0b4f52,#14707a 55%,#c99a2c);color:#fff;padding:44px 18px 36px;text-align:right}
+.hero-inner{max-width:1080px;margin:auto;text-align:right}
+.hero h1{font-size:clamp(2rem,6vw,3.6rem);line-height:1.15;margin:0 0 12px;font-weight:900;text-align:right}
+.hero p{max-width:820px;margin:0;font-size:clamp(1.05rem,2.5vw,1.3rem);text-align:right}
+.badge{display:inline-block;background:#fff;color:#0b4f52;border-radius:999px;padding:6px 16px;font-weight:800;margin-bottom:16px}
+.tabsbar{position:sticky;top:0;z-index:20;background:rgba(247,241,227,.97);border-bottom:3px solid #c99a2c}
+.tabs{max-width:1080px;margin:auto;display:flex;gap:8px;flex-wrap:wrap;padding:10px 14px;text-align:right}
+.tab{min-height:44px;padding:8px 16px;border:2px solid #0f6b6e;border-radius:999px;font-family:'Rubik',sans-serif;font-weight:700;font-size:1rem;background:#fffdf7;color:#0b4f52;cursor:pointer;text-align:right}
+.tab[aria-selected="true"]{background:#0b4f52;color:#fff}
+.tab:hover,.tab:focus-visible{outline:3px solid #c99a2c;outline-offset:2px}
+main{max-width:1080px;margin:auto;padding:22px 16px 56px;text-align:right}
+.panel{display:none;background:#fffdf7;border:1px solid #e3d5b8;border-radius:22px;padding:28px;box-shadow:0 8px 28px rgba(60,45,10,.08);text-align:right}
+.panel.active{display:block}
+.panel h2{font-size:clamp(1.55rem,4vw,2.3rem);color:#0b4f52;margin:0 0 6px;line-height:1.25;text-align:right}
+.panel h3{color:#0b4f52;text-align:right}
+.kicker{color:#9a6b12;font-weight:800;text-align:right}
+.lead{font-size:1.12rem;text-align:right}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:20px 0}
+.fact{background:#eef7f4;border-top:6px solid #14707a;border-radius:16px;padding:16px;text-align:right}
+.fact strong{display:block;font-size:1.55rem;color:#0b4f52;line-height:1.25;text-align:right}
+.analogy{background:#fff3d6;border-right:6px solid #c99a2c;border-radius:14px;padding:16px 18px;margin:18px 0;text-align:right}
+.uncertain{background:#f3eafd;border-right:6px solid #6d4fa1;border-radius:14px;padding:14px 18px;text-align:right}
+.timeline{list-style:none;margin:22px 0;padding:0 22px 0 0;border-right:4px solid #14707a;text-align:right}
+.timeline li{position:relative;padding:0 18px 22px 0;text-align:right}
+.timeline li::before{content:"";position:absolute;right:-34px;top:8px;width:18px;height:18px;border-radius:50%;background:#c99a2c;border:3px solid #fffdf7;box-shadow:0 0 0 2px #14707a}
+.timeline b{color:#0b4f52;font-size:1.15rem}
+.qa-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:18px 0}
+.qa{background:#fff;border:1px solid #e3d5b8;border-right:6px solid #0f6b6e;border-radius:16px;padding:6px 18px;text-align:right}
+.qa summary{min-height:44px;display:flex;align-items:center;font-weight:800;color:#0b4f52;cursor:pointer;padding:10px 0;text-align:right}
+.qa p{margin:0 0 14px;text-align:right}
+.topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:18px 0}
+.topic{background:#eef7f4;border-radius:16px;padding:18px;text-align:right}
+.topic h3{margin:0 0 8px}
+.topic ul{margin:0;padding:0 20px 0 0;text-align:right}
+.topic li{margin:6px 0;text-align:right}
+a.action{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border-radius:999px;background:#0f6b6e;color:#fff;font-weight:800;text-decoration:none}
+footer{max-width:1080px;margin:auto;padding:0 16px 40px;color:#40525c;text-align:right}
+@media (max-width:700px){
+  .panel{padding:20px 16px;border-radius:18px}
+  .facts{grid-template-columns:1fr}
+  .tabs{gap:6px;padding:8px}
+  .tab{padding:8px 12px;font-size:.95rem}
+  .hero{padding:36px 16px 28px}
+  main{padding:14px 10px 40px}
+}
+*{direction:rtl!important}
+p,div,li,h1,h2,h3,summary,span,strong,b{unicode-bidi:isolate;text-align:right}
+
+.tabradio{position:absolute;opacity:0;pointer-events:none}
+.tab{display:inline-flex;align-items:center;min-height:44px}
+.panel{display:none!important}
+#r-ch1:checked ~ main #ch1{display:block!important}
+#r-ch1:checked ~ .tabs label[for="r-ch1"]{background:#0f6b6e;color:#fff}
+#r-ch2:checked ~ main #ch2{display:block!important}
+#r-ch2:checked ~ .tabs label[for="r-ch2"]{background:#0f6b6e;color:#fff}
+#r-ch3:checked ~ main #ch3{display:block!important}
+#r-ch3:checked ~ .tabs label[for="r-ch3"]{background:#0f6b6e;color:#fff}
+#r-ch4:checked ~ main #ch4{display:block!important}
+#r-ch4:checked ~ .tabs label[for="r-ch4"]{background:#0f6b6e;color:#fff}
+#r-ch5:checked ~ main #ch5{display:block!important}
+#r-ch5:checked ~ .tabs label[for="r-ch5"]{background:#0f6b6e;color:#fff}
+#r-cards:checked ~ main #cards{display:block!important}
+#r-cards:checked ~ .tabs label[for="r-cards"]{background:#0f6b6e;color:#fff}
+#r-materials:checked ~ main #materials{display:block!important}
+#r-materials:checked ~ .tabs label[for="r-materials"]{background:#0f6b6e;color:#fff}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZR785708GC"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-ZR785708GC');</script>
+</head>
+<body>
+<section class="hero">
+  <div class="hero-inner">
+    <span class="badge">גיאולוגיה חיה מתחת לרגליים</span>
+    <h1>הדרמה הטקטונית של יוון</h1>
+    <p>יוון יושבת על תפר פעיל בין לוחות: לוח אחד צולל, קרום נמתח ונבקע, הרי געש נבנים ואיים עולים מן הים. חמישה פרקים קצרים, עם מספרים ואנלוגיות.</p>
+  </div>
+</section>
+
+
+
+<input type="radio" name="tabs" id="r-ch1" class="tabradio" checked><input type="radio" name="tabs" id="r-ch2" class="tabradio"><input type="radio" name="tabs" id="r-ch3" class="tabradio"><input type="radio" name="tabs" id="r-ch4" class="tabradio"><input type="radio" name="tabs" id="r-ch5" class="tabradio"><input type="radio" name="tabs" id="r-cards" class="tabradio"><input type="radio" name="tabs" id="r-materials" class="tabradio"><nav class="tabs"><label class="tab" for="r-ch1">1 הקשת ההלנית</label><label class="tab" for="r-ch2">2 קורינתוס</label><label class="tab" for="r-ch3">3 סנטוריני</label><label class="tab" for="r-ch4">4 מטאורה ודלפי</label><label class="tab" for="r-ch5">5 רעידות</label><label class="tab" for="r-cards">שאלות ותשובות</label><label class="tab" for="r-materials">חומרים נוספים</label></nav><main>
+<section class="panel active" id="ch1" role="tabpanel" aria-labelledby="tab-ch1">
+  <div class="kicker">פרק 1</div>
+  <h2>התנגשות הלוחות והקשת ההלנית</h2>
+  <p class="lead">הקשת ההלנית נמשכת מן האיים היוניים במערב, דרך דרום הפלופונס וכרתים, ועד רודוס במזרח. לאורכה הלוח האפריקאי צולל מתחת ללוח הים האגאי. הצלילה אינה עומדת במקום: קו הצלילה נסוג דרומה בתהליך הנקרא נסיגת לוח, slab rollback, והנסיגה מותחת את הקרום שמאחוריו ויוצרת בקעים, איים ורעידות.</p>
+  <div class="facts">
+    <div class="fact"><strong>35–40 מ״מ בשנה</strong>תנועת לוח הים האגאי דרום־מערבה ביחס לאירואסיה, בקירוב.</div>
+    <div class="fact"><strong>מעל 5,000 מטר</strong>עומק מקומי בשקע ההלני, התעלה הימית שלפני קו הצלילה.</div>
+    <div class="fact"><strong>עד כ־600 ק״מ</strong>נסיגת קו הצלילה דרומה מאז כ־35 מיליון שנה, לפי שחזורים גיאולוגיים.</div>
+  </div>
+  <div class="analogy"><b>אנלוגיה לתלמידים:</b> דמיינו שטיח כבד הנדחף אל מתחת לשולחן, בעוד קצה השולחן עצמו זז לאחור. השטיח צולל, והמשטח שמעליו נמתח, נסדק ומתקמט.</div>
+  <p class="uncertain"><b>עובדה לא ודאית:</b> מרחק הנסיגה וקצבה המדויקים משתנים בין מודלים, ולכן המספר 600 ק״מ הוא הערכת שחזור, לא מדידה ישירה.</p>
+</section>
+
+<section class="panel" id="ch2" role="tabpanel" aria-labelledby="tab-ch2">
+  <div class="kicker">פרק 2</div>
+  <h2>פלופונס ומפרץ קורינתוס כבקע פעיל</h2>
+  <p class="lead">מפרץ קורינתוס הוא בקע ימי צעיר ופעיל בין הפלופונס ליוון היבשתית. הקרום נמתח, גושים שוקעים לאורך העתקים, והחוף הדרומי מתרומם במקומות. תעלת קורינתוס, שנחצבה בידי אדם, חוצה את המצר הצר בקצה המזרחי של הבקע.</p>
+  <div class="facts">
+    <div class="fact"><strong>10–15 מ״מ בשנה</strong>קצב פתיחת מפרץ קורינתוס, מן הגבוהים בעולם לבקע יבשתי־ימי.</div>
+    <div class="fact"><strong>כ־5 מיליון שנה</strong>תחילת הביקוע באזור, בשלבים שהלכו והתמקדו במפרץ הנוכחי.</div>
+    <div class="fact"><strong>6.4 ק״מ</strong>אורך תעלת קורינתוס, שנפתחה לשיט בשנת 1893.</div>
+  </div>
+  <div class="analogy"><b>אנלוגיה לתלמידים:</b> כמו כיכר לחם הנקרעת לאט לשניים: הקרום העליון נסדק, האמצע שוקע, וקצב הקריעה נמדד במילימטרים בשנה, בערך קצב גידול ציפורן.</div>
+  <p class="uncertain"><b>עובדה לא ודאית:</b> קצב הפתיחה אינו אחיד: במערב המפרץ הוא מהיר יותר מאשר במזרחו, ולכן טווח המספרים חשוב מן המספר הבודד.</p>
+</section>
+
+<section class="panel" id="ch3" role="tabpanel" aria-labelledby="tab-ch3">
+  <div class="kicker">פרק 3</div>
+  <h2>איי הים האגאי וסנטוריני</h2>
+  <p class="lead">מאחורי קו הצלילה נוצרה קשת וולקנית דרום־אגאית, ובה סנטוריני, מילוס וניסירוס. בסנטוריני התפרצות מינואית עצומה רוקנה חלק מתא המגמה, גג ההר קרס, ונוצרה קלדרה שהים מילא. האי הנוכחי הוא שפת המכתש, לא ההר המקורי.</p>
+  <div class="facts">
+    <div class="fact"><strong>כ־12 על 7 ק״מ</strong>ממדי הקלדרה של סנטוריני, מן הגדולות בעולם ביחס לגודל האי.</div>
+    <div class="fact"><strong>לפני כ־3,600 שנה</strong>ההתפרצות המינואית, בערך במאה ה־17 או ה־16 לפני הספירה.</div>
+    <div class="fact"><strong>מאות מטרים</strong>גובה המצוקים הפנימיים של הקלדרה מעל פני הים במקומות הגבוהים.</div>
+  </div>
+  <div class="analogy"><b>אנלוגיה לתלמידים:</b> כמו סיר לחץ שמכסהו קרס פנימה אחרי שהתוכן התרוקן: נשארה קערה ענקית, והים נכנס ומילא אותה.</div>
+  <p class="uncertain"><b>עובדה לא ודאית:</b> תאריך ההתפרצות המינואית שנוי במחלוקת בין תיארוך פחמן־14 לבין הכרונולוגיה הארכיאולוגית, ולכן נכתב כאן טווח ולא שנה מדויקת.</p>
+</section>
+
+<section class="panel" id="ch4" role="tabpanel" aria-labelledby="tab-ch4">
+  <div class="kicker">פרק 4</div>
+  <h2>מטאורה, דלפי וההרים</h2>
+  <p class="lead">הרי יוון הם תוצאה של דחיסה, קימוט והרמה, ואחריהם בליה ארוכה. במטאורה, סלעי קונגלומרט קשים נשחקו לעמודי אבן תלולים. בדלפי, האתר יושב על מדרון הר פרנסוס מעל עמק פליסטוס, לאורך שבר פעיל שהיה חלק מנוף של מעיינות, מצוקים ורעידות.</p>
+  <div class="facts">
+    <div class="fact"><strong>2,917 מטר</strong>גובה האולימפוס, ההר הגבוה ביוון.</div>
+    <div class="fact"><strong>עד כ־400 מטר</strong>התנשאות עמודי מטאורה מעל המישור שסביבם, בקירוב.</div>
+    <div class="fact"><strong>2,457 מטר</strong>גובה הר פרנסוס, שעל מדרונו הדרומי שוכנת דלפי.</div>
+  </div>
+  <div class="analogy"><b>אנלוגיה לתלמידים:</b> מטאורה דומה לעוגת שכבות שהמים חתכו בה ערוצים עמוקים: החלקים הקשים נשארו כמגדלים, והרכים נסחפו.</div>
+  <p class="uncertain"><b>עובדה לא ודאית:</b> הקשר המדויק בין גזים משבר דלפי לבין דברי האורקל הוא השערה מחקרית, לא עובדה מוכחת.</p>
+</section>
+
+<section class="panel" id="ch5" role="tabpanel" aria-labelledby="tab-ch5">
+  <div class="kicker">פרק 5</div>
+  <h2>רעידות היסטוריות ולקחים</h2>
+  <p class="lead">יוון היא מן האזורים הפעילים סייסמית באירופה. ההיסטוריה מלמדת שהסכנה אינה רק עוצמת הרעידה, אלא גם צונאמי, מפולות, בנייה חלשה וקרבה לחוף. הלקח המעשי: תקן בנייה, חיזוק מבנים, תרגול ותכנון חופים.</p>
+  <div class="facts">
+    <div class="fact"><strong>365 לספירה</strong>רעידת כרתים הגדולה, שגרמה גם לצונאמי רחב במזרח הים התיכון.</div>
+    <div class="fact"><strong>7.2</strong>עוצמת רעידת קפלוניה בשנת 1953, מן ההרסניות ביוון המודרנית.</div>
+    <div class="fact"><strong>5.9</strong>עוצמת רעידת אתונה בשנת 1999, שהראתה שגם רעידה בינונית ליד עיר גדולה מסוכנת.</div>
+  </div>
+  <div class="analogy"><b>אנלוגיה לתלמידים:</b> כמו קפיץ הנמתח שנים ומשתחרר בשניות: האנרגיה נאגרת לאט בתנועת הלוחות, והשחרור פתאומי.</div>
+  <p class="uncertain"><b>עובדה לא ודאית:</b> עוצמת רעידת שנת 365 מוערכת מן התיאורים ההיסטוריים ומן הגיאולוגיה, ולכן ערכה המדויק אינו ידוע.</p>
+  <h3>ציר זמן רעידות</h3>
+  <ol class="timeline">
+    <li><b>365 — כרתים</b><br>רעידה עצומה וצונאמי במזרח הים התיכון. העוצמה מוערכת, לא נמדדה במכשירים.</li>
+    <li><b>1953 — האיים היוניים</b><br>סדרת רעידות, ובה רעידת קפלוניה בעוצמה 7.2, הרסה יישובים רבים.</li>
+    <li><b>1999 — אתונה</b><br>רעידה בעוצמה 5.9 ליד הבירה גרמה לנפגעים ולנזק כבד במבנים חלשים.</li>
+    <li><b>2020 — סאמוס</b><br>רעידה בעוצמה 7.0 בים האגאי, עם נזק בסאמוס ובחוף הטורקי וצונאמי מקומי.</li>
+    <li><b>2021 — כרתים</b><br>רעידה בעוצמה כ־5.9 ליד ארכלוכורי הזכירה שהפעילות נמשכת גם בלב האי.</li>
+  </ol>
+</section>
+
+<section class="panel" id="cards" role="tabpanel" aria-labelledby="tab-cards">
+  <div class="kicker">לחזרה מהירה</div>
+  <h2>שאלות ותשובות</h2>
+  <p class="lead">לחצו על שאלה כדי לפתוח את התשובה.</p>
+  <div class="qa-grid" id="qaGrid"><details class="qa"><summary>מהי הקשת ההלנית?</summary><p>רצועת צלילה מקושתת מן האיים היוניים דרך כרתים ועד רודוס.</p></details><details class="qa"><summary>מי צולל מתחת למי?</summary><p>הלוח האפריקאי צולל מתחת ללוח הים האגאי.</p></details><details class="qa"><summary>מהי נסיגת לוח?</summary><p>נסיגת קו הצלילה דרומה, המותחת את הקרום שמאחוריו ויוצרת בקעים ורעידות.</p></details><details class="qa"><summary>כמה מהר נפתח מפרץ קורינתוס?</summary><p>כ־10–15 מילימטר בשנה, בערך קצב גידול ציפורן.</p></details><details class="qa"><summary>מהי קלדרה?</summary><p>שקע ענק הנוצר כשגג הר געש קורס פנימה אחרי התפרצות.</p></details><details class="qa"><summary>ממה עשויים עמודי מטאורה?</summary><p>בעיקר קונגלומרט, סלע של חלוקים מלוכדים שנשחק למגדלים.</p></details><details class="qa"><summary>למה דלפי רעדה?</summary><p>היא יושבת באזור שברים פעילים על מדרון הר פרנסוס.</p></details><details class="qa"><summary>מה הלקח מרעידת אתונה 1999?</summary><p>גם רעידה בינונית ליד עיר גדולה מסוכנת אם הבנייה חלשה.</p></details></div>
+</section>
+
+<section class="panel" id="materials" role="tabpanel" aria-labelledby="tab-materials">
+  <div class="kicker">להעמקה</div>
+  <h2>חומרים נוספים לפי נושא</h2>
+  <div class="topics">
+    <div class="topic">
+      <h3>להאזין ולצפות</h3>
+      <ul>
+        <li>סקירה קולית — המנוע הגיאולוגי שמתחת ליוון, 18:28 דקות</li>
+        <li>סרטון הסבר — המנוע הגיאולוגי של יוון, 7:16 דקות</li>
+      </ul>
+    </div>
+    <div class="topic">
+      <h3>לקרוא ולהעמיק</h3>
+      <ul>
+        <li>דוח לימודי בחמישה פרקים, עם טבלת השוואה בין בקע קורינתוס, הקשת ההלנית וסנטוריני</li>
+        <li>מצגת סיכום של הדרמה הטקטונית</li>
+      </ul>
+    </div>
+    <div class="topic">
+      <h3>ללמוד ולחזור</h3>
+      <ul>
+        <li>כרטיסיות חזרה על מושגי המפתח</li>
+        <li>בוחן בדיקה עצמית</li>
+      </ul>
+    </div>
+    <div class="topic">
+      <h3>לראות במבט אחד</h3>
+      <ul>
+        <li>מפת חשיבה: לוחות, בקעים, געשיות, רעידות ואתרים</li>
+        <li>אינפוגרפיקה של החתך הטקטוני</li>
+      </ul>
+    </div>
+  </div>
+  <a class="action" href="https://notebook.google.com/notebook/8731bfba-29fe-4de4-899d-a92171a2fdc6" target="_blank" rel="noopener">לכל החומרים</a>
+</section>
+</main>
+
+<footer>
+  <p>עובדות מספריות נכתבו כטווחים כאשר המדידה או השחזור אינם חד־משמעיים.</p>
+</footer>
+
+
+</body>
+</html>
