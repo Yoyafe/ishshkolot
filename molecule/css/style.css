@@ -180,3 +180,6 @@ html,body{
   .entry-row{ flex-wrap:wrap; }
   .list-wrap{ padding-top:98px; }
 }
+
+/* prominent sticky search */
+.list-filter{position:sticky;top:70px;z-index:50;background:#141a2ee6!important;border:2px solid var(--gold)!important;font-size:17px!important;padding:14px 18px!important;min-height:52px;box-shadow:0 4px 18px rgba(0,0,0,.35)}
