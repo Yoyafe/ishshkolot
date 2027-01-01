@@ -204,10 +204,10 @@
     .flip-reader-title{font-family:var(--font-headline);color:var(--on-surface);font-size:1rem;flex:1;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
     .flip-reader-close,.flip-reader-mute{background:none;border:var(--hairline);color:var(--on-surface-variant);border-radius:var(--rounded-full);width:44px;height:44px;min-width:44px;min-height:44px;cursor:pointer;font-size:1rem;flex:0 0 auto}
     .book-stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:18px 14px 8px;background:radial-gradient(700px 380px at 50% 0,#5a3a22,#160d05)}
-    .book{width:min(920px,100%);background:linear-gradient(90deg,#3a1f0e,#5a3418 48%,#2c1708 50%,#5a3418 52%,#3a1f0e);border-radius:10px 18px 18px 10px;padding:14px;box-shadow:0 24px 60px rgba(0,0,0,.55)}
-    .spread{direction:rtl;display:grid;grid-template-columns:1fr 1fr;background:#fffaf0;border-radius:6px;overflow:hidden;min-height:min(62vh,620px);max-height:calc(100vh - 190px)}
+    .book{width:min(1180px,100%);height:100%;display:flex;background:linear-gradient(90deg,#3a1f0e,#5a3418 48%,#2c1708 50%,#5a3418 52%,#3a1f0e);border-radius:10px 18px 18px 10px;padding:14px;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+    .spread{direction:rtl;display:grid;grid-template-columns:1fr;background:#fffaf0;border-radius:6px;overflow:hidden;flex:1;width:100%;min-height:0}
     .book-page{position:relative;background:#fffaf0;display:flex;align-items:center;justify-content:center;overflow:hidden;min-height:0}
-    .book-page img{width:100%;height:100%;max-height:calc(100vh - 190px);object-fit:contain;display:block}
+    .book-page img{width:100%;height:100%;object-fit:contain;display:block}
     .book-page.right{box-shadow:inset 18px 0 24px -18px rgba(0,0,0,.45)}
     .book-page.left{box-shadow:inset -18px 0 24px -18px rgba(0,0,0,.45)}
     .book-cover{grid-column:1/-1;background:linear-gradient(145deg,#4a2410,#6b3a18 55%,#381b09);color:#f3c969;text-align:center;padding:54px 24px;border:3px double #c9973f;margin:8px;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center}
@@ -749,7 +749,7 @@
     };
     let flipBook=null, flipPos=0, flipMuted=false;
     const spreadEl=document.getElementById('bookSpread');
-    function flipStep(){return innerWidth<=640?1:2}
+    function flipStep(){return 1}
     function renderBook(){
       if(!flipBook)return;
       const prev=document.getElementById('flipPrev'), next=document.getElementById('flipNext');
@@ -757,10 +757,9 @@
         spreadEl.innerHTML='<div class="book-cover"><div class="orn">✦</div><h3>'+flipBook.title+'</h3><p>'+flipBook.sub+'</p><p style="margin-top:18px">לחצו ״הבא״ לפתיחת הספר</p></div>';
         document.getElementById('flipPageIndicator').textContent='כריכה';
       }else{
-        const r=flipPos,l=flipPos+1;
-        spreadEl.innerHTML='<div class="book-page right"><img alt="עמוד '+r+'" src="'+flipBook.pages[r-1]+'"></div>'+
-          (l<=flipBook.pages.length?'<div class="book-page left"><img alt="עמוד '+l+'" src="'+flipBook.pages[l-1]+'"></div>':'<div class="book-page left"></div>');
-        document.getElementById('flipPageIndicator').textContent='עמוד '+r+(flipStep()>1&&l<=flipBook.pages.length?'–'+l:'')+' מתוך '+flipBook.pages.length;
+        const r=flipPos;
+        spreadEl.innerHTML='<div class="book-page right"><img alt="עמוד '+r+'" src="'+flipBook.pages[r-1]+'"></div>';
+        document.getElementById('flipPageIndicator').textContent='עמוד '+r+' מתוך '+flipBook.pages.length;
       }
       prev.disabled=flipPos===0;
       next.disabled=flipPos!==0 && flipPos+flipStep()>flipBook.pages.length;
@@ -801,7 +800,7 @@
     function playFlipSound(){
       if(flipMuted)return;
       try{
-        flipActx=flipActx||new(window.AudioContext||window.webkitAudioContext)();
+        flipActx=flipActx||new(window.AudioContext||window.webkitAudioContext)();if(flipActx.state==='suspended')flipActx.resume();
         const d=.42,sr=flipActx.sampleRate,buf=flipActx.createBuffer(1,sr*d,sr),ch=buf.getChannelData(0);
         for(let i=0;i<ch.length;i++){const t=i/ch.length;ch[i]=(Math.random()*2-1)*Math.pow(Math.sin(Math.PI*Math.min(1,t*1.4)),2)*(1-t)}
         const src=flipActx.createBufferSource();src.buffer=buf;

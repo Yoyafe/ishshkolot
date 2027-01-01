@@ -224,16 +224,20 @@ p,div,li,h1,h2,h3,summary,span,strong,b{unicode-bidi:isolate;text-align:right}
     var total=10, cur=1, muted=false;
     var img=document.getElementById('bookletImg'), counter=document.getElementById('bookletCounter');
     function pad(n){return (n<10?'0':'')+n;}
+    var flipActx=null;
     function turnSound(){
       if(muted) return;
       try{
-        var ctx=new (window.AudioContext||window.webkitAudioContext)();
-        var dur=0.18, buf=ctx.createBuffer(1,ctx.sampleRate*dur,ctx.sampleRate), d=buf.getChannelData(0);
-        for(var i=0;i<d.length;i++){ d[i]=(Math.random()*2-1)*(1-i/d.length); }
-        var src=ctx.createBufferSource(); src.buffer=buf;
-        var f=ctx.createBiquadFilter(); f.type='bandpass'; f.frequency.value=1800;
-        var g=ctx.createGain(); g.gain.value=0.25;
-        src.connect(f); f.connect(g); g.connect(ctx.destination); src.start();
+        flipActx=flipActx||new (window.AudioContext||window.webkitAudioContext)();
+        if(flipActx.state==='suspended') flipActx.resume();
+        var dur=0.42, sr=flipActx.sampleRate, buf=flipActx.createBuffer(1,sr*dur,sr), d=buf.getChannelData(0);
+        for(var i=0;i<d.length;i++){var t=i/d.length; d[i]=(Math.random()*2-1)*Math.pow(Math.sin(Math.PI*Math.min(1,t*1.4)),2)*(1-t);}
+        var src=flipActx.createBufferSource(); src.buffer=buf;
+        var f=flipActx.createBiquadFilter(); f.type='bandpass'; f.Q.value=0.7;
+        f.frequency.setValueAtTime(900,flipActx.currentTime);
+        f.frequency.linearRampToValueAtTime(3200,flipActx.currentTime+dur);
+        var g=flipActx.createGain(); g.gain.value=0.5;
+        src.connect(f); f.connect(g); g.connect(flipActx.destination); src.start();
       }catch(e){}
     }
     function show(n){
@@ -277,16 +281,20 @@ p,div,li,h1,h2,h3,summary,span,strong,b{unicode-bidi:isolate;text-align:right}
   var pages=document.querySelectorAll('#albumBook .album-page');
   var total=pages.length, cur=0, muted=false;
   var counter=document.getElementById('albumCounter');
+  var flipActx=null;
   function turnSound(){
     if(muted) return;
     try{
-      var ctx=new (window.AudioContext||window.webkitAudioContext)();
-      var dur=0.18, buf=ctx.createBuffer(1,ctx.sampleRate*dur,ctx.sampleRate), d=buf.getChannelData(0);
-      for(var i=0;i<d.length;i++){ d[i]=(Math.random()*2-1)*(1-i/d.length); }
-      var src=ctx.createBufferSource(); src.buffer=buf;
-      var f=ctx.createBiquadFilter(); f.type='bandpass'; f.frequency.value=1800;
-      var g=ctx.createGain(); g.gain.value=0.25;
-      src.connect(f); f.connect(g); g.connect(ctx.destination); src.start();
+      flipActx=flipActx||new (window.AudioContext||window.webkitAudioContext)();
+      if(flipActx.state==='suspended') flipActx.resume();
+      var dur=0.42, sr=flipActx.sampleRate, buf=flipActx.createBuffer(1,sr*dur,sr), d=buf.getChannelData(0);
+      for(var i=0;i<d.length;i++){var t=i/d.length; d[i]=(Math.random()*2-1)*Math.pow(Math.sin(Math.PI*Math.min(1,t*1.4)),2)*(1-t);}
+      var src=flipActx.createBufferSource(); src.buffer=buf;
+      var f=flipActx.createBiquadFilter(); f.type='bandpass'; f.Q.value=0.7;
+      f.frequency.setValueAtTime(900,flipActx.currentTime);
+      f.frequency.linearRampToValueAtTime(3200,flipActx.currentTime+dur);
+      var g=flipActx.createGain(); g.gain.value=0.5;
+      src.connect(f); f.connect(g); g.connect(flipActx.destination); src.start();
     }catch(e){}
   }
   function show(n){
