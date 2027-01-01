@@ -26,6 +26,7 @@
     'ezra-nashim':    { core: '#e8c9a0', glow: '#b9825a' },
     religions:        { core: '#bcd9ef', glow: '#5a8fb8' },
     christianity:     { core: '#f0cf96', glow: '#dfaa5b' },
+    alberuni:         { core: '#f2a65a', glow: '#c9484a' },
   };
   const PARENT_OF_MOON_GROUP = {
     'moon-kitatanach': 'kitatanach',

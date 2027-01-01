@@ -1,0 +1,23 @@
+<svg width="256" height="256" viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="40%" r="65%">
+      <stop offset="0%" stop-color="#2e1410"/>
+      <stop offset="100%" stop-color="#120806"/>
+    </radialGradient>
+  </defs>
+  <circle cx="128" cy="128" r="128" fill="url(#bg)"/>
+
+  <!-- eight-petal lotus, the pan-Indian emblem: not a swastika, not a cross -->
+  <g fill="#f2a65a">
+    <g transform="rotate(0 128 128)"><path d="M128 118 Q110 95 128 50 Q146 95 128 118 Z"/></g>
+    <g transform="rotate(45 128 128)"><path d="M128 118 Q110 95 128 50 Q146 95 128 118 Z"/></g>
+    <g transform="rotate(90 128 128)"><path d="M128 118 Q110 95 128 50 Q146 95 128 118 Z"/></g>
+    <g transform="rotate(135 128 128)"><path d="M128 118 Q110 95 128 50 Q146 95 128 118 Z"/></g>
+    <g transform="rotate(180 128 128)"><path d="M128 118 Q110 95 128 50 Q146 95 128 118 Z"/></g>
+    <g transform="rotate(225 128 128)"><path d="M128 118 Q110 95 128 50 Q146 95 128 118 Z"/></g>
+    <g transform="rotate(270 128 128)"><path d="M128 118 Q110 95 128 50 Q146 95 128 118 Z"/></g>
+    <g transform="rotate(315 128 128)"><path d="M128 118 Q110 95 128 50 Q146 95 128 118 Z"/></g>
+  </g>
+
+  <circle cx="128" cy="128" r="12" fill="#c9484a"/>
+</svg>

@@ -416,7 +416,7 @@
       "kind": "site",
       "val": 16,
       "url": "#",
-      "desc": "צומת הדתות באיששכולות — שתי אמונות, שני עולמות: כיתתתיסלאם וראשית הנצרות.",
+      "desc": "צומת הדתות באיששכולות — שלוש אמונות, שלושה עולמות: כיתתתיסלאם, ראשית הנצרות, והודו של אל-בירוני.",
       "category": "דתות"
     }
   ],
@@ -724,6 +724,11 @@
     {
       "source": "religions",
       "target": "christianity",
+      "kind": "hierarchy"
+    },
+    {
+      "source": "religions",
+      "target": "alberuni",
       "kind": "hierarchy"
     }
   ]

@@ -50,6 +50,7 @@
     religions: './assets/logos/religions.svg',
     islam: './assets/logos/islam.svg',
     christianity: './assets/logos/christianity.svg',
+    alberuni: './assets/logos/alberuni.svg',
   };
 
   function logoGroupFor(group){
