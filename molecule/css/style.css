@@ -155,7 +155,8 @@ html,body{
   transition:background .15s ease, border-color .15s ease;
 }
 .entry-btn:hover{ background:var(--gold); color:#2a1d04; border-color:var(--gold); }
-.entry-btn.disabled{ opacity:.4; pointer-events:none; }
+/* node without a real page (e.g. a hub like היכל האמונות, url "#"): no open button at all, in index and categories alike */
+.entry-btn.disabled{ display:none; }
 
 .list-empty{ color:var(--muted); font-size:14px; text-align:center; padding:40px 0; }
 
