@@ -19,138 +19,67 @@
 <meta name="theme-color" content="#FBF7EF">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root { --primary-dark:#4A2C18; --accent:#7B9E3F; --bg-page:#FBF7EF; --border-soft:#E4D9C5; --text-main:#2C221E; --text-muted:#6C584C; }
-  * { box-sizing: border-box; }
-  body { font-family:'Rubik',Arial,sans-serif; background:var(--bg-page); color:var(--text-main); margin:0; padding:24px; line-height:1.6; }
-  .container { max-width:980px; margin:0 auto; }
-  header { text-align:center; margin-bottom:36px; }
-  .grape-icon { font-size:3rem; display:block; margin-bottom:6px; }
-  header h1 { margin:0; font-size:2.4rem; color:var(--primary-dark); letter-spacing:1px; }
-  header p.subtitle { margin:6px 0 0; font-size:1.15rem; color:var(--text-muted); }
-  header p.tagline { max-width:640px; margin:18px auto 0; font-size:1.02rem; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:20px; margin-top:10px; }
-  .card { background:#fff; border:1px solid var(--border-soft); border-radius:18px; padding:26px 22px; box-shadow:0 4px 16px rgba(107,66,38,.08); display:flex; flex-direction:column; gap:10px; text-decoration:none; color:inherit; transition:transform .15s ease, box-shadow .15s ease; }
-  a.card:hover { transform:translateY(-3px); box-shadow:0 8px 22px rgba(107,66,38,.14); }
-  .card .icon { font-size:2rem; }
-  .card .icon-img { width:34px; height:34px; object-fit:contain; display:block; border-radius:50%; }
-  .card h2 { margin:0; font-size:1.3rem; color:var(--primary-dark); }
-  .card p { margin:0; font-size:.98rem; color:var(--text-muted); }
-  .card .go { margin-top:auto; font-size:.92rem; font-weight:600; color:var(--accent); }
-  .card.soon { opacity:.72; }
-  .card.soon .go { color:var(--text-muted); }
-  .card.featured { grid-column:1 / -1; flex-direction:row; align-items:center; gap:22px; background:linear-gradient(135deg,#4A2C18,#6C4327); border-color:#4A2C18; box-shadow:0 6px 22px rgba(74,44,24,.28); }
-  .card.featured .icon { font-size:3rem; }
-  .card.featured h2, .card.featured p { color:#fff; }
-  .card.featured p { color:#EADFD0; }
-  .card.featured .go { color:#F3C969; }
-  .card.featured:hover { transform:translateY(-3px); box-shadow:0 10px 28px rgba(74,44,24,.36); }
-  @media (max-width:560px){ .card.featured { flex-direction:column; align-items:flex-start; } }
-  footer { text-align:center; margin-top:48px; padding-top:18px; border-top:1px solid var(--border-soft); font-size:.9rem; color:var(--text-muted); }
-  .logo { display:block; margin:0 auto 8px; border-radius:28px; }
-  details.card { cursor:default; }
-  details.card summary { cursor:pointer; list-style:none; display:flex; flex-direction:column; gap:10px; }
-  details.card summary::-webkit-details-marker, details.card summary::marker { display:none; content:''; }
-  details.card summary .go::before { content:'לחצו לפתיחה '; }
-  details.card[open] summary .go::before { content:'לחצו לסגירה '; }
-  details.card[open] summary { margin-bottom:4px; }
-  .card-sub-items { margin-top:4px; padding-top:14px; border-top:1px solid var(--border-soft); display:flex; flex-direction:column; gap:6px; }
-  .card-sub-items a { color:var(--primary-dark); text-decoration:none; font-size:.94rem; font-weight:500; padding:8px 10px; border-radius:10px; transition:background .15s ease; }
-  .card-sub-items a:hover { background:#f6efe0; }
-  .card-sub-items a span.sub-go { color:var(--accent); font-weight:600; font-size:.88rem; }
+*{box-sizing:border-box}html{direction:rtl}body{margin:0;font-family:Rubik,Arial,sans-serif;background:radial-gradient(900px 500px at 85% -5%,#fff3cf,transparent),linear-gradient(180deg,#fbf3df,#f4e6c8);color:#2c221e;text-align:right;unicode-bidi:isolate}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 18px 60px}
+header{text-align:center;padding:18px 10px 8px}.logo{width:118px;height:118px;border-radius:28px;box-shadow:0 10px 30px rgba(107,66,38,.25)}
+h1{margin:8px 0 2px;font-size:2.6rem;color:#4a2c18}.sub{color:#6c584c;font-size:1.15rem;margin:0}.tag{max-width:680px;margin:14px auto;color:#4d3a2e;line-height:1.65}
+.frame{border:3px double #b8862f;border-radius:22px;background:linear-gradient(180deg,rgba(255,252,244,.92),rgba(255,248,231,.92));box-shadow:0 14px 40px rgba(107,66,38,.16);padding:22px;margin-top:22px}
+.search{position:sticky;top:12px;z-index:5;display:flex;gap:10px;background:#fffdf6;border:2px solid #b8862f;border-radius:999px;padding:6px;box-shadow:0 8px 24px rgba(107,66,38,.18)}
+.search input{flex:1;border:0;background:transparent;font:inherit;font-size:1.05rem;padding:10px 16px;min-height:44px;text-align:right;outline:none;color:#2c221e}
+.search button{min-height:44px;min-width:44px;border:0;border-radius:999px;background:#4a2c18;color:#f3c969;font:inherit;font-weight:700;padding:0 20px;cursor:pointer}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:14px 2px;color:#6c584c}.meta span{background:#f6ead2;border:1px solid #e0cda3;border-radius:999px;padding:6px 12px}
+.cat h3{color:#4a2c18;border-bottom:2px solid #e0cda3;padding-bottom:6px;margin:24px 0 8px;font-size:1.35rem}.count{background:#7b9e3f;color:#fff;border-radius:999px;font-size:.8rem;padding:2px 10px;vertical-align:middle}
+ul{list-style:none;margin:0;padding:0}.idx-item a{display:grid;grid-template-columns:1fr auto;gap:2px 14px;align-items:center;min-height:44px;padding:12px 14px;border-radius:14px;text-decoration:none;color:inherit}
+.idx-item a:hover{background:#fff3d6}.idx-title{font-weight:700;color:#4a2c18;font-size:1.05rem}.idx-desc{grid-column:1;color:#6c584c;font-size:.94rem;line-height:1.5}.idx-go{grid-row:1/3;color:#7b9e3f;font-weight:700;white-space:nowrap}
+.empty{display:none;text-align:center;padding:28px;color:#6c584c}
+html,body,.wrap,header,.frame,.search,.meta,.cat,ul,.idx-item,.idx-item a{direction:rtl}
+body,.frame,.cat,.idx-item{text-align:right}
+.search,.meta,.views{display:flex;flex-wrap:wrap}
+.views{gap:8px;margin:0 2px 14px}.views a{min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border:2px solid #b8862f;border-radius:999px;background:#fffdf6;color:#4a2c18;font-weight:700;text-decoration:none}
+.idx-item a{direction:rtl}.idx-title,.idx-desc{unicode-bidi:isolate}
+footer{text-align:center;color:#6c584c;margin-top:28px}
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZR785708GC"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-ZR785708GC');</script>
 </head>
-<body>
-<div class="container">
-  <header>
-    <img class="logo" src="icons/icon-192.png" alt="אשכול ענבים מעל ספר פתוח" width="140" height="140">
-    <h1>איששכולות</h1>
-    <p class="subtitle">עולמו של יוסי יפה</p>
-    <p class="tagline">חז"ל קראו ל"איש שהכל בו" — איש אשכולות. כאן מתכנסים, כמו אשכול ענבים, כמה עולמות עיסוק שונים: הוראת תנ"ך, טיולים, מתכונים, ועוד — כל אחד אתר בפני עצמו, וכולם יחד תחת קורת גג אחת.</p>
-  </header>
-  <div class="grid">
-    <a class="card featured" href="molecule/">
-      <span class="icon">🪐</span><h2>מולקולת הפורטל</h2>
-      <p>מפה תלת־ממדית של כל האשכולות והקשרים ביניהם.</p>
-      <span class="go">כניסה למפה ←</span>
-    </a>
-    <a class="card" href="https://sites.google.com/site/yoyafe/home" target="_blank" rel="noopener">
-      <span class="icon">📖</span><h2>כיתתנך</h2>
-      <p>אתר הוראת התנ"ך — נביאים ראשונים, בקיאות, יחידות לימוד ועוד.</p>
-      <span class="go">כניסה לאתר ←</span>
-    </a>
-    <a class="card" href="https://yoyafe.github.io/tzeida/" target="_blank" rel="noopener">
-      <span class="icon">🧭</span><h2>צידה לדרך</h2>
-      <p>אתרי טיולים וסיורים קוליים — ורשה, פראג, ירושלים ועוד יעדים בדרך.</p>
-      <span class="go">כניסה לאתר ←</span>
-    </a>
-    <a class="card" href="https://yoyafe.github.io/MyRecipes/" target="_blank" rel="noopener">
-      <span class="icon">🍲</span><h2>ספר המתכונים</h2>
-      <p>ספר המתכונים הדיגיטלי האישי, הניתן להתקנה כאפליקציה בטלפון ובמחשב.</p>
-      <span class="go">כניסה לאתר ←</span>
-    </a>
-    <details class="card">
-      <summary>
-        <img class="icon-img" src="icons/drawing.svg" alt="לוגו ציור ורישום: מכחול וטיפת צבע"><h2>ציור ורישום</h2>
-        <p>מחברת שדה אינטראקטיבית: תורת הצבע, תפיסת אור ואורבן סקטצ'ינג — מחוברת לסיורי הרישום בוורשה, בפראג ובירושלים שבצידה לדרך.</p>
-        <span class="go"></span>
-      </summary>
-      <div class="card-sub-items">
-        <a href="drawing/">מחברת שדה: צבע, אור ורישום עירוני <span class="sub-go">←</span></a>
-        <a href="drawing/ink-wash/">רישום עירוני בדיו מדולל במים (Line &amp; Wash) <span class="sub-go">←</span></a>
-      </div>
-    </details>
-    <details class="card">
-      <summary>
-        <img class="icon-img" src="icons/east-side.png" alt="לוגו לואר איסט סייד"><h2>לואר איסט סייד</h2>
-        <p>שכונת היהודים בניו יורק — מגטו מרצון להשפעה תרבותית ועד עולמה התחתון. יתרחב בהמשך ליעדים נוספים (כגון אליס איילנד).</p>
-        <span class="go"></span>
-      </summary>
-      <div class="card-sub-items">
-        <a href="east-side/">שקיעתו של האיסט סייד <span class="sub-go">←</span></a>
-        <a href="east-side/underworld/">העולם התחתון היהודי <span class="sub-go">←</span></a>
-      </div>
-    </details>
-    <details class="card">
-      <summary>
-        <span class="icon">☪️</span><h2>דתות</h2>
-        <p>אתרי הוראה על עולמן של דתות: האסלאם — אימפריאליזם, חגים, סונים-שיעים ויחסי יהדות-אסלאם; ראשית הנצרות — סמלים נסתרים, המפנה הקיסרי והתנועות הדואליסטיות של ימי הביניים.</p>
-        <span class="go"></span>
-      </summary>
-      <div class="card-sub-items">
-        <a href="islamclass/">כיתתתיסלאם — אתר הוראת האסלאם <span class="sub-go">←</span></a>
-        <a href="reishit-hanatzrut/">ראשית הנצרות — קורס בן שישה פרקים <span class="sub-go">←</span></a>
-      </div>
-    </details>
-    <a class="card" href="ezra-nashim/">
-      <span class="icon">📜</span><h2>נשים נכריות בעזרא ונחמיה</h2>
-      <p>גישת המחקר לפרשת גירוש הנשים הנכריות בימי שיבת ציון.</p>
-      <span class="go">כניסה לדף ←</span>
-    </a>
-    <a class="card" href="quantum/">
-      <span class="icon">⚛️</span><h2>עידן המחשוב הקוונטי</h2>
-      <p>לקסיקון ומדריך אינטראקטיביים — חוקי יסוד, השוואת טכנולוגיות חומרה, מפת מושגים, פודקאסט ועוד.</p>
-      <span class="go">כניסה למדריך ←</span>
-    </a>
-    <a class="card" href="alberuni/">
-      <span class="icon">📜</span><h2>הודו של אל-בירוני</h2>
-      <p>חשיפה לרעיונות מתוך ספרו "הודו", עם מבוא לאיש ולעולם שבו חי — בווידאו, בסקירות קוליות, בקומיקס, במצגות, באינפוגרפיקות ובמפות מושגים.</p>
-      <span class="go">כניסה לאתר ←</span>
-    </a>
-    <a class="card" href="yafe-library/">
-      <img class="icon-img" src="icons/yafe-library.png" alt="יפה – הוצאה לאור"><h2>יפה – הוצאה לאור</h2>
-      <p>ספרייה וירטואלית תלת-ממדית בעיצוב מדפי עץ — תשעה ספרים על ארבעה מדפים: קודש, היסטוריה, חכמה, ויצירה ואמנות, לקריאה מקוונת או להורדה.</p>
-      <span class="go">כניסה למדף הספרים ←</span>
-    </a>
-  </div>
-  <footer>איששכולות · עודכן לאחרונה דצמבר 2026</footer>
+<body><div class="wrap" dir="rtl">
+<header><img class="logo" src="icons/icon-192.png" alt="אשכול ענבים מעל ספר פתוח">
+<h1>איששכולות</h1><p class="sub">עולמו של יוסי יפה</p>
+<p class="tag">אינדקס מואר אחד לכל האשכולות: חיפוש נושא בראש הדף, וכל הנושאים מסודרים לפי קטגוריות, מימין לשמאל.</p></header>
+<section class="frame" aria-label="אינדקס נושאים">
+<div class="search"><input id="q" type="search" placeholder="חיפוש נושא…" aria-label="חיפוש נושא"><button id="clear" type="button">ניקוי</button></div>
+<div class="meta"><span id="topicCount">טוען נושאים…</span><span>מולקולה ואינדקס מאותם נתונים</span></div>
+<nav class="views" aria-label="תצוגות איששכולות"><a href="molecule/">מולקולה</a><a href="molecule/#index">אינדקס א־ב</a><a href="molecule/#categories">קטגוריות</a></nav>
+<div id="index"></div><p class="empty" id="empty">לא נמצא נושא מתאים.</p>
+</section>
+<footer>איששכולות · עודכן לאחרונה ינואר 2027</footer>
 </div>
 <script>
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('service-worker.js');
-</script>
-</body>
-</html>
+const q=document.getElementById('q'),empty=document.getElementById('empty'),indexEl=document.getElementById('index');
+const CAT_ORDER=['תנ"ך','דתות','גיאוגרפיה היסטורית','אמנות','מדע','כלכלה','שונות'];
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function rootUrl(u){if(!u||u==='#')return '#';return u.startsWith('../')?u.slice(3):u}
+function render(nodes){
+ const items=nodes.filter(n=>n.id!=='sun'&&n.category);
+ document.getElementById('topicCount').textContent=items.length+' נושאים';
+ indexEl.innerHTML=CAT_ORDER.map(cat=>{
+  const list=items.filter(n=>n.category===cat); if(!list.length)return '';
+  return '<section class="cat" data-cat="'+esc(cat)+'"><h3>'+esc(cat)+' <span class="count">'+list.length+'</span></h3><ul>'+
+   list.map(n=>{const href=rootUrl(n.url);const disabled=href==='#';
+    const inner='<span class="idx-title">'+esc(n.title)+'</span><span class="idx-desc">'+esc(n.desc)+'</span>'+(disabled?'':'<span class="idx-go">כניסה ←</span>');
+    return '<li class="idx-item" data-search="'+esc((n.title+' '+n.desc+' '+cat).toLowerCase())+'">'+(disabled?'<a aria-disabled="true">'+inner+'</a>':'<a href="'+esc(href)+'">'+inner+'</a>')+'</li>'}).join('')+'</ul></section>'}).join('');
+ filter();
+}
+function filter(){const v=q.value.trim().toLowerCase();let any=false;
+ document.querySelectorAll('.cat').forEach(c=>{let shown=0;
+  c.querySelectorAll('.idx-item').forEach(i=>{const ok=!v||i.dataset.search.includes(v);i.style.display=ok?'':'none';if(ok)shown++});
+  c.style.display=shown?'':'none';if(shown)any=true});
+ empty.style.display=any?'none':'block'}
+q.addEventListener('input',filter);
+document.getElementById('clear').onclick=()=>{q.value='';filter();q.focus()};
+fetch('molecule/data/graph-data.json').then(r=>r.json()).then(d=>render(d.nodes||[])).catch(()=>{document.getElementById('topicCount').textContent='לא נטענו הנושאים';empty.textContent='לא הצלחתי לטעון את רשימת הנושאים.';empty.style.display='block'});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('service-worker.js');
+</script></body></html>

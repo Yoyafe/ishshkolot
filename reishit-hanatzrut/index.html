@@ -195,28 +195,28 @@
     .sources-footer li { margin-bottom: 0.3rem; }
     .sources-footer a { color: var(--tertiary); }
 
-    /* Image page-flip viewer (comic / infographic), shared mechanic + synthesized page-turn sound */
-    .flip-reader-overlay { position: fixed; inset: 0; z-index: 999; background: rgba(5,8,14,.94); display: flex; flex-direction: column; }
-    .flip-reader-overlay[hidden] { display: none; }
-    .flip-reader-bar { display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 1rem; background: var(--surface-container); border-bottom: var(--hairline); }
-    .flip-reader-title { font-family: var(--font-headline); color: var(--on-surface); font-size: 1rem; flex: 1; text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .flip-reader-close, .flip-reader-mute { background: none; border: var(--hairline); color: var(--on-surface-variant); border-radius: var(--rounded-full); width: 2.3rem; height: 2.3rem; cursor: pointer; font-size: 1rem; flex: 0 0 auto; }
-    .flip-reader-close:hover, .flip-reader-mute:hover { border-color: var(--tertiary); color: var(--on-surface); }
-    .flip-reader-body { flex: 1; position: relative; display: flex; flex-direction: column; min-height: 0; }
-    .flip-page-frame { flex: 1; position: relative; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 1.25rem; }
-    .flip-stage { position: relative; perspective: 2600px; }
-    .flip-stage img { display: block; max-width: 100%; max-height: calc(100vh - 170px); border-radius: 4px; box-shadow: 0 20px 60px -12px rgba(0,0,0,.6); background: #fff; }
-    .flip-leaf { position: absolute; inset: 0; transform-style: preserve-3d; z-index: 5; }
-    .flip-leaf .flip-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; overflow: hidden; border-radius: 4px; }
-    .flip-leaf .flip-face.back { transform: rotateY(180deg); }
-    .flip-leaf .flip-face img { max-height: calc(100vh - 170px); }
-    .flip-leaf .flip-shade { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .35s; background: linear-gradient(90deg, #0000, #00000055); border-radius: 4px; }
-    .flip-nav { position: absolute; top: 0; bottom: 0; width: 32%; background: none; border: 0; cursor: pointer; color: transparent; z-index: 2; }
-    .flip-nav:hover { color: rgba(255,255,255,.12); font-size: 2rem; display: flex; align-items: center; justify-content: center; }
-    .flip-nav.prev { right: 0; }
-    .flip-nav.next { left: 0; }
-    .flip-reader-footer { text-align: center; padding: 0.6rem; color: var(--on-surface-variant); font-family: var(--font-label); font-size: 0.82rem; }
-
+    /* Book reader: Hebrew logical flow, first page on the right */
+    html,body,.page-grid,.flip-reader-overlay,.flip-reader-bar,.book-controls{direction:rtl}
+    body,.tab-panel,.panel,.resource-card{text-align:right}
+    .flip-reader-overlay{position:fixed;inset:0;z-index:999;background:rgba(5,8,14,.96);display:flex;flex-direction:column}
+    .flip-reader-overlay[hidden]{display:none}
+    .flip-reader-bar{display:flex;align-items:center;gap:.75rem;padding:.75rem 1rem;background:var(--surface-container);border-bottom:var(--hairline)}
+    .flip-reader-title{font-family:var(--font-headline);color:var(--on-surface);font-size:1rem;flex:1;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .flip-reader-close,.flip-reader-mute{background:none;border:var(--hairline);color:var(--on-surface-variant);border-radius:var(--rounded-full);width:44px;height:44px;min-width:44px;min-height:44px;cursor:pointer;font-size:1rem;flex:0 0 auto}
+    .book-stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:18px 14px 8px;background:radial-gradient(700px 380px at 50% 0,#5a3a22,#160d05)}
+    .book{width:min(920px,100%);background:linear-gradient(90deg,#3a1f0e,#5a3418 48%,#2c1708 50%,#5a3418 52%,#3a1f0e);border-radius:10px 18px 18px 10px;padding:14px;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+    .spread{direction:rtl;display:grid;grid-template-columns:1fr 1fr;background:#fffaf0;border-radius:6px;overflow:hidden;min-height:min(62vh,620px);max-height:calc(100vh - 190px)}
+    .book-page{position:relative;background:#fffaf0;display:flex;align-items:center;justify-content:center;overflow:hidden;min-height:0}
+    .book-page img{width:100%;height:100%;max-height:calc(100vh - 190px);object-fit:contain;display:block}
+    .book-page.right{box-shadow:inset 18px 0 24px -18px rgba(0,0,0,.45)}
+    .book-page.left{box-shadow:inset -18px 0 24px -18px rgba(0,0,0,.45)}
+    .book-cover{grid-column:1/-1;background:linear-gradient(145deg,#4a2410,#6b3a18 55%,#381b09);color:#f3c969;text-align:center;padding:54px 24px;border:3px double #c9973f;margin:8px;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+    .book-cover .orn{font-size:2rem}.book-cover h3{font-size:2rem;margin:12px 0 6px}.book-cover p{color:#ead9b8;margin:0}
+    .book-controls{display:flex;gap:10px;align-items:center;justify-content:center;padding:12px;flex-wrap:wrap;background:#160d05}
+    .book-controls button{min-height:44px;min-width:44px;border:2px solid #c9973f;background:#fffdf6;color:#4a2c18;border-radius:999px;font:inherit;font-weight:700;padding:0 20px;cursor:pointer}
+    .book-controls button:disabled{opacity:.45;cursor:default}
+    .flip-reader-footer{color:#f3e2bb;font-weight:600;min-width:150px;text-align:center}
+    @media(max-width:640px){.spread{grid-template-columns:1fr}.book-page.left{display:none}.book-page.right{box-shadow:none}.book{padding:10px}}
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::as { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
     }
@@ -580,20 +580,18 @@
     </div>
   </div>
 
-  <!-- Image page-flip reader overlay -->
-  <div class="flip-reader-overlay" id="flipReaderOverlay" hidden role="dialog" aria-modal="true" aria-label="דפדוף תמונות">
+  <!-- Book reader overlay -->
+  <div class="flip-reader-overlay" id="flipReaderOverlay" hidden role="dialog" aria-modal="true" aria-label="ספר דפדוף" dir="rtl">
     <div class="flip-reader-bar">
       <button type="button" class="flip-reader-close" id="flipReaderClose" aria-label="סגירה" title="סגירה">&#10005;</button>
       <span class="flip-reader-title" id="flipReaderTitle"></span>
       <button type="button" class="flip-reader-mute" id="flipReaderMute" aria-label="השתקת צליל דפדוף" title="השתקת צליל דפדוף">&#128266;</button>
     </div>
-    <div class="flip-reader-body">
-      <div class="flip-page-frame" id="flipPageFrame">
-        <div class="flip-stage" id="flipStage"></div>
-        <button type="button" class="flip-nav prev" id="flipPrev" aria-label="העמוד הקודם">&#8249;</button>
-        <button type="button" class="flip-nav next" id="flipNext" aria-label="העמוד הבא">&#8250;</button>
-      </div>
-      <div class="flip-reader-footer" id="flipPageIndicator"></div>
+    <div class="book-stage"><div class="book"><div class="spread" id="bookSpread"></div></div></div>
+    <div class="book-controls">
+      <button type="button" id="flipPrev">הקודם</button>
+      <span class="flip-reader-footer" id="flipPageIndicator"></span>
+      <button type="button" id="flipNext">הבא</button>
     </div>
   </div>
 
@@ -744,121 +742,72 @@
     renderMindmap(document.getElementById('mmMain'), MINDMAP);
     renderMindmap(document.getElementById('mmFull'), MINDMAP);
 
-    // ---- Image page-flip viewer (comic / infographic) ----
+    // ---- Book reader (comic / infographic), Hebrew right-to-left flow ----
     const FLIPBOOKS = {
-      comic: Array.from({length: 5}, (_, i) => `assets/comic-page${i+1}.jpg`),
-      theology: Array.from({length: 8}, (_, i) => `assets/infographic-theology/page${i+1}.jpg`),
+      comic: {title:'השאלה שפיצלה את הנצרות', sub:'קומיקס בחמישה עמודים', pages:Array.from({length:5},(_,i)=>`assets/comic-page${i+1}.jpg`)},
+      theology: {title:'מהדוגמה לזהות', sub:'כיצד עיצבה התיאולוגיה את מפת אירופה', pages:Array.from({length:8},(_,i)=>`assets/infographic-theology/page${i+1}.jpg`)}
     };
-    let flipPages = [], flipCur = 1, flipTotal = 0, flipBusy = false, flipMuted = false, flipCache = {};
-    const FLIP_DUR = 650;
-
-    function preloadImg(src) {
-      if (flipCache[src]) return Promise.resolve(flipCache[src]);
-      return new Promise((resolve, reject) => {
-        const img = new Image();
-        img.onload = () => { flipCache[src] = img; resolve(img); };
-        img.onerror = reject;
-        img.src = src;
-      });
+    let flipBook=null, flipPos=0, flipMuted=false;
+    const spreadEl=document.getElementById('bookSpread');
+    function flipStep(){return innerWidth<=640?1:2}
+    function renderBook(){
+      if(!flipBook)return;
+      const prev=document.getElementById('flipPrev'), next=document.getElementById('flipNext');
+      if(flipPos===0){
+        spreadEl.innerHTML='<div class="book-cover"><div class="orn">✦</div><h3>'+flipBook.title+'</h3><p>'+flipBook.sub+'</p><p style="margin-top:18px">לחצו ״הבא״ לפתיחת הספר</p></div>';
+        document.getElementById('flipPageIndicator').textContent='כריכה';
+      }else{
+        const r=flipPos,l=flipPos+1;
+        spreadEl.innerHTML='<div class="book-page right"><img alt="עמוד '+r+'" src="'+flipBook.pages[r-1]+'"></div>'+
+          (l<=flipBook.pages.length?'<div class="book-page left"><img alt="עמוד '+l+'" src="'+flipBook.pages[l-1]+'"></div>':'<div class="book-page left"></div>');
+        document.getElementById('flipPageIndicator').textContent='עמוד '+r+(flipStep()>1&&l<=flipBook.pages.length?'–'+l:'')+' מתוך '+flipBook.pages.length;
+      }
+      prev.disabled=flipPos===0;
+      next.disabled=flipPos!==0 && flipPos+flipStep()>flipBook.pages.length;
     }
-
-    function openFlipViewer(key, title) {
-      flipPages = FLIPBOOKS[key]; flipTotal = flipPages.length; flipCur = 1;
-      const overlay = document.getElementById('flipReaderOverlay');
-      const stage = document.getElementById('flipStage');
-      document.getElementById('flipReaderTitle').textContent = title;
-      stage.innerHTML = '';
-      overlay.hidden = false;
-      preloadImg(flipPages[0]).then((img) => {
-        stage.appendChild(img);
-        updateFlipIndicator();
-        prefetchFlipNeighbors();
-      });
+    function openFlipViewer(key,title){
+      flipBook=FLIPBOOKS[key]; flipPos=0;
+      document.getElementById('flipReaderTitle').textContent=title;
+      document.getElementById('flipReaderOverlay').hidden=false;
+      renderBook();
     }
-    function closeFlipViewer() {
-      document.getElementById('flipReaderOverlay').hidden = true;
-      document.getElementById('flipStage').innerHTML = '';
+    function closeFlipViewer(){document.getElementById('flipReaderOverlay').hidden=true;spreadEl.innerHTML=''}
+    function flipGo(dir){
+      if(!flipBook)return;
+      if(dir>0){ if(flipPos===0)flipPos=1; else if(flipPos+flipStep()<=flipBook.pages.length)flipPos+=flipStep(); else return; }
+      else { if(flipPos<=1)flipPos=0; else flipPos-=flipStep(); }
+      playFlipSound(); renderBook();
     }
-    function prefetchFlipNeighbors() {
-      [flipCur, flipCur + 1, flipCur - 1].forEach((n) => { if (n >= 1 && n <= flipTotal) preloadImg(flipPages[n-1]).catch(()=>{}); });
-    }
-    function updateFlipIndicator() {
-      document.getElementById('flipPageIndicator').textContent = flipTotal ? `עמוד ${flipCur} מתוך ${flipTotal}` : '';
-    }
-    function showStaticFlip() {
-      const stage = document.getElementById('flipStage');
-      stage.innerHTML = '';
-      const img = flipCache[flipPages[flipCur-1]];
-      if (img) stage.appendChild(img);
-      updateFlipIndicator();
-      prefetchFlipNeighbors();
-    }
-    function makeFlipLeaf(frontImg) {
-      const lf = document.createElement('div'); lf.className = 'flip-leaf';
-      lf.style.transformOrigin = 'right center';
-      const front = document.createElement('div'); front.className = 'flip-face front';
-      if (frontImg) front.appendChild(frontImg.cloneNode());
-      const shade = document.createElement('div'); shade.className = 'flip-shade';
-      front.appendChild(shade);
-      const back = document.createElement('div'); back.className = 'flip-face back';
-      lf.appendChild(front); lf.appendChild(back);
-      return lf;
-    }
-    function animateFlipLeaf(lf, from, to, done) {
-      lf.style.transform = `rotateY(${from}deg)`;
-      requestAnimationFrame(() => requestAnimationFrame(() => {
-        lf.style.transition = `transform ${FLIP_DUR}ms cubic-bezier(.45,.05,.25,1)`;
-        lf.style.transform = `rotateY(${to}deg)`;
-        const sh = lf.querySelector('.flip-shade'); if (sh) sh.style.opacity = 1;
-      }));
-      setTimeout(done, FLIP_DUR + 40);
-    }
-    function flipGo(dir) {
-      if (flipBusy) return;
-      const n = flipCur + dir;
-      if (n < 1 || n > flipTotal) return;
-      flipBusy = true;
-      playFlipSound();
-      const stage = document.getElementById('flipStage');
-      preloadImg(flipPages[n-1]).then((newImg) => {
-        if (dir > 0) {
-          const oldImg = flipCache[flipPages[flipCur-1]];
-          stage.innerHTML = '';
-          stage.appendChild(newImg.cloneNode());
-          const lf = makeFlipLeaf(oldImg);
-          stage.appendChild(lf);
-          animateFlipLeaf(lf, 0, 165, () => { flipCur = n; showStaticFlip(); flipBusy = false; });
-          setTimeout(() => { lf.style.transition += ',opacity .25s'; lf.style.opacity = 0; }, FLIP_DUR * 0.6);
-        } else {
-          const lf = makeFlipLeaf(newImg);
-          stage.appendChild(lf);
-          animateFlipLeaf(lf, 165, 0, () => { flipCur = n; showStaticFlip(); flipBusy = false; });
-        }
-      });
-    }
-    document.getElementById('flipReaderClose').addEventListener('click', closeFlipViewer);
-    document.getElementById('flipReaderMute').addEventListener('click', function () {
-      flipMuted = !flipMuted; this.textContent = flipMuted ? '🔇' : '🔊';
+    document.getElementById('flipReaderClose').addEventListener('click',closeFlipViewer);
+    document.getElementById('flipReaderMute').addEventListener('click',function(){flipMuted=!flipMuted;this.textContent=flipMuted?'🔇':'🔊'});
+    document.getElementById('flipPrev').addEventListener('click',()=>flipGo(-1));
+    document.getElementById('flipNext').addEventListener('click',()=>flipGo(1));
+    document.addEventListener('keydown',e=>{
+      if(document.getElementById('flipReaderOverlay').hidden)return;
+      if(e.key==='ArrowLeft')flipGo(1);
+      else if(e.key==='ArrowRight')flipGo(-1);
+      else if(e.key==='Escape')closeFlipViewer();
     });
-    document.getElementById('flipPrev').addEventListener('click', () => flipGo(-1));
-    document.getElementById('flipNext').addEventListener('click', () => flipGo(1));
-    document.addEventListener('keydown', (e) => {
-      if (document.getElementById('flipReaderOverlay').hidden) return;
-      if (e.key === 'ArrowLeft') flipGo(1);
-      else if (e.key === 'ArrowRight') flipGo(-1);
-      else if (e.key === 'Escape') closeFlipViewer();
-    });
-    let flipActx = null;
-    function playFlipSound() {
-      if (flipMuted) return;
-      try {
-        flipActx = flipActx || new (window.AudioContext || window.webkitAudioContext)();
-        const d = 0.42, sr = flipActx.sampleRate, buf = flipActx.createBuffer(1, sr * d, sr), ch = buf.getChannelData(0);
-        for (let i = 0; i < ch.length; i++) { const t = i / ch.length; ch[i] = (Math.random() * 2 - 1) * Math.pow(Math.sin(Math.PI * Math.min(1, t * 1.4)), 2) * (1 - t); }
-        const src = flipActx.createBufferSource(); src.buffer = buf;
-        const f = flipActx.createBiquadFilter(); f.type = 'bandpass'; f.Q.value = 0.7; f.frequency.setValueAtTime(900, flipActx.currentTime); f.frequency.linearRampToValueAtTime(3200, flipActx.currentTime + d);
-        const g = flipActx.createGain(); g.gain.value = 0.5; src.connect(f); f.connect(g); g.connect(flipActx.destination); src.start();
-      } catch (e) {}
+    let bookTouchX=null;
+    spreadEl.addEventListener('touchstart',e=>bookTouchX=e.touches[0].clientX,{passive:true});
+    spreadEl.addEventListener('touchend',e=>{
+      if(bookTouchX===null)return;
+      const dx=e.changedTouches[0].clientX-bookTouchX;
+      if(dx>40)flipGo(1); else if(dx<-40)flipGo(-1);
+      bookTouchX=null;
+    },{passive:true});
+    addEventListener('resize',()=>{if(!document.getElementById('flipReaderOverlay').hidden)renderBook()});
+    let flipActx=null;
+    function playFlipSound(){
+      if(flipMuted)return;
+      try{
+        flipActx=flipActx||new(window.AudioContext||window.webkitAudioContext)();
+        const d=.42,sr=flipActx.sampleRate,buf=flipActx.createBuffer(1,sr*d,sr),ch=buf.getChannelData(0);
+        for(let i=0;i<ch.length;i++){const t=i/ch.length;ch[i]=(Math.random()*2-1)*Math.pow(Math.sin(Math.PI*Math.min(1,t*1.4)),2)*(1-t)}
+        const src=flipActx.createBufferSource();src.buffer=buf;
+        const f=flipActx.createBiquadFilter();f.type='bandpass';f.Q.value=.7;f.frequency.setValueAtTime(900,flipActx.currentTime);f.frequency.linearRampToValueAtTime(3200,flipActx.currentTime+d);
+        const g=flipActx.createGain();g.gain.value=.5;src.connect(f);f.connect(g);g.connect(flipActx.destination);src.start();
+      }catch(e){}
     }
   </script>
 <a class="ishshkolot-back" href="../" aria-label="חזרה לאיששכולות" style="position:fixed;bottom:14px;inset-inline-start:14px;z-index:4;min-height:44px;min-width:44px;box-sizing:border-box;display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;background:rgba(255,248,235,.94);color:#5a3a1a;font-family:Rubik,sans-serif;font-weight:700;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.25)"><img src="../logo.png" alt="" style="width:28px;height:28px;border-radius:50%;object-fit:cover">חזרה לאיששכולות</a>
