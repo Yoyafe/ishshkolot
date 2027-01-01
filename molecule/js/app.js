@@ -13,6 +13,8 @@ const COLORS = {
   'ezra-nashim':    { core: '#e8c9a0', glow: '#b9825a' },
   drawing:          { core: '#e0a85c', glow: '#c9862e' },
   quantum:          { core: '#7cc4e8', glow: '#3f7fb3' },
+  religions:        { core: '#bcd9ef', glow: '#5a8fb8' },
+  christianity:     { core: '#f0cf96', glow: '#dfaa5b' },
 };
 const PARENT_OF_MOON_GROUP = {
   'moon-kitatanach': 'kitatanach',

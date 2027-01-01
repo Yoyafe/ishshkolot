@@ -1,0 +1,18 @@
+<svg width="256" height="256" viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="40%" r="65%">
+      <stop offset="0%" stop-color="#2c2014"/>
+      <stop offset="100%" stop-color="#120d08"/>
+    </radialGradient>
+  </defs>
+  <circle cx="128" cy="128" r="128" fill="url(#bg)"/>
+
+  <!-- the Ichthys: the symbol the course itself opens with -->
+  <path d="M60 128 Q128 84 196 128 Q128 172 60 128 Z" fill="none" stroke="#f0cf96" stroke-width="6"/>
+  <path d="M186 120 l14 -10 l-4 18 l4 18 l-14 -10 Z" fill="#f0cf96"/>
+  <circle cx="96" cy="124" r="6" fill="#f0cf96"/>
+
+  <!-- eight-point rosette, echoing the hall and its sister site -->
+  <path d="M128 46 L130.4 54.1 L137.9 50.1 L133.9 57.6 L142 60 L133.9 62.4 L137.9 69.9 L130.4 65.9 L128 74 L125.6 65.9 L118.1 69.9 L122.1 62.4 L114 60 L122.1 57.6 L118.1 50.1 L125.6 54.1 Z"
+        fill="#7cc4e8"/>
+</svg>

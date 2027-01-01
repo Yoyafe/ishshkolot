@@ -1,0 +1,16 @@
+<svg width="256" height="256" viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="40%" r="65%">
+      <stop offset="0%" stop-color="#241a30"/>
+      <stop offset="100%" stop-color="#0d0a14"/>
+    </radialGradient>
+  </defs>
+  <circle cx="128" cy="128" r="128" fill="url(#bg)"/>
+
+  <!-- crescent -->
+  <path d="M150 62 a70 70 0 1 0 8 132 a58 58 0 1 1 -8 -132 Z" fill="#cbb3ff"/>
+
+  <!-- eight-point rosette (geometric star, not a single spike) -->
+  <path d="M192 74 L194.8 83.2 L203.3 78.7 L198.8 87.2 L208 90 L198.8 92.8 L203.3 101.3 L194.8 96.8 L192 106 L189.2 96.8 L180.7 101.3 L185.2 92.8 L176 90 L185.2 87.2 L180.7 78.7 L189.2 83.2 Z"
+        fill="#9166ff"/>
+</svg>

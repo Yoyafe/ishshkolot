@@ -32,7 +32,6 @@
     // these two aren't moon-pages of a separately-hosted site — they're
     // folders living inside the ishshkolot repo itself, so they count as
     // "ishshkolot" (the sun) rather than having a designed logo of their own
-    'islam': 'sun',
     'ezra-nashim': 'sun',
   };
 
@@ -48,6 +47,9 @@
     kitatanach: './assets/logos/kitatanach.png',
     drawing: './assets/logos/drawing.svg',
     quantum: './assets/logos/quantum.svg',
+    religions: './assets/logos/religions.svg',
+    islam: './assets/logos/islam.svg',
+    christianity: './assets/logos/christianity.svg',
   };
 
   function logoGroupFor(group){

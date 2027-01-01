@@ -1,0 +1,23 @@
+<svg width="256" height="256" viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="40%" r="65%">
+      <stop offset="0%" stop-color="#14202e"/>
+      <stop offset="100%" stop-color="#0a101d"/>
+    </radialGradient>
+  </defs>
+  <circle cx="128" cy="128" r="128" fill="url(#bg)"/>
+
+  <!-- outer ring: the hall that gathers the faiths -->
+  <circle cx="128" cy="128" r="96" fill="none" stroke="#7cc4e8" stroke-width="3" opacity="0.9"/>
+
+  <!-- eight-ray wind-rose (no single cross: eight full rays radiating together) -->
+  <g stroke="#dfaa5b" stroke-width="2.5" opacity="0.5">
+    <path d="M128 40 L128 216 M40 128 L216 128 M67 67 L189 189 M189 67 L67 189"/>
+  </g>
+
+  <!-- eight-point rosette star, the hall's mark -->
+  <path d="M128 58 L140.2 98.4 L177.5 78.5 L157.6 115.8 L198 128 L157.6 140.2 L177.5 177.5 L140.2 157.6 L128 198 L115.8 157.6 L78.5 177.5 L98.4 140.2 L58 128 L98.4 115.8 L78.5 78.5 L115.8 98.4 Z"
+        fill="#dfaa5b"/>
+
+  <circle cx="128" cy="128" r="9" fill="#f2ece1"/>
+</svg>

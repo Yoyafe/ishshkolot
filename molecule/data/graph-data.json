@@ -408,6 +408,16 @@
       "url": "../reishit-hanatzrut/",
       "desc": "קורס בן שישה פרקים על ראשית הנצרות — סמלים נסתרים, המפנה הקיסרי והאריאניות, והתנועות הדואליסטיות של ימי הביניים.",
       "category": "דתות"
+    },
+    {
+      "id": "religions",
+      "title": "היכל האמונות",
+      "group": "religions",
+      "kind": "site",
+      "val": 16,
+      "url": "#",
+      "desc": "צומת הדתות באיששכולות — שתי אמונות, שני עולמות: כיתתתיסלאם וראשית הנצרות.",
+      "category": "דתות"
     }
   ],
   "links": [
@@ -424,11 +434,6 @@
     {
       "source": "sun",
       "target": "recipes",
-      "kind": "hierarchy"
-    },
-    {
-      "source": "sun",
-      "target": "islam",
       "kind": "hierarchy"
     },
     {
@@ -708,6 +713,16 @@
     },
     {
       "source": "sun",
+      "target": "religions",
+      "kind": "hierarchy"
+    },
+    {
+      "source": "religions",
+      "target": "islam",
+      "kind": "hierarchy"
+    },
+    {
+      "source": "religions",
       "target": "christianity",
       "kind": "hierarchy"
     }
