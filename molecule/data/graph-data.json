@@ -398,6 +398,16 @@
       "url": "../greece-geology/",
       "desc": "הדרמה הטקטונית של יוון — הקשת ההלנית, קורינתוס, סנטוריני, מטאורה ודלפי ורעידות היסטוריות.",
       "category": "גיאוגרפיה היסטורית"
+    },
+    {
+      "id": "christianity",
+      "title": "ראשית הנצרות",
+      "group": "christianity",
+      "kind": "site",
+      "val": 12,
+      "url": "../reishit-hanatzrut/",
+      "desc": "קורס בן שישה פרקים על ראשית הנצרות — סמלים נסתרים, המפנה הקיסרי והאריאניות, והתנועות הדואליסטיות של ימי הביניים.",
+      "category": "דתות"
     }
   ],
   "links": [
@@ -695,6 +705,11 @@
     {
       "source": "sun",
       "target": "greece"
+    },
+    {
+      "source": "sun",
+      "target": "christianity",
+      "kind": "hierarchy"
     }
   ]
 }

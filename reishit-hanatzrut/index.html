@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ראשית הנצרות | איששכולות</title>
+  <meta name="description" content="קורס בן שישה פרקים על ראשית הנצרות: מכת יהודית נרדפת ועד דת אימפריה — סמלים סודיים, המפנה הקיסרי, האריאניות והתנועות הדואליסטיות של ימי הביניים.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ראשית הנצרות">
+  <meta property="og:description" content="קורס בן שישה פרקים על ראשית הנצרות — איששכולות.">
+  <meta property="og:url" content="https://yoyafe.github.io/ishshkolot/reishit-hanatzrut/">
+  <meta property="og:locale" content="he_IL">
+  <link rel="canonical" href="https://yoyafe.github.io/ishshkolot/reishit-hanatzrut/">
+  <link rel="icon" type="image/png" href="../favicon-32.png">
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --background: #0a101d;
+      --surface-container-low: #0e1626;
+      --surface-container: #111b2e;
+      --surface-container-high: #17243c;
+      --on-surface: #f2ece1;
+      --on-surface-variant: #9ba8bf;
+      --outline: #384d73;
+      --outline-variant: #21304d;
+      --primary: #dfaa5b;
+      --on-primary: #0a101d;
+      --primary-container: #2b261c;
+      --on-primary-container: #f5dcb0;
+      --secondary: #687a99;
+      --tertiary: #7cc4e8;
+      --error: #f27474;
+      --on-error: #1a0606;
+      --data-1: #dfaa5b;
+      --data-2: #7cc4e8;
+      --data-3: #52d19c;
+      --data-4: #e07a5f;
+      --data-context: #4a5d80;
+      --font-headline: 'Rubik', sans-serif;
+      --font-body: 'Rubik', sans-serif;
+      --font-label: 'Rubik', sans-serif;
+      --font-mono: 'Rubik', sans-serif;
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 9999px;
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-highlight: inset 0 1px 0 rgba(242, 236, 225, 0.05);
+      --brass-glow: radial-gradient(circle at 12% 14%, rgba(223, 170, 91, 0.09), transparent 46%);
+      --sky-tint: color-mix(in srgb, var(--tertiary) 12%, transparent);
+      --brass-tint: color-mix(in srgb, var(--primary) 14%, transparent);
+      --mint-tint: color-mix(in srgb, var(--data-3) 14%, transparent);
+      --coral-tint: color-mix(in srgb, var(--data-4) 14%, transparent);
+      --display-size: clamp(1.9rem, 1.45rem + 1.5vw, 2.65rem);
+      --headline-size: clamp(1.3rem, 1.12rem + 0.55vw, 1.65rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.2rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.15vw, 1.02rem);
+      --label-size: 0.78rem;
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --dur-short: 220ms;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip; margin: 0; padding: 0;
+      background-color: var(--background); color: var(--on-surface);
+      font-family: var(--font-body); font-size: var(--body-size); line-height: 1.6;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+    :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+    .page-grid { display: grid; gap: var(--space-lg); padding: var(--space-lg); max-width: 1240px; margin: 0 auto; overflow: hidden; }
+    .page-grid * { min-width: 0; }
+    .site-topbar { margin-bottom: 0.25rem; }
+    .site-topbar a.back-link {
+      color: var(--tertiary); text-decoration: none; font-family: var(--font-label); font-size: 0.85rem;
+      border: var(--hairline-strong); padding: 0.4rem 1rem; border-radius: var(--rounded-full); display: inline-flex; align-items: center; gap: 0.4rem;
+      transition: border-color .15s ease, color .15s ease;
+    }
+    .site-topbar a.back-link:hover { border-color: var(--tertiary); color: var(--on-surface); }
+    .hero-header { background-color: var(--background); background-image: var(--brass-glow); border-bottom: var(--hairline); padding-bottom: var(--space-lg); }
+    .coord-label { font-family: var(--font-mono); font-size: var(--label-size); color: var(--tertiary); display: inline-flex; align-items: center; gap: var(--space-sm); flex-wrap: wrap; }
+    .title { font-family: var(--font-headline); font-weight: 500; font-size: var(--display-size); line-height: 1.12; color: var(--on-surface); margin: var(--space-sm) 0 var(--space-xs); }
+    .brass-accent { color: var(--primary); font-style: normal; }
+    .deck-lead { color: var(--on-surface-variant); max-width: 72ch; margin: 0; font-size: var(--subhead-size); line-height: 1.55; }
+    .panel { background: var(--surface-container); border: var(--hairline); box-shadow: var(--panel-highlight); border-radius: var(--rounded-lg); padding: var(--space-lg); }
+    .panel-compact { background: var(--surface-container); border: var(--hairline); box-shadow: var(--panel-highlight); border-radius: var(--rounded-lg); padding: var(--space-md); }
+    .observation-well { background: var(--background); border: var(--hairline); border-radius: var(--rounded); padding: var(--space-md); }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: var(--space-md); }
+    .kpi-card { background: var(--surface-container-low); border: var(--hairline); box-shadow: var(--panel-highlight); border-radius: var(--rounded-lg); padding: var(--space-md) var(--space-lg); display: flex; flex-direction: column; gap: var(--space-xs); }
+    .kpi-label { font-size: var(--label-size); color: var(--on-surface-variant); font-weight: 500; }
+    .kpi-value { font-family: var(--font-headline); font-weight: 500; font-size: clamp(1.55rem, 1.3rem + 0.8vw, 2.05rem); line-height: 1.1; color: var(--on-surface); font-variant-numeric: tabular-nums; }
+    .kpi-sub { font-size: 0.84rem; color: var(--tertiary); }
+
+    /* Chapter (course) tab-bar — sticky so it's always reachable */
+    .chapter-nav { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--background) 92%, transparent); backdrop-filter: blur(6px); padding: 0.75rem 0; margin: 0 calc(-1 * var(--space-lg)); padding-inline: var(--space-lg); border-bottom: var(--hairline); }
+    .tab-bar { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
+    .tab-btn {
+      min-height: 44px; padding: var(--space-sm) var(--space-md); background: var(--surface-container-low); color: var(--on-surface-variant);
+      border: var(--hairline); border-radius: var(--rounded); font-size: 0.9rem; font-weight: 500; cursor: pointer; display: inline-flex; align-items: center; gap: var(--space-sm);
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .tab-btn:hover { background: var(--surface-container-high); color: var(--on-surface); }
+    .tab-btn[aria-selected="true"] { background: var(--primary); color: var(--on-primary); font-weight: 600; box-shadow: 0 0 0 1px var(--primary); }
+    .tab-btn .chnum { font-family: var(--font-mono); opacity: .8; }
+    .tab-panel { display: none; gap: var(--space-lg); }
+    .tab-panel.active { display: grid; animation: panelFade var(--dur-short) var(--ease-out); }
+    @keyframes panelFade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-sm); border-bottom: var(--hairline); padding-bottom: var(--space-sm); margin-bottom: var(--space-md); }
+    .section-title { font-family: var(--font-headline); font-weight: 500; font-size: var(--headline-size); color: var(--on-surface); margin: 0; }
+    .section-deck { font-size: var(--label-size); color: var(--primary); font-weight: 500; }
+    .badge { display: inline-flex; align-items: center; gap: var(--space-xs); border-radius: var(--rounded); padding: 0.2rem 0.55rem; font-size: var(--label-size); font-weight: 600; line-height: 1.3; }
+    .badge-a { background: var(--brass-tint); color: var(--primary); border: 1px solid color-mix(in srgb, var(--primary) 40%, transparent); }
+    .badge-b { background: var(--sky-tint); color: var(--tertiary); border: 1px solid color-mix(in srgb, var(--tertiary) 40%, transparent); }
+    .badge-c { background: var(--mint-tint); color: var(--data-3); border: 1px solid color-mix(in srgb, var(--data-3) 40%, transparent); }
+    .chapter-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: var(--space-lg); }
+    .chapter-grid p { color: var(--on-surface); line-height: 1.75; margin: 0 0 0.9rem; }
+    .chapter-grid p:last-child { margin-bottom: 0; }
+    .chapter-grid h3 { font-family: var(--font-headline); color: var(--on-primary-container); font-size: 1.15rem; margin: 0 0 0.6rem; }
+    .chapter-grid .deck { color: var(--on-surface-variant); font-size: 0.9rem; margin: 0 0 0.9rem; }
+    .chapter-grid ul { padding-inline-start: 1.3rem; margin: 0 0 0.9rem; }
+    .chapter-grid li { margin-bottom: 0.4rem; line-height: 1.6; }
+    .chapter-grid strong { color: var(--on-primary-container); }
+
+    .resources-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+    .resource-card {
+      background: var(--surface-container-low); border: var(--hairline); border-radius: var(--rounded-lg);
+      padding: 1.1rem 1.2rem; display: flex; flex-direction: column; gap: 0.5rem; text-decoration: none; color: var(--on-surface);
+      transition: border-color .15s ease, transform .15s ease;
+    }
+    .resource-card.flip-card { cursor: pointer; }
+    .resource-card .r-icon { font-size: 1.5rem; }
+    .resource-card .r-title { font-family: var(--font-headline); font-size: 1.05rem; color: var(--on-primary-container); }
+    .resource-card .r-desc { font-size: 0.85rem; color: var(--on-surface-variant); line-height: 1.5; }
+    .resource-card .r-go { font-size: 0.8rem; color: var(--tertiary); font-family: var(--font-label); margin-top: auto; }
+    .resource-card audio, .resource-card video { width: 100%; margin-top: 0.3rem; border-radius: var(--rounded); }
+    .resource-card .r-video-wrap { position: relative; width: 100%; padding-top: 56.25%; margin-top: 0.3rem; border-radius: var(--rounded); overflow: hidden; background: #000; }
+    .resource-card .r-video-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .resource-card img.r-img { width: 100%; border-radius: var(--rounded); border: var(--hairline); margin-top: 0.3rem; }
+    .resource-card .r-actions { display: flex; gap: 0.6rem; margin-top: auto; flex-wrap: wrap; align-items: center; }
+    .resource-card .r-actions a { font-size: 0.78rem; color: var(--on-surface-variant); font-family: var(--font-label); text-decoration: underline; }
+    .resources-note { margin-top: 1.25rem; font-size: 0.82rem; color: var(--on-surface-variant); line-height: 1.6; background: var(--surface-container-low); border: var(--hairline); border-radius: var(--rounded); padding: 0.9rem 1.1rem; }
+    .resources-note strong { color: var(--on-primary-container); }
+
+    /* quote / aside callouts */
+    .callout { background: var(--background); border: var(--hairline); border-inline-start: 3px solid var(--primary); border-radius: var(--rounded); padding: var(--space-md); margin: 0.5rem 0; }
+    .callout.sky { border-inline-start-color: var(--tertiary); }
+    .callout.mint { border-inline-start-color: var(--data-3); }
+    .callout-label { font-size: var(--label-size); color: var(--primary); font-weight: 600; margin-bottom: 0.3rem; }
+    .callout.sky .callout-label { color: var(--tertiary); }
+    .callout.mint .callout-label { color: var(--data-3); }
+
+    .timeline { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+    .timeline li { display: grid; grid-template-columns: 5.5rem 1fr; gap: 0.8rem; align-items: baseline; padding: 0.5rem 0; border-bottom: var(--hairline); }
+    .timeline li:last-child { border-bottom: none; }
+    .timeline .t-year { font-family: var(--font-mono); font-weight: 700; color: var(--primary); font-size: 0.92rem; }
+    .timeline .t-text { color: var(--on-surface); line-height: 1.55; }
+
+    .compare-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: var(--space-md); }
+    .compare-card { background: var(--background); border: var(--hairline-strong); border-radius: var(--rounded-lg); padding: var(--space-md); }
+    .compare-card h4 { margin: 0 0 0.6rem; font-family: var(--font-headline); font-size: 1rem; color: var(--on-primary-container); }
+    .compare-card ul { margin: 0; padding-inline-start: 1.1rem; }
+    .compare-card li { margin-bottom: 0.4rem; font-size: 0.92rem; line-height: 1.55; }
+
+    /* Mind maps: interactive, collapsible, flowing right-to-left */
+    .mm-unit-head { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.75rem; }
+    .mm-unit-title { font-family: var(--font-headline); font-size: 1rem; color: var(--on-primary-container); }
+    .mm-wrap { position: relative; overflow: auto; max-height: 70vh; background: var(--background); border: var(--hairline); border-radius: var(--rounded-lg); padding: 1.25rem 1rem; }
+    .mm-canvas { position: relative; direction: rtl; }
+    .mm-node-wrap { position: absolute; display: flex; align-items: center; gap: 0.4rem; transition: top .2s ease, right .2s ease; }
+    .mm-node { position: relative; font-family: var(--font-body); font-size: 0.86rem; line-height: 1.35; color: var(--on-surface); background: var(--surface-container-high); border: var(--hairline-strong); border-radius: var(--rounded-lg); padding: 0.55rem 0.9rem; white-space: normal; max-width: 250px; }
+    .mm-node[data-depth="0"] { background: var(--brass-tint); border-color: color-mix(in srgb, var(--primary) 55%, transparent); font-weight: 600; font-size: 0.95rem; max-width: 220px; }
+    .mm-node[data-depth="1"] { background: var(--sky-tint); border-color: color-mix(in srgb, var(--tertiary) 45%, transparent); font-weight: 500; }
+    .mm-node[data-depth="2"] { background: var(--mint-tint); border-color: color-mix(in srgb, var(--data-3) 40%, transparent); }
+    .mm-node[data-depth="3"] { background: var(--surface-container-low); font-size: 0.82rem; color: var(--on-surface-variant); }
+    .mm-toggle {
+      flex: 0 0 auto; width: 1.4rem; height: 1.4rem; border-radius: 50%; border: var(--hairline-strong); background: var(--surface-container);
+      color: var(--tertiary); cursor: pointer; font-size: 0.75rem; line-height: 1; display: flex; align-items: center; justify-content: center;
+      transition: background-color .15s ease, transform .15s ease;
+    }
+    .mm-toggle:hover { background: var(--surface-container-high); }
+    .mm-toggle[aria-expanded="true"] svg { transform: rotate(90deg); }
+    .mm-toggle svg { width: 0.6rem; height: 0.6rem; transition: transform .15s ease; fill: currentColor; }
+    .mm-leaf-spacer { width: 1.4rem; flex: 0 0 auto; }
+    .mm-lines { position: absolute; inset: 0; pointer-events: none; overflow: visible; }
+    .mm-lines path { fill: none; stroke-width: 1.6; }
+    .sources-footer { border-top: var(--hairline); padding-top: var(--space-lg); margin-top: var(--space-md); color: var(--on-surface-variant); font-size: 0.85rem; line-height: 1.65; }
+    .sources-footer ol { padding-inline-start: 1.3rem; }
+    .sources-footer li { margin-bottom: 0.3rem; }
+    .sources-footer a { color: var(--tertiary); }
+
+    /* Image page-flip viewer (comic / infographic), shared mechanic + synthesized page-turn sound */
+    .flip-reader-overlay { position: fixed; inset: 0; z-index: 999; background: rgba(5,8,14,.94); display: flex; flex-direction: column; }
+    .flip-reader-overlay[hidden] { display: none; }
+    .flip-reader-bar { display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 1rem; background: var(--surface-container); border-bottom: var(--hairline); }
+    .flip-reader-title { font-family: var(--font-headline); color: var(--on-surface); font-size: 1rem; flex: 1; text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .flip-reader-close, .flip-reader-mute { background: none; border: var(--hairline); color: var(--on-surface-variant); border-radius: var(--rounded-full); width: 2.3rem; height: 2.3rem; cursor: pointer; font-size: 1rem; flex: 0 0 auto; }
+    .flip-reader-close:hover, .flip-reader-mute:hover { border-color: var(--tertiary); color: var(--on-surface); }
+    .flip-reader-body { flex: 1; position: relative; display: flex; flex-direction: column; min-height: 0; }
+    .flip-page-frame { flex: 1; position: relative; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 1.25rem; }
+    .flip-stage { position: relative; perspective: 2600px; }
+    .flip-stage img { display: block; max-width: 100%; max-height: calc(100vh - 170px); border-radius: 4px; box-shadow: 0 20px 60px -12px rgba(0,0,0,.6); background: #fff; }
+    .flip-leaf { position: absolute; inset: 0; transform-style: preserve-3d; z-index: 5; }
+    .flip-leaf .flip-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; overflow: hidden; border-radius: 4px; }
+    .flip-leaf .flip-face.back { transform: rotateY(180deg); }
+    .flip-leaf .flip-face img { max-height: calc(100vh - 170px); }
+    .flip-leaf .flip-shade { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .35s; background: linear-gradient(90deg, #0000, #00000055); border-radius: 4px; }
+    .flip-nav { position: absolute; top: 0; bottom: 0; width: 32%; background: none; border: 0; cursor: pointer; color: transparent; z-index: 2; }
+    .flip-nav:hover { color: rgba(255,255,255,.12); font-size: 2rem; display: flex; align-items: center; justify-content: center; }
+    .flip-nav.prev { right: 0; }
+    .flip-nav.next { left: 0; }
+    .flip-reader-footer { text-align: center; padding: 0.6rem; color: var(--on-surface-variant); font-family: var(--font-label); font-size: 0.82rem; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::as { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+    }
+  </style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZR785708GC"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-ZR785708GC');</script>
+</head>
+<body>
+  <div class="page-grid">
+    <div class="site-topbar"><a class="back-link" href="../">&#8592; איששכולות</a></div>
+
+    <header class="hero-header">
+      <div class="coord-label">
+        <span>קורס אינטראקטיבי · שישה פרקים</span>
+        <span>·</span>
+        <bdi dir="ltr">30–1244 CE</bdi>
+      </div>
+      <h1 class="title">ראשית <span class="brass-accent">הנצרות</span></h1>
+      <p class="deck-lead">
+        כיצד הפכה כת יהודית-נוצרית נרדפת וסודית מעבר הירדן לאימפריה דתית ופוליטית חובקת עולם — שהכריזה על מייסדיה המקוריים ככופרים, ותפסה את מעמדה באמצעות זיוף מסמכים קיסריים? מסע דרך הסמלים הנסתרים, המפנה הקיסרי, האריאניות הגרמאנית והתנועות הדואליסטיות של ימי הביניים.
+      </p>
+      <div class="kpi-grid" style="margin-top: var(--space-lg);">
+        <div class="kpi-card">
+          <span class="kpi-label">טווח הזמן הנסקר</span>
+          <span class="kpi-value" dir="ltr">30–1244</span>
+          <span class="kpi-sub">מצליבת ישו ועד נפילת מונטסגור הקתרית</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">זרמים וכתות שנסקרו</span>
+          <span class="kpi-value">9</span>
+          <span class="kpi-sub">מאביונים ונצרים ועד קתרים ואלביגנזים</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">מפנה מכונן</span>
+          <span class="kpi-value" dir="ltr">313/325</span>
+          <span class="kpi-sub">צו מילאנו וועידת ניקיאה</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">מקורות מחקר</span>
+          <span class="kpi-value">300+</span>
+          <span class="kpi-sub">מאיקונוקלאזם ועד האינקוויזיציה</span>
+        </div>
+      </div>
+    </header>
+
+    <nav class="chapter-nav">
+      <div class="tab-bar" role="tablist" aria-label="בחירת פרק">
+        <button class="tab-btn" role="tab" aria-selected="true" data-tab="ch0"><span class="chnum">פתיחה</span></button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="ch1"><span class="chnum">א׳</span> שורשים וסמלים נסתרים</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="ch2"><span class="chnum">ב׳</span> מהדג לכי-רו</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="ch3"><span class="chnum">ג׳</span> המפנה הקיסרי</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="ch4"><span class="chnum">ד׳</span> כתות וכפירות</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="ch5"><span class="chnum">ה׳</span> סיכום ומקורות</button>
+      </div>
+    </nav>
+
+    <!-- ===================== פתיחה ===================== -->
+    <div class="tab-panel active" data-panel="ch0">
+      <section class="panel">
+        <div class="section-head">
+          <h3 class="section-title">מבוא ויעדי הלמידה</h3>
+          <span class="section-deck">לפני שמתחילים</span>
+        </div>
+        <div class="chapter-grid">
+          <div>
+            <p>
+              כיום הצלב מזוהה לחלוטין עם הנצרות — אך בנצרות המוקדמת הוא נתפס כמכשיר הוצאה להורג אכזרי ומשפיל של האימפריה הרומית, ולא כסמל דתי כלל. כיצד אם כן עבר העולם הנוצרי מכת סודית שהשתמשה בסמלים מוצפנים (הדג, העוגן) אל אימפריה שאימצה את כלי ההוצאה להורג שלה עצמה כסמל ניצחון וסמכות?
+            </p>
+            <p>
+              שיעור זה מוליך במסע דרך התפתחות הזרמים השונים בנצרות הקדומה ובימי הביניים — מהפיצול הראשוני בין כתות יהודיות-נוצריות לתנועות גנוסטיות, דרך המפנה האריאני והמרת השבטים הגרמאניים, ועד תנועות הכפירה הדואליסטיות שדוכאו באש האינקוויזיציה.
+            </p>
+          </div>
+          <div>
+            <h3>יעדי הלמידה המרכזיים</h3>
+            <ul>
+              <li>להבין את התפתחות הזרמים היהודיים-נוצריים המוקדמים והמעבר מסמלים סודיים קדומים אל הצלב.</li>
+              <li>לנתח את המפנה האריאני, המרת השבטים הגרמאניים והמחלוקות הכריסטולוגיות באימפריה הביזנטית.</li>
+              <li>להשוות בין התנועות הדואליסטיות של ימי הביניים: הפאוליקיאנים, הבוגומילים והקתרים.</li>
+              <li>לחשוף את מנגנון הזיוף המשפטי («מתנת קונסטנטינוס») שבאמצעותו תפסה בישופות רומא את מעמד הבכורה.</li>
+              <li>לבחון את צמיחת מנגנוני הרדיפה האלימים והקמת האינקוויזיציה כנגד הכתות הפורשות.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===================== פרק א ===================== -->
+    <div class="tab-panel" data-panel="ch1">
+      <section class="panel">
+        <div class="section-head">
+          <h3 class="section-title">פרק א׳ — שורשים יהודיים וסמלים נסתרים</h3>
+          <span class="section-deck">המאות ה-1 עד ה-4 לספירה</span>
+        </div>
+        <p class="deck" style="color: var(--on-surface-variant); margin: -0.4rem 0 1rem;">
+          בראשית דרכה לא הייתה הנצרות מקשה אחת, אלא פסיפס מורכב של קהילות בעלות תפיסות עולם מנוגדות — והצלב, שכיום מזוהה עמה לחלוטין, כלל לא שימש כסמל בשלב זה.
+        </p>
+        <div class="chapter-grid">
+          <div>
+            <h3>הזרמים היהודיים-נוצריים</h3>
+            <p>
+              <strong>האביונים (Ebionites):</strong> פעלו במאות 1–4 באזור עבר הירדן, פלשתינה וסוריה. שמם נגזר מהמילה העברית «עניים». הם החזיקו בתפיסה אדופציוניסטית — דחו לחלוטין את אלוהותו של ישו ואת קיומו המוקדם, וראו בו אדם ילוד אשה וצדיק במצוות ש«אומץ» על ידי האל בטבילת הירדן. הקפידו על ברית מילה, שבת, טהרה וצמחונות, ודחו את אגרות פאולוס (אותו החשיבו ככופר).
+            </p>
+            <p>
+              <strong>הנצרים (Nazarenes):</strong> כת יהודית-נוצרית נפרדת שפיתחה תפיסה מאוזנת יותר — קיבלו את הולדת הבתולה ואת אלוהות ישו, אך המשיכו לשמור על תורת משה לצד האמונה בברית החדשה.
+            </p>
+            <h3>מרקיון והגנוסטיקה: שלילת החומר</h3>
+            <p>
+              באמצע המאה השנייה הציע מרקיון תיאולוגיה רדיקלית שקראה לניתוק מוחלט מהיהדות: קיומם של שני אלים — אל התנ"ך (הדמיורגוס), נחות וקשוח, בורא החומר; לעומת אל הרחמים של הברית החדשה. מרקיון החזיק בתפיסה דוקטית — ישו לא עטה בשר ודם אמיתיים אלא הופיע כרוח בדמות אדם. התנועות הגנוסטיות חלקו תפיסה זו, וטענו כי הגאולה מושגת באמצעות «גנוסיס» (דעת סודית) המשחררת את הניצוץ האלוהי הלכוד בגוף החומרי.
+            </p>
+          </div>
+          <div>
+            <h3>מתי נולד הצלב כסמל?</h3>
+            <p>
+              במקום הצלב, השתמשו הנוצרים הראשונים בסמלים מוצפנים וסודיים, שאפשרו זיהוי הדדי בין נרדפים מבלי לעורר את חשד השלטונות:
+            </p>
+            <ul>
+              <li><strong>הדג (Ichthys – IXΘΥΣ):</strong> ראשי תיבות ביוונית של «ישו המשיח, בן אלוהים, מושיע».</li>
+              <li><strong>העוגן:</strong> ייצג תקווה ויציבות, והכיל בתוכו צורה מוצפנת של צלב.</li>
+              <li><strong>הרועה הטוב:</strong> דמות רועה הנושא שה על כתפיו — חמלה והדרכה רוחנית.</li>
+            </ul>
+            <div class="callout">
+              <div class="callout-label">נקודת מפנה</div>
+              המעבר אל הצלב כסמל מרכזי התרחש רק במאה הרביעית, בעקבות המרת קונסטנטינוס והפיכת הנצרות לדת מועדפת. משהוצאות להורג בצליבה הופסקו, הפך הצלב מסמל גנות ובושה לסמל ניצחון וסמכות קיסרית — נושא שנרחיב עליו בפרק ב׳.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="section-head">
+          <h3 class="section-title">מפת מושגים אינטראקטיבית</h3>
+          <span class="section-deck">התפתחות הזרמים והכתות בנצרות הקדומה — לחצו להרחבה</span>
+        </div>
+        <div class="mm-wrap" id="mmMain"></div>
+        <div class="resources-note">
+          <strong>טיפ:</strong> לחצו על החיצים הכחולים לפתיחת כל ענף. המפה המלאה — כולל זרמי ימי הביניים — מופיעה שוב בפרק ה׳ (סיכום).
+        </div>
+      </section>
+    </div>
+
+    <!-- ===================== פרק ב ===================== -->
+    <div class="tab-panel" data-panel="ch2">
+      <section class="panel">
+        <div class="section-head">
+          <h3 class="section-title">פרק ב׳ — מהדג (Ichthys) אל הכי-רו הקיסרי</h3>
+          <span class="section-deck">המאה ה-4 — מסמל מחתרתי לסמל אימפריאלי</span>
+        </div>
+        <div class="chapter-grid">
+          <div>
+            <h3>מונוגרמת הכי-רו (☧)</h3>
+            <p>
+              מונוגרמת הכי-רו (<bdi dir="ltr">Chi-Rho</bdi>, ☧) נוצרה משילוב שתי האותיות היווניות הראשונות במילה «כריסטוס» (Χριστός) — <bdi dir="ltr">Χ</bdi> (כי) ו-<bdi dir="ltr">Ρ</bdi> (רו). בניגוד לסמל הדג המוצפן, מונוגרמה זו לא נועדה להסתיר — היא הוצגה בגלוי כדגל ניצחון.
+            </p>
+            <div class="callout sky">
+              <div class="callout-label">חלומו של קונסטנטינוס (312 לספירה, לפי קרב גשר מילביוס)</div>
+              שני מקורות עיקריים מספרים את הסיפור בשתי גרסאות שונות: לקטנטיוס (סמוך לאירוע) מתאר חלום שבו נצטווה הקיסר לסמן את מגיני חייליו בסימן «צ'י-רו» (<bdi dir="ltr">Staurogram</bdi>/<bdi dir="ltr">Tau-Rho</bdi> לפי חלק מהחוקרים); אוסביוס (כעשרים שנה מאוחר יותר) מתאר חזון יום שבו ראה קונסטנטינוס צלב של אור בשמיים עם הכיתוב «בסימן זה תנצח» (<bdi dir="ltr">In hoc signo vinces</bdi>).
+            </div>
+            <p>
+              לאחר הניצחון, קונסטנטינוס אימץ את הסמל כ<bdi dir="ltr">Labarum</bdi> — דגל הלגיון הקיסרי — וכך הפך סימן שהיה עלול להיחשד כסימן כת נרדפת, לסמל הניצחון הרשמי של האימפריה כולה.
+            </p>
+          </div>
+          <div>
+            <h3>מהלאברום לחצר הרוסית בירושלים</h3>
+            <p>
+              מונוגרמת הכי-רו המשיכה ללוות מסורות נוצריות שונות לאורך הדורות, עד שהתגלגלה — במאה ה-19 — לסמלה של <strong>החברה האימפריאלית האורתודוקסית הפלסטינית הרוסית</strong> (ИППО/IPPO), שפעלה בירושלים למען עולי הרגל הרוסים. בסמל המשולב מופיעות גם האותיות אלפא ואומגא, וכן פסוק מישעיהו (ס"ב, א) בעברית וברוסית.
+            </p>
+            <div class="callout mint">
+              <div class="callout-label">קריאה מלאה</div>
+              עמוד מלא ומאויר על מונוגרמת הכי-רו, חלום קונסטנטינוס והחצר הרוסית בירושלים — כולל ציר זמן (246 לפנה"ס–2026) וביבליוגרפיה מקושרת של כעשרה מקורות — מחכה לכם בכרטיסייה הבאה.
+            </div>
+          </div>
+        </div>
+        <div class="resources-grid" style="margin-top: var(--space-md);">
+          <a class="resource-card" href="deep-reads/chi-rho-symbol.html" target="_blank" rel="noopener">
+            <span class="r-icon">&#128220;</span>
+            <span class="r-title">סמל שתי האותיות: מראשית הנצרות אל מגרש הרוסים</span>
+            <span class="r-desc">עמוד קריאה מלא — הדמויות, הסמל, חלום קונסטנטינוס, המסורת המזרחית-אורתודוקסית, וגורל מבני המגרש הרוסי בירושלים עד 2026.</span>
+            <span class="r-go">פתיחה בכרטיסייה חדשה ←</span>
+          </a>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===================== פרק ג ===================== -->
+    <div class="tab-panel" data-panel="ch3">
+      <section class="panel">
+        <div class="section-head">
+          <h3 class="section-title">פרק ג׳ — המפנה הקיסרי וההתנצרות הגרמאנית</h3>
+          <span class="section-deck">313–451 לספירה</span>
+        </div>
+        <div class="chapter-grid">
+          <div>
+            <h3>הפרדוקס הקיסרי</h3>
+            <p>
+              אחת התופעות המרתקות בהיסטוריה של הנצרות היא שאלת המרתו של הקיסר הרומאי הראשון שהתנצר — קונסטנטינוס הגדול. אף שהעניק חופש פולחן לנוצרים ב<strong>צו מילאנו</strong> (313) וכינס את <strong>ועידת ניקיאה הראשונה</strong> (325) שהוקיעה את האריאניות, הקיסר עצמו נטבל על ערש דוויו בשנת 337 דווקא על ידי אאוסביוס מניקומדיה — מנהיג הסיעה האריאנית!
+            </p>
+            <div class="compare-grid">
+              <div class="compare-card">
+                <h4>האמונה האריאנית (אריוס)</h4>
+                <ul>
+                  <li>מושג יווני: <bdi dir="ltr">Homoiousios</bdi> (הומו-יוסיאוס) — "דומה בעצמותו".</li>
+                  <li>טבעו של הבן (ישו): דרגה פחותה של אלוהות, כפוף לאב.</li>
+                  <li>יחס לזמן: נברא מאין, "היה זמן שבו הבן לא היה קיים".</li>
+                </ul>
+              </div>
+              <div class="compare-card">
+                <h4>האמונה הניקאית (אתנסיוס)</h4>
+                <ul>
+                  <li>מושג יווני: <bdi dir="ltr">Homoousios</bdi> (הומו-אוסיאוס) — "מאותם עצם".</li>
+                  <li>טבעו של הבן (ישו): שווה וזהה לחלוטין למהות האב.</li>
+                  <li>יחס לזמן: נצחי כאל האב, התקיים תמיד ללא נקודת התחלה.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div>
+            <h3>וולפילה והמיסיון לגותים</h3>
+            <p>
+              המורשת האריאנית עברה אל השבטים הגרמאניים מעבר לגבולות האימפריה, דרך הבישוף <strong>וולפילה (Ulfilas)</strong>, שהוסמך ב-341 על ידי אאוסביוס מניקומדיה. וולפילה יצא למשימת מיסיון בקרב הגותים, המציא עבורם אלפבית גותי מיוחד ותרגם את כתבי הקודש ללשונם.
+            </p>
+            <p>
+              השבטים הגרמאניים — הוויזיגותים, האוסטרוגותים, הוונדלים ואחרים — אימצו את הנצרות האריאנית במאות ה-4 וה-5. אימוץ זה שימש מנגנון הגנה זהותי ותרבותי: כשהשבטים פלשו לתחומי האימפריה המערבית והקימו בה ממלכות, האמונה האריאנית הבדילה אותם מהאוכלוסייה הרומית-לטינית המקומית שהחזיקה באמונה הניקאית-קתולית.
+            </p>
+            <div class="callout">
+              <div class="callout-label">מהדוגמה לזהות</div>
+              מה שהחל כוויכוח תיאולוגי דק על מילה יוונית אחת (האם הבן "דומה" לאב או "מאותו עצם") הפך, תוך דור אחד, לקו השבר האתני שהבדיל כובשים גרמאניים מהאוכלוסייה הרומית הכבושה.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="section-head">
+          <h3 class="section-title">אינפוגרפיקה: התיאולוגיה שעיצבה את מפת אירופה</h3>
+          <span class="section-deck">8 עמודים — לחצו לדפדוף</span>
+        </div>
+        <div class="resources-grid">
+          <div class="resource-card flip-card" onclick="openFlipViewer('theology', 'התיאולוגיה שעיצבה את מפת אירופה')" role="button" tabindex="0" onkeydown="if(event.key==='Enter')openFlipViewer('theology','התיאולוגיה שעיצבה את מפת אירופה')">
+            <span class="r-icon">&#128202;</span>
+            <span class="r-title">מהדוגמה לזהות: כיצד עיצבה התיאולוגיה את מפת אירופה</span>
+            <span class="r-desc">הניצוץ התיאולוגי (הומויוסיוס מול הומואוסיוס), הפרדוקס הקיסרי, וולפילה והתרגום הגותי, הפרנקים כחריג, ומפת הממלכות האריאניות שפוצלה את אירופה המערבית.</span>
+            <span class="r-go">דפדוף בעמודים ←</span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===================== פרק ד ===================== -->
+    <div class="tab-panel" data-panel="ch4">
+      <section class="panel">
+        <div class="section-head">
+          <h3 class="section-title">פרק ד׳ — כתות וכפירות של ימי הביניים</h3>
+          <span class="section-deck">המאה ה-7 עד ה-14 — התנועות הדואליסטיות ודיכוין</span>
+        </div>
+        <div class="chapter-grid">
+          <div>
+            <h3>שאלת היסוד: מי ברא את העולם?</h3>
+            <p>
+              רצף של תנועות כפירה דואליסטיות ערער על המבנה הכנסייתי באירופה של ימי הביניים — כולן התמודדו עם אותה שאלה מטרידה: אם העולם החומרי מלא סבל ורוע, כיצד ייתכן שאל טוב ויחיד ברא אותו?
+            </p>
+            <div class="timeline">
+              <li><span class="t-year" dir="ltr">מאה 7</span><span class="t-text"><strong>הפאוליקיאנים:</strong> ארמניה ומזרח אנטוליה. דחו את היררכיית הכנסייה, המזבח והאיקונות; תנועה לוחמנית ששיתפה פעולה עם הח'ליפות העבאסית עד תבוסתם במאה ה-9.</span></li>
+              <li><span class="t-year" dir="ltr">מאה 10</span><span class="t-text"><strong>הבוגומילים:</strong> בולגריה. דואליזם ממותן — שטנאל, הבן הבכור המורד, ברא את העולם החומרי; ישו נשלח לשבור את כוחו. דחו את הצלב, הסקרמנטים והתנ"ך.</span></li>
+              <li><span class="t-year" dir="ltr">מאות 12–13</span><span class="t-text"><strong>הקתרים/אלביגנזים:</strong> דרום צרפת וצפון איטליה. «מאמינים» ו«מושלמים» (Perfecti) שעברו את סקרמנט ה-Consolamentum ואימצו פרישות, צמחונות והימנעות מנכסים.</span></li>
+              <li><span class="t-year" dir="ltr">1209–1229</span><span class="t-text"><strong>מסע הצלב האלביגנזי:</strong> הוכרז על ידי האפיפיור אינוקנטיוס השלישי — מסע צלב פנימי בתוך אירופה, טבח בעשרות אלפי קתרים ב-Languedoc.</span></li>
+              <li><span class="t-year" dir="ltr">1244</span><span class="t-text"><strong>נפילת מונטסגור:</strong> 205 «מושלמים» קתרים הועלו על המוקד ביום אחד; עד אמצע המאה ה-14 חוסלה התנועה הקתרית כמעט לחלוטין.</span></li>
+            </div>
+          </div>
+          <div>
+            <h3>הזיוף שהקנה לכנסייה את אירופה</h3>
+            <p>
+              כדי להפוך את בכורת הכבוד של בישופות רומא (בתוך <strong>הפנטארכיה</strong> — חמשת הפטריארכים השווים) לעליונות משפטית וטריטוריאלית מוחלטת, נפנה הממסד הפאפאלי לשימוש במסמכים מזויפים:
+            </p>
+            <ul>
+              <li><strong>מתנת קונסטנטינוס</strong> (<bdi dir="ltr">Donatio Constantini</bdi>): חוברה ברומא באמצע המאה ה-8, וייחסה לקונסטנטינוס הענקת עליונות רוחנית על ארבע הפטריארכיות המזרחיות, וריבונות חילונית על רומא, איטליה והמחוזות המערביים.</li>
+              <li><strong>הדקרטאלים המזויפים של פסאודו-איסידורוס</strong> (מאה 9, צרפת): שילבו את «מתנת קונסטנטינוס» עם עשרות אגרות אפיפיוריות מומצאות, כדי לרכז את כל הסמכות המשפטית בידי האפיפיור.</li>
+            </ul>
+            <p>
+              הזיוף נחשף רק במאה ה-15, כשההומניסט האיטלקי <strong>לורנצו ואלה</strong> הוכיח (1439–1440) באופן בלתי ניתן להפרכה כי המסמך מאוחר, בהציגו אנכרוניזמים לשוניים והיסטוריים בולטים.
+            </p>
+            <div class="callout">
+              <div class="callout-label">מזיוף לרדיפה</div>
+              האיום שהציבו התנועות הדואליסטיות, יחד עם הסמכות שנרכשה בזיוף, הוביל את הכנסייה להקים את האינקוויזיציה (1184/1233) — בית דין מיוחד שהשתמש בעינויים, החרמת רכוש והעלאה המונית על המוקד.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="section-head">
+          <h3 class="section-title">קומיקס: השאלה שפיצלה את הנצרות</h3>
+          <span class="section-deck">5 עמודים — לחצו לדפדוף</span>
+        </div>
+        <div class="resources-grid">
+          <div class="resource-card flip-card" onclick="openFlipViewer('comic', 'השאלה שפיצלה את הנצרות')" role="button" tabindex="0" onkeydown="if(event.key==='Enter')openFlipViewer('comic','השאלה שפיצלה את הנצרות')">
+            <span class="r-icon">&#128214;</span>
+            <span class="r-title">השאלה שפיצלה את הנצרות</span>
+            <span class="r-desc">שני חוקרים עוקבים אחר שאלת מקור הרוע — מהגנוסטיקה ועד הקתרים — ומגלים כיצד אותה שאלה תיאולוגית אחת חוזרת ומתפצלת שוב ושוב לאורך ההיסטוריה.</span>
+            <span class="r-go">דפדוף בעמודים ←</span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===================== פרק ה: סיכום ===================== -->
+    <div class="tab-panel" data-panel="ch5">
+      <section class="panel">
+        <div class="section-head">
+          <h3 class="section-title">סיכום ותובנות מרכזיות</h3>
+          <span class="section-deck">חמש נקודות מפתח</span>
+        </div>
+        <div class="chapter-grid">
+          <div>
+            <ul>
+              <li><strong>הנצרות המוקדמת הייתה מגוונת:</strong> מכתות יהודיות-נוצריות (אביונים ונצרים) ועד תנועות גנוסטיות ומרקיוניסטיות שדחו את העולם החומרי ואת התנ"ך.</li>
+              <li><strong>הסמלים התפתחו בהדרגה:</strong> הצלב לא היה סמל נוצרי מוקדם אלא נתפס כמכשיר הוצאה להורג גנותי; הנוצרים הראשונים השתמשו בסמלים מוצפנים כמו הדג (Ichthys) והעוגן. הצלב אומץ רק במאה הרביעית עם הפיכת הנצרות לדת האימפריה.</li>
+              <li><strong>האריאניות והשבטים הגרמאניים:</strong> קונסטנטינוס הוטבל על ערש דוויו בידי בישוף אריאני. האריאניות אומצה על ידי וולפילה והשבטים הגרמאניים כמנגנון הגנה זהותי מול האוכלוסייה הרומית-ניקאית.</li>
+            </ul>
+          </div>
+          <div>
+            <ul>
+              <li><strong>התנועות הדואליסטיות:</strong> הפאוליקיאנים, הבוגומילים והקתרים הציעו תפיסות דואליסטיות (ממותנות או רדיקליות), דחו את הסקרמנטים ואת הצלב, והציבו אלטרנטיבה סגפנית לכנסייה הממסדית.</li>
+              <li><strong>הזיוף הרומי והאינקוויזיציה:</strong> בישופות רומא הפכה את בכורת הכבוד שלה לסמכות מוחלטת באמצעות זיוף «מתנת קונסטנטינוס» והדקרטאלים המזויפים — סמכות ששימשה להקמת האינקוויזיציה ולדיכוי אלים של הכתות הפורשות.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="section-head">
+          <h3 class="section-title">מפת המושגים המלאה</h3>
+          <span class="section-deck">כולל זרמי ימי הביניים</span>
+        </div>
+        <div class="mm-wrap" id="mmFull"></div>
+      </section>
+
+      <footer class="sources-footer">
+        <strong>מקורות עיקריים:</strong>
+        <ol>
+          <li>Wikipedia, The Bible Seminar — לפי משימה אקדוקסיקולוגי והזיהוי לסימטריות, אנציקלופדיה אמריקאית, ואתרים אקדמיים נוספים.</li>
+          <li>Early Church History, Angelus News, Christian History Magazine — מאמרים ארכיאולוגית-היסטוריים על המאות ה-2 עד ה-4.</li>
+          <li>Wikipedia, University of Helsinki (Tuomas Rasimus) — מחקר על רקע התפתחות הגנוסטיציזם.</li>
+          <li>Wikipedia — ערכים על Arianism, Blackletter, Catharism, Cathars/Albigensians/Bogomils, Gothic language, About the Gothic language.</li>
+          <li>א' סכאו ומקורות נוספים על מתנת קונסטנטינוס, הדקרטאלים של פסאודו-איסידורוס, ולורנצו ואלה.</li>
+          <li>עמוד «סמל שתי האותיות» — ביבליוגרפיה מלאה (כ-10 מקורות) מופיעה בתוך העמוד עצמו, כולל חוקת החברה האימפריאלית הפלסטינית הרוסית, Kunsthistorisches Museum וינה, British Museum, ומקורות עיתונות.</li>
+        </ol>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Image page-flip reader overlay -->
+  <div class="flip-reader-overlay" id="flipReaderOverlay" hidden role="dialog" aria-modal="true" aria-label="דפדוף תמונות">
+    <div class="flip-reader-bar">
+      <button type="button" class="flip-reader-close" id="flipReaderClose" aria-label="סגירה" title="סגירה">&#10005;</button>
+      <span class="flip-reader-title" id="flipReaderTitle"></span>
+      <button type="button" class="flip-reader-mute" id="flipReaderMute" aria-label="השתקת צליל דפדוף" title="השתקת צליל דפדוף">&#128266;</button>
+    </div>
+    <div class="flip-reader-body">
+      <div class="flip-page-frame" id="flipPageFrame">
+        <div class="flip-stage" id="flipStage"></div>
+        <button type="button" class="flip-nav prev" id="flipPrev" aria-label="העמוד הקודם">&#8249;</button>
+        <button type="button" class="flip-nav next" id="flipNext" aria-label="העמוד הבא">&#8250;</button>
+      </div>
+      <div class="flip-reader-footer" id="flipPageIndicator"></div>
+    </div>
+  </div>
+
+  <script>
+    // ---- Chapter tabs ----
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.setAttribute('aria-selected', 'false'));
+        btn.setAttribute('aria-selected', 'true');
+        const target = btn.dataset.tab;
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.dataset.panel === target));
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    // ---- Mind map data (ported from the NotebookLM mind-map product) ----
+    const MINDMAP = {
+      title: 'התפתחות הזרמים והכתות בנצרות הקדומה',
+      children: [
+        { title: 'האביונים והנצרים', children: [
+          { title: 'אביונים: תפיסה אדופציוניסטית, דוחים את ישו כבן-אל, שומרים מצוות ומזהים את פאולוס ככופר.' },
+          { title: 'נצרים: כת מאוזנת — מקבלים את הולדת הבתולה ואלוהות ישו, אך שומרים תורת משה.' },
+        ]},
+        { title: 'מרקיוניזם וגנוסטיקה', children: [
+          { title: 'מרקיונים: שני אלים — אל התנ"ך הנחות מול אל הרחמים; תפיסה דוקטית של ישו.' },
+          { title: 'גנוסטיקה: גאולה באמצעות «גנוסיס» — דעת סודית המשחררת את הניצוץ האלוהי מהחומר.' },
+        ]},
+        { title: 'התפתחות הסמלים הנוצריים', children: [
+          { title: 'סמלים מוקדמים', children: [
+            { title: 'הדג (איכתוס — Ichthys): ראשי תיבות «ישו המשיח, בן אלוהים, מושיע»; קוד זיהוי מוצפן בתקופת הרדיפות. מקור: הערך "סמל הדג" (Ichthys) במקורות המחקר.' },
+            { title: 'העוגן: תקווה ויציבות, הכיל צורת צלב מוצפנת.' },
+          ]},
+          { title: 'אימוץ הצלב: רק במאה ה-4, לאחר המרת קונסטנטינוס והפיכת הנצרות לדת האימפריה.' },
+        ]},
+        { title: 'המפנה האריאני', children: [
+          { title: 'אריוס והומויוסיוס: הבן נברא, כפוף ולא שווה-מהות לאב.' },
+          { title: 'קונסטנטינוס: כינס את ניקיאה נגד האריוס, ובסוף נטבל בידי בישוף אריאני.' },
+          { title: 'וולפילה והגותים: תרגום המקרא לגותית, ואימוץ אריאני כזהות אתנית מול רומא הניקאית.' },
+        ]},
+        { title: 'תנועות דואליסטיות של ימי הביניים', children: [
+          { title: 'פאוליקיאנים (מאה 7, ארמניה): דחיית היררכיית הכנסייה והאיקונות.' },
+          { title: 'בוגומילים (מאה 10, בולגריה): שטנאל הבן המורד בורא את החומר.' },
+          { title: 'קתרים/אלביגנזים (מאות 12–13): «מושלמים» וקונסולמנטום; דוכאו במסע הצלב האלביגנזי ובאינקוויזיציה.' },
+        ]},
+      ],
+    };
+
+    function mmChevron(){ return '<svg viewBox="0 0 10 10"><path d="M8 1 L2 5 L8 9 Z"/></svg>'; }
+
+    function cloneTree(node) {
+      return { title: node.title, children: (node.children || []).map(cloneTree) };
+    }
+
+    function renderMindmap(container, dataSrc) {
+      const data = cloneTree(dataSrc);
+      let idSeq = 0;
+      (function initState(node, depth) {
+        node.__id = 'n' + (idSeq++);
+        node.__depth = depth;
+        node.__open = depth === 0;
+        (node.children || []).forEach(c => initState(c, depth + 1));
+      })(data, 0);
+
+      const ROW_H = 64, COL_W = 272, PAD = 28;
+
+      container.innerHTML = '';
+      const canvas = document.createElement('div');
+      canvas.className = 'mm-canvas';
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svg.setAttribute('class', 'mm-lines');
+      canvas.appendChild(svg);
+      container.appendChild(canvas);
+
+      function visibleKids(node) { return (node.__open && node.children && node.children.length) ? node.children : null; }
+
+      function assignY() {
+        let slot = 0;
+        (function walk(node) {
+          const kids = visibleKids(node);
+          if (kids) { kids.forEach(walk); const ys = kids.map(k => k.__y); node.__y = (Math.min(...ys) + Math.max(...ys)) / 2; }
+          else { node.__y = slot * ROW_H; slot += 1; }
+        })(data);
+        return slot;
+      }
+
+      function maxVisibleDepth() {
+        let m = 0;
+        (function walk(node) { m = Math.max(m, node.__depth); const kids = visibleKids(node); if (kids) kids.forEach(walk); })(data);
+        return m;
+      }
+
+      function render() {
+        const totalSlots = assignY();
+        const maxDepth = maxVisibleDepth();
+        const height = Math.max(totalSlots - 1, 0) * ROW_H + PAD * 2 + 40;
+        const width = (maxDepth + 1) * COL_W + PAD * 2;
+        canvas.style.height = height + 'px';
+        canvas.style.width = width + 'px';
+        canvas.querySelectorAll('.mm-node-wrap').forEach(el => el.remove());
+
+        const connections = [];
+        (function place(node) {
+          const right = PAD + node.__depth * COL_W;
+          const top = PAD + node.__y + 10;
+          const row = document.createElement('div');
+          row.className = 'mm-node-wrap';
+          row.style.right = right + 'px';
+          row.style.top = top + 'px';
+          row.style.transform = 'translateY(-50%)';
+
+          const hasKids = Array.isArray(node.children) && node.children.length;
+          let toggle = null;
+          if (hasKids) {
+            toggle = document.createElement('button');
+            toggle.className = 'mm-toggle'; toggle.type = 'button';
+            toggle.setAttribute('aria-expanded', node.__open ? 'true' : 'false');
+            toggle.innerHTML = mmChevron();
+            toggle.addEventListener('click', () => { node.__open = !node.__open; render(); });
+          } else {
+            const spacer = document.createElement('span'); spacer.className = 'mm-leaf-spacer'; row.appendChild(spacer);
+          }
+
+          const label = document.createElement('div');
+          label.className = 'mm-node'; label.dataset.depth = node.__depth; label.dataset.id = node.__id;
+          label.textContent = node.title;
+
+          if (toggle) row.appendChild(toggle);
+          row.appendChild(label);
+          canvas.appendChild(row);
+
+          const kids = visibleKids(node);
+          if (kids) kids.forEach(k => { connections.push({ parentRight: right, parentTop: top, childDepth: k.__depth, childTop: PAD + k.__y + 10 }); place(k); });
+        })(data);
+
+        svg.setAttribute('width', width); svg.setAttribute('height', height); svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
+        let d = '';
+        connections.forEach(c => {
+          const x1 = width - c.parentRight - COL_W * 0.55, y1 = c.parentTop;
+          const x2 = width - (PAD + c.childDepth * COL_W), y2 = c.childTop;
+          const mx = (x1 + x2) / 2;
+          d += `M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2} `;
+        });
+        svg.innerHTML = `<path d="${d}" stroke="var(--outline)" stroke-opacity="0.55" stroke-width="1.6" fill="none"/>`;
+      }
+      render();
+    }
+
+    renderMindmap(document.getElementById('mmMain'), MINDMAP);
+    renderMindmap(document.getElementById('mmFull'), MINDMAP);
+
+    // ---- Image page-flip viewer (comic / infographic) ----
+    const FLIPBOOKS = {
+      comic: Array.from({length: 5}, (_, i) => `assets/comic-page${i+1}.jpg`),
+      theology: Array.from({length: 8}, (_, i) => `assets/infographic-theology/page${i+1}.jpg`),
+    };
+    let flipPages = [], flipCur = 1, flipTotal = 0, flipBusy = false, flipMuted = false, flipCache = {};
+    const FLIP_DUR = 650;
+
+    function preloadImg(src) {
+      if (flipCache[src]) return Promise.resolve(flipCache[src]);
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = () => { flipCache[src] = img; resolve(img); };
+        img.onerror = reject;
+        img.src = src;
+      });
+    }
+
+    function openFlipViewer(key, title) {
+      flipPages = FLIPBOOKS[key]; flipTotal = flipPages.length; flipCur = 1;
+      const overlay = document.getElementById('flipReaderOverlay');
+      const stage = document.getElementById('flipStage');
+      document.getElementById('flipReaderTitle').textContent = title;
+      stage.innerHTML = '';
+      overlay.hidden = false;
+      preloadImg(flipPages[0]).then((img) => {
+        stage.appendChild(img);
+        updateFlipIndicator();
+        prefetchFlipNeighbors();
+      });
+    }
+    function closeFlipViewer() {
+      document.getElementById('flipReaderOverlay').hidden = true;
+      document.getElementById('flipStage').innerHTML = '';
+    }
+    function prefetchFlipNeighbors() {
+      [flipCur, flipCur + 1, flipCur - 1].forEach((n) => { if (n >= 1 && n <= flipTotal) preloadImg(flipPages[n-1]).catch(()=>{}); });
+    }
+    function updateFlipIndicator() {
+      document.getElementById('flipPageIndicator').textContent = flipTotal ? `עמוד ${flipCur} מתוך ${flipTotal}` : '';
+    }
+    function showStaticFlip() {
+      const stage = document.getElementById('flipStage');
+      stage.innerHTML = '';
+      const img = flipCache[flipPages[flipCur-1]];
+      if (img) stage.appendChild(img);
+      updateFlipIndicator();
+      prefetchFlipNeighbors();
+    }
+    function makeFlipLeaf(frontImg) {
+      const lf = document.createElement('div'); lf.className = 'flip-leaf';
+      lf.style.transformOrigin = 'right center';
+      const front = document.createElement('div'); front.className = 'flip-face front';
+      if (frontImg) front.appendChild(frontImg.cloneNode());
+      const shade = document.createElement('div'); shade.className = 'flip-shade';
+      front.appendChild(shade);
+      const back = document.createElement('div'); back.className = 'flip-face back';
+      lf.appendChild(front); lf.appendChild(back);
+      return lf;
+    }
+    function animateFlipLeaf(lf, from, to, done) {
+      lf.style.transform = `rotateY(${from}deg)`;
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        lf.style.transition = `transform ${FLIP_DUR}ms cubic-bezier(.45,.05,.25,1)`;
+        lf.style.transform = `rotateY(${to}deg)`;
+        const sh = lf.querySelector('.flip-shade'); if (sh) sh.style.opacity = 1;
+      }));
+      setTimeout(done, FLIP_DUR + 40);
+    }
+    function flipGo(dir) {
+      if (flipBusy) return;
+      const n = flipCur + dir;
+      if (n < 1 || n > flipTotal) return;
+      flipBusy = true;
+      playFlipSound();
+      const stage = document.getElementById('flipStage');
+      preloadImg(flipPages[n-1]).then((newImg) => {
+        if (dir > 0) {
+          const oldImg = flipCache[flipPages[flipCur-1]];
+          stage.innerHTML = '';
+          stage.appendChild(newImg.cloneNode());
+          const lf = makeFlipLeaf(oldImg);
+          stage.appendChild(lf);
+          animateFlipLeaf(lf, 0, 165, () => { flipCur = n; showStaticFlip(); flipBusy = false; });
+          setTimeout(() => { lf.style.transition += ',opacity .25s'; lf.style.opacity = 0; }, FLIP_DUR * 0.6);
+        } else {
+          const lf = makeFlipLeaf(newImg);
+          stage.appendChild(lf);
+          animateFlipLeaf(lf, 165, 0, () => { flipCur = n; showStaticFlip(); flipBusy = false; });
+        }
+      });
+    }
+    document.getElementById('flipReaderClose').addEventListener('click', closeFlipViewer);
+    document.getElementById('flipReaderMute').addEventListener('click', function () {
+      flipMuted = !flipMuted; this.textContent = flipMuted ? '🔇' : '🔊';
+    });
+    document.getElementById('flipPrev').addEventListener('click', () => flipGo(-1));
+    document.getElementById('flipNext').addEventListener('click', () => flipGo(1));
+    document.addEventListener('keydown', (e) => {
+      if (document.getElementById('flipReaderOverlay').hidden) return;
+      if (e.key === 'ArrowLeft') flipGo(1);
+      else if (e.key === 'ArrowRight') flipGo(-1);
+      else if (e.key === 'Escape') closeFlipViewer();
+    });
+    let flipActx = null;
+    function playFlipSound() {
+      if (flipMuted) return;
+      try {
+        flipActx = flipActx || new (window.AudioContext || window.webkitAudioContext)();
+        const d = 0.42, sr = flipActx.sampleRate, buf = flipActx.createBuffer(1, sr * d, sr), ch = buf.getChannelData(0);
+        for (let i = 0; i < ch.length; i++) { const t = i / ch.length; ch[i] = (Math.random() * 2 - 1) * Math.pow(Math.sin(Math.PI * Math.min(1, t * 1.4)), 2) * (1 - t); }
+        const src = flipActx.createBufferSource(); src.buffer = buf;
+        const f = flipActx.createBiquadFilter(); f.type = 'bandpass'; f.Q.value = 0.7; f.frequency.setValueAtTime(900, flipActx.currentTime); f.frequency.linearRampToValueAtTime(3200, flipActx.currentTime + d);
+        const g = flipActx.createGain(); g.gain.value = 0.5; src.connect(f); f.connect(g); g.connect(flipActx.destination); src.start();
+      } catch (e) {}
+    }
+  </script>
+<a class="ishshkolot-back" href="../" aria-label="חזרה לאיששכולות" style="position:fixed;bottom:14px;inset-inline-start:14px;z-index:4;min-height:44px;min-width:44px;box-sizing:border-box;display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;background:rgba(255,248,235,.94);color:#5a3a1a;font-family:Rubik,sans-serif;font-weight:700;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.25)"><img src="../logo.png" alt="" style="width:28px;height:28px;border-radius:50%;object-fit:cover">חזרה לאיששכולות</a>
+</body>
+</html>
