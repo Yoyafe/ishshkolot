@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>אוטרקיה מול כפר גלובלי — קורס אוניברסיטאי</title>
+<meta name="description" content="קורס מחולק ליחידות נושא: מהצמית הפיאודלי ועד לליברטיאנים">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html{direction:rtl}
+body{margin:0;font-family:Rubik,sans-serif;background:#f6f1e7;color:#23201b;line-height:1.75;direction:rtl;text-align:right;overflow-x:hidden}
+p,div,li,h1,h2,h3,td,th,span,strong,summary,figcaption{direction:rtl;unicode-bidi:isolate;text-align:right}
+a{color:#0f5f5c}
+.hero{background:linear-gradient(135deg,#173f3d,#0f5f5c 55%,#b7791f);color:#fff;padding:44px 20px 34px}
+.wrap{max-width:1080px;margin:auto;padding:0 18px}
+.hero h1{font-size:clamp(30px,6vw,54px);line-height:1.15;margin:0 0 10px;text-align:right}
+.hero p{font-size:19px;max-width:820px;margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.meta span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:7px 14px}
+input.tabradio{position:absolute;opacity:0;pointer-events:none}
+nav.tabs{position:sticky;top:0;z-index:50;background:#fffaf0;border-bottom:2px solid #d8c9a3;overflow-x:auto;white-space:nowrap;padding:8px 10px}
+nav.tabs label{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;margin:2px;border:1.5px solid #b7791f;border-radius:999px;cursor:pointer;font-weight:700;background:#fff}
+.panel{display:none;padding:26px 0 54px}
+#r-u1:checked~main #u1,#r-u2:checked~main #u2,#r-u3:checked~main #u3,#r-u4:checked~main #u4,#r-u5:checked~main #u5,#r-u6:checked~main #u6,#r-u7:checked~main #u7,#r-u8:checked~main #u8,#r-u9:checked~main #u9,#r-u10:checked~main #u10{display:block}
+#r-u1:checked~nav label[for=r-u1],#r-u2:checked~nav label[for=r-u2],#r-u3:checked~nav label[for=r-u3],#r-u4:checked~nav label[for=r-u4],#r-u5:checked~nav label[for=r-u5],#r-u6:checked~nav label[for=r-u6],#r-u7:checked~nav label[for=r-u7],#r-u8:checked~nav label[for=r-u8],#r-u9:checked~nav label[for=r-u9],#r-u10:checked~nav label[for=r-u10]{background:#173f3d;color:#fff;border-color:#173f3d}
+.kicker{color:#b7791f;font-weight:900;letter-spacing:.02em}
+h2{font-size:clamp(26px,4vw,38px);line-height:1.25;margin:4px 0 8px}
+h3{font-size:21px;margin:26px 0 8px;color:#173f3d}
+.lead{font-size:19px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.card{background:#fff;border:1px solid #e2d5b8;border-radius:16px;padding:18px;box-shadow:0 3px 14px rgba(60,45,10,.07)}
+.card h3{margin-top:0}
+ul,ol{padding-right:22px;padding-left:0}
+.concepts{display:flex;flex-wrap:wrap;gap:8px}
+.concepts span{background:#e8f2f1;border:1px solid #9fc6c2;border-radius:999px;padding:5px 12px;font-weight:500}
+figure{margin:20px 0;background:#fff;border:1px solid #e2d5b8;border-radius:18px;padding:16px}
+figure svg{width:100%;height:auto;display:block}
+figcaption{color:#5b5548;font-size:15px;margin-top:8px}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:16px}
+th,td{border:1px solid #e2d5b8;padding:10px;vertical-align:top}
+th{background:#173f3d;color:#fff}
+details{background:#fff;border:1px solid #e2d5b8;border-radius:14px;padding:12px 16px;margin:10px 0}
+summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;color:#0f5f5c}
+.note{background:#fff4d6;border-right:6px solid #b7791f;border-radius:12px;padding:14px 18px}
+.reading li{margin:8px 0}
+footer{background:#173f3d;color:#fff;padding:26px 20px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.hero{padding-top:30px}table{font-size:14px}th,td{padding:7px}}
+
+/* RTL אמיתי: כיוון, יישור וסדר רכיבים מימין לשמאל בכל הדף */
+html,body,header,nav,main,section,footer,div,p,li,h1,h2,h3,figure,figcaption,table,tr,th,td,details,summary,label,ul,ol{direction:rtl!important}
+body,p,li,h1,h2,h3,figcaption,th,td,summary,label,.kicker,.lead,.note{text-align:right!important}
+nav.tabs{display:flex!important;flex-wrap:wrap!important;justify-content:flex-start!important;white-space:normal!important;overflow-x:visible!important;text-align:right!important}
+nav.tabs label{direction:rtl!important;flex:0 1 auto}
+.meta,.concepts{flex-direction:row!important;justify-content:flex-start!important}
+.grid{direction:rtl!important}
+ul,ol{padding-inline-start:22px!important;padding-inline-end:0!important}
+summary{justify-content:flex-start!important}
+table{direction:rtl!important}
+svg text{direction:rtl;unicode-bidi:plaintext}
+bdi{unicode-bidi:isolate}
+</style>
+<link rel="icon" type="image/svg+xml" href="../molecule/assets/logos/economics.svg">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZR785708GC"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-ZR785708GC');</script>
+</head>
+<body dir="rtl">
+<input class="tabradio" type="radio" name="units" id="r-u1" checked>
+<input class="tabradio" type="radio" name="units" id="r-u2">
+<input class="tabradio" type="radio" name="units" id="r-u3">
+<input class="tabradio" type="radio" name="units" id="r-u4">
+<input class="tabradio" type="radio" name="units" id="r-u5">
+<input class="tabradio" type="radio" name="units" id="r-u6">
+<input class="tabradio" type="radio" name="units" id="r-u7">
+<input class="tabradio" type="radio" name="units" id="r-u8">
+<input class="tabradio" type="radio" name="units" id="r-u9">
+<input class="tabradio" type="radio" name="units" id="r-u10">
+
+<header class="hero" dir="rtl"><div class="wrap">
+<div style="display:flex;align-items:center;gap:16px"><img src="../molecule/assets/logos/economics.svg" alt="לוגו כלכלה" width="84" height="84" style="border-radius:50%;flex:0 0 auto;box-shadow:0 4px 18px rgba(0,0,0,.35)"><div>
+<div class="kicker" style="color:#ffd98a">קורס אוניברסיטאי · היסטוריה כלכלית ומחשבה מדינית</div>
+<h1>משק אוטרקי מול כפר גלובלי</h1>
+<p>מהצמית הפיאודלי ועד לליברטיאנים:‏ מי מספק את צרכיו בעצמו, מי תלוי במי, ומה המחיר בחירות, בביטחון וברמת החיים?‏</p>
+<div class="meta"><span>10 יחידות נושא</span><span>קריאה מודרכת</span><span>שאלות דיון</span><span>מולטימדיה בכל יחידה</span></div>
+</div></div>
+</div></header>
+
+<nav class="tabs" dir="rtl" aria-label="יחידות הקורס">
+<label for="r-u1">1 · מבוא:‏ המטוטלת</label><label for="r-u2">2 · משק הבית העתיק</label><label for="r-u3">3 · מנור וצמיתות</label><label for="r-u4">4 · עיר חופשית</label><label for="r-u5">5 · מדינה ושוק</label><label for="r-u6">6 · תיעוש וסחר חופשי</label><label for="r-u7">7 · כפר גלובלי</label><label for="r-u8">8 · ריבונות מזון ואנרגיה</label><label for="r-u9">9 · קהילה, פרפינג, קריפטו</label><label for="r-u10">10 · סינתזה:‏ חוסן</label>
+</nav>
+
+<main class="wrap" dir="rtl">
+
+<section class="panel" dir="rtl" id="u1">
+<div class="kicker">יחידה 1</div><h2>מבוא:‏ לא קו ישר, אלא מטוטלת</h2>
+<p class="lead">ההיסטוריה הכלכלית אינה מעבר פשוט מאוטרקיה לגלובליזציה.‏ יחידת העצמאות משתנה שוב ושוב:‏ משק בית, מנור, עיר, מדינה, אומה תעשייתית, שרשרת אספקה גלובלית, ולבסוף קהילה ופרט דיגיטלי.‏</p>
+<div class="grid"><div class="card"><h3>מטרות למידה</h3><ul><li>להבחין בין אוטרקיה מלאה, הסתפקות חלקית וריבונות.‏</li><li>לנסח את שאלת הקורס:‏ אוטרקיה של מי, על חשבון חירותו של מי?‏</li><li>לזהות תלות כפויה מול תלות הדדית הניתנת ליציאה.‏</li></ul></div>
+<div class="card"><h3>מושגי מפתח</h3><div class="concepts"><span>אוטרקיה</span><span>הסתפקות עצמית</span><span>ריבונות</span><span>תלות הדדית</span><span>יציאה — <bdi>Exit</bdi></span><span>חוסן</span></div></div></div>
+<figure><svg viewBox="0 0 900 260" role="img" aria-label="מטוטלת יחידות העצמאות"><rect width="900" height="260" rx="18" fill="#eef5f4"/><path d="M80 210 Q450 30 820 210" fill="none" stroke="#b7791f" stroke-width="5" stroke-dasharray="10 8"/><g font-family="Rubik" font-size="19" font-weight="700" fill="#173f3d" text-anchor="middle"><circle cx="790" cy="195" r="34" fill="#fff" stroke="#0f5f5c" stroke-width="3"/><text x="790" y="202">בית</text><circle cx="630" cy="120" r="34" fill="#fff" stroke="#0f5f5c" stroke-width="3"/><text x="630" y="127">מנור</text><circle cx="450" cy="82" r="34" fill="#fff" stroke="#0f5f5c" stroke-width="3"/><text x="450" y="89">עיר</text><circle cx="270" cy="120" r="34" fill="#fff" stroke="#0f5f5c" stroke-width="3"/><text x="270" y="127">מדינה</text><circle cx="110" cy="195" r="38" fill="#173f3d"/><text x="110" y="202" fill="#fff">גלובלי</text></g></svg><figcaption>מולטימדיה:‏ מפת המטוטלת.‏ בכל יחידה נמקם את יחידת העצמאות ונשאל מי שולט בה.‏</figcaption></figure>
+<div class="note"><strong>שלוש הבחנות לכל הקורס:‏</strong> אוטרקיה מלאה כמעט לא התקיימה מעולם;‏ ריבונות אינה זהה לאוטרקיה;‏ וחירות אינה זהה לעצמאות מהשוק.‏</div>
+<h3>קריאה</h3><ul class="reading"><li>תקציר המחקר וטבלת המושגים בדוח המקור.‏</li><li><a href="https://www.britannica.com/money/international-trade/The-new-mercantilism">בריטניקה:‏ סחר בין־לאומי, מרקנטיליזם ואוטרקיה</a></li></ul>
+<h3>שאלות דיון</h3><ol><li>האם מדינה המייבאת חיטה אך שולטת במדיניות המזון היא ריבונית?‏</li><li>איזו תלות בחייכם היא הדדית וניתנת להחלפה, ואיזו חד־צדדית?‏</li></ol>
+<details><summary>כרטיסיית חזרה:‏ מהי אוטרקיה?‏</summary><p>יחידה המספקת את צרכיה בעצמה בלי סחר חוץ.‏ בפועל, כמעט תמיד מדובר בהסתפקות חלקית בלבד.‏</p></details>
+</section>
+
+<section class="panel" dir="rtl" id="u2">
+<div class="kicker">יחידה 2</div><h2>משק הבית העתיק:‏ אריסטו וה־<bdi>Oikos</bdi></h2>
+<p class="lead">הסיודוס, אריסטו וקאטו ניסחו אידיאל של בית המספק את צרכיו.‏ אצל אריסטו ההסתפקות היא מצב מוסרי ופוליטי בעל תקרה, בניגוד לצבירת כסף לשמה בלי גבול.‏</p>
+<div class="grid"><div class="card"><h3>מטרות למידה</h3><ul><li>להסביר את רצף בית, כפר ופוליס.‏</li><li>להבחין בין ניהול משק בית לבין כרמטיסטיקה.‏</li><li>לראות את הקשר בין אוטרקיה להיררכיה פנימית.‏</li></ul></div>
+<div class="card"><h3>מושגי מפתח</h3><div class="concepts"><span><bdi>Oikos</bdi></span><span><bdi>Autarkeia</bdi></span><span>פוליס</span><span>כרמטיסטיקה</span><span>מוכר, לא קונה</span></div></div></div>
+<figure><svg viewBox="0 0 900 240" role="img" aria-label="בית כפר פוליס"><rect width="900" height="240" rx="18" fill="#fff7e6"/><g font-family="Rubik" font-size="22" font-weight="700" text-anchor="middle"><rect x="630" y="75" width="200" height="95" rx="16" fill="#fff" stroke="#b7791f" stroke-width="3"/><text x="730" y="130" fill="#173f3d">בית</text><path d="M625 122H578" stroke="#0f5f5c" stroke-width="5"/><path d="M575 122l20-10v20z" fill="#0f5f5c"/><rect x="370" y="75" width="200" height="95" rx="16" fill="#fff" stroke="#b7791f" stroke-width="3"/><text x="470" y="130" fill="#173f3d">כפר</text><path d="M365 122H252" stroke="#0f5f5c" stroke-width="5"/><path d="M248 122l20-10v20z" fill="#0f5f5c"/><rect x="70" y="55" width="170" height="135" rx="16" fill="#173f3d"/><text x="155" y="130" fill="#fff">פוליס</text></g></svg><figcaption>מולטימדיה:‏ רק הפוליס, לפי אריסטו, מגיעה להסתפקות מלאה ולחיים טובים.‏</figcaption></figure>
+<h3>קריאה</h3><ul class="reading"><li>אריסטו, <em>פוליטיקה</em>, ספר א׳.‏</li><li><a href="https://capone.mtsu.edu/eaeff/566/7660%20pdfs/Finer%20on%20the%20Sumerian%20state%20as%20oikos.pdf">פיינר על ובר ומושג ה־<bdi>oikos</bdi></a></li></ul>
+<h3>שאלות דיון</h3><ol><li>האם הסתפקות מוסרית מחייבת צמצום צרכים?‏</li><li>מי עובד בתוך הבית האוטרקי, ומי נהנה מעצמאותו?‏</li></ol>
+</section>
+
+<section class="panel" dir="rtl" id="u3">
+<div class="kicker">יחידה 3</div><h2>מנור וצמיתות:‏ אוטרקיה כפויה</h2>
+<p class="lead">המנור שאף לייצר כמעט הכול, אך עצמאות האחוזה נקנתה בכבילת הצמית לאדמה ולאדון.‏ גם אז הגיעו מלח, ברזל ויין מבחוץ.‏</p>
+<div class="grid"><div class="card"><h3>מטרות למידה</h3><ul><li>לתאר את מבנה המנור ותשלומי הצמית.‏</li><li>להסביר את שחיקת המערכת:‏ מסחר, המרה לכסף והמוות השחור.‏</li><li>להשוות מערב אירופה למזרחה ולרוסיה.‏</li></ul></div>
+<div class="card"><h3>מושגי מפתח</h3><div class="concepts"><span>מנור</span><span>צמיתות</span><span><bdi>Demesne</bdi></span><span>שדות פתוחים</span><span>המרה לכסף</span></div></div></div>
+<figure><svg viewBox="0 0 900 280" role="img" aria-label="מבנה מנור"><rect width="900" height="280" rx="18" fill="#edf4e8"/><g font-family="Rubik" font-size="19" font-weight="700" text-anchor="middle"><rect x="360" y="35" width="180" height="70" rx="12" fill="#173f3d"/><text x="450" y="78" fill="#fff">בית האדון</text><rect x="650" y="150" width="180" height="70" rx="12" fill="#fff" stroke="#5c8e3a" stroke-width="3"/><text x="740" y="193" fill="#173f3d">כפר איכרים</text><rect x="360" y="150" width="180" height="70" rx="12" fill="#fff" stroke="#5c8e3a" stroke-width="3"/><text x="450" y="193" fill="#173f3d">שדות וטחנה</text><rect x="70" y="150" width="180" height="70" rx="12" fill="#fff" stroke="#5c8e3a" stroke-width="3"/><text x="160" y="193" fill="#173f3d">מרעה ויער</text><path d="M450 105v45M250 185h110M540 185h110" stroke="#b7791f" stroke-width="4"/></g></svg><figcaption>מולטימדיה:‏ תרשים מנור.‏ החצים הם עבודה ותוצרת העולות לאדון תמורת הגנה וגישה לאדמה.‏</figcaption></figure>
+<h3>קריאה</h3><ul class="reading"><li><a href="https://WWW.Britannica.Com/topic/manorialism">בריטניקה:‏ מנוריאליזם</a></li></ul>
+<h3>שאלות דיון</h3><ol><li>האם ביטחון תזונתי מצדיק כבילה לאדמה?‏</li><li>מדוע המוות השחור חיזק איכרים במערב אך לא ביטל צמיתות במזרח?‏</li></ol>
+</section>
+
+<section class="panel" dir="rtl" id="u4">
+<div class="kicker">יחידה 4</div><h2>עיר חופשית ושוק:‏ אוויר העיר משחרר</h2>
+<p class="lead">העיר אינה מגדלת את מזונה.‏ דווקא התלות ההדדית בינה לכפר, והאפשרות לצאת מהמנור, יצרו חירות ומעמד בורגני.‏</p>
+<div class="grid"><div class="card"><h3>מטרות למידה</h3><ul><li>להסביר את תזת פירן על לידת העיר מהמסחר.‏</li><li>לנתח את הכלל:‏ שנה ויום בעיר.‏</li><li>לקשר בין אפשרות יציאה לכוח מיקוח.‏</li></ul></div>
+<div class="card"><h3>מושגי מפתח</h3><div class="concepts"><span>קומונה</span><span>צ׳רטר</span><span>בורגנות</span><span><bdi>Stadtluft macht frei</bdi></span><span><bdi>Exit</bdi></span></div></div></div>
+<figure><svg viewBox="0 0 900 250" role="img" aria-label="תלות הדדית עיר כפר"><rect width="900" height="250" rx="18" fill="#eef5f4"/><g font-family="Rubik" font-size="21" font-weight="700" text-anchor="middle"><circle cx="680" cy="125" r="78" fill="#fff" stroke="#0f5f5c" stroke-width="4"/><text x="680" y="118" fill="#173f3d">כפר</text><text x="680" y="148" font-size="16" fill="#5b5548">מזון ועבודה</text><circle cx="220" cy="125" r="78" fill="#173f3d"/><text x="220" y="118" fill="#fff">עיר</text><text x="220" y="148" font-size="16" fill="#ffd98a">מוצרים, כסף, חירות</text><path d="M585 95H320M315 160h265" stroke="#b7791f" stroke-width="5"/><path d="M315 95l22-10v20zM585 160l-22-10v20z" fill="#b7791f"/></g></svg><figcaption>מולטימדיה:‏ תלות הדדית כמנוע חירות, לא כחולשה בלבד.‏</figcaption></figure>
+<h3>קריאה</h3><ul class="reading"><li>אנרי פירן, <em>ערי ימי הביניים</em>.‏</li><li><a href="https://journal.apee.org/wp-content/uploads/journal/23873.pdf">יאנג 2017:‏ כיצד אוויר העיר שחרר אותנו</a></li></ul>
+<h3>שאלות דיון</h3><ol><li>האם עיר מודרנית התלויה ביבוא מזון היא פגיעה או חופשית?‏</li><li>מהו המקביל כיום לכלל שנה ויום?‏</li></ol>
+</section>
+
+<section class="panel" dir="rtl" id="u5">
+<div class="kicker">יחידה 5</div><h2>מדינה ושוק:‏ מרקנטיליזם, פיזיוקרטים וסמית</h2>
+<p class="lead">המרקנטיליסטים ראו בסחר משחק סכום־אפס.‏ הפיזיוקרטים וסמית הפכו את התמונה:‏ עושר הוא תוצרת, וחלוקת עבודה בתוך שוק רחב יוצרת שפע.‏</p>
+<div class="grid"><div class="card"><h3>מטרות למידה</h3><ul><li>להשוות עודף יצוא מרקנטיליסטי ליתרון ההתמחות.‏</li><li>להסביר את מפעל הסיכות ואת גבול היקף השוק.‏</li><li>לציין את תפקידי המדינה אצל סמית ואת אזהרותיו ממונופולים.‏</li></ul></div>
+<div class="card"><h3>מושגי מפתח</h3><div class="concepts"><span>מרקנטיליזם</span><span>סכום־אפס</span><span><bdi>Produit net</bdi></span><span><bdi>Laissez-faire</bdi></span><span>חלוקת עבודה</span><span>יד נעלמה</span></div></div></div>
+<figure><svg viewBox="0 0 900 260" role="img" aria-label="חלוקת עבודה במפעל סיכות"><rect width="900" height="260" rx="18" fill="#fff7e6"/><g font-family="Rubik" font-weight="700" text-anchor="middle"><text x="450" y="45" font-size="23" fill="#173f3d">עשרה עובדים · כשמונה־עשרה פעולות · 48,000 סיכות ביום</text><g fill="#0f5f5c"><circle cx="120" cy="140" r="28"/><circle cx="205" cy="140" r="28"/><circle cx="290" cy="140" r="28"/><circle cx="375" cy="140" r="28"/><circle cx="460" cy="140" r="28"/><circle cx="545" cy="140" r="28"/><circle cx="630" cy="140" r="28"/><circle cx="715" cy="140" r="28"/></g><path d="M90 205h720" stroke="#b7791f" stroke-width="5"/><text x="450" y="238" font-size="18" fill="#5b5548">התמחות מעלה תפוקה, אך יוצרת תלות בשרשרת כולה</text></g></svg><figcaption>מולטימדיה:‏ דוגמת הסיכות של סמית כמודל להתמחות ולתלות הדדית.‏</figcaption></figure>
+<h3>קריאה</h3><ul class="reading"><li>אדם סמית, <em>עושר העמים</em>, 1776, ספר א׳.‏</li><li><a href="https://www.britannica.com/topic/physiocrat">בריטניקה:‏ פיזיוקרטים</a></li><li><a href="https://cirano.qc.ca/files/publications/2025s-12.pdf">וארין 2025:‏ ממרקנטיליזם לכלכלת פלטפורמות</a></li></ul>
+<h3>שאלות דיון</h3><ol><li>האם עודף מסחרי הוא ניצחון לאומי?‏</li><li>היכן סמית קרוב יותר לאריסטו משנדמה?‏</li></ol>
+</section>
+
+<section class="panel" dir="rtl" id="u6">
+<div class="kicker">יחידה 6</div><h2>תיעוש וסחר חופשי:‏ ריקרדו מול ליסט</h2>
+<p class="lead">ריקרדו הוכיח שגם החלש בכל תחום מרוויח מהתמחות.‏ ליסט השיב:‏ בלי הגנה זמנית, המאחר יישאר חקלאי לנצח.‏</p>
+<div class="grid"><div class="card"><h3>מטרות למידה</h3><ul><li>לחשב יתרון השוואתי בדוגמת בד ויין.‏</li><li>להעריך תעשיית ינוקא כהגנה עם סעיף סיום.‏</li><li>לנתח חלוקת רווחים והפסדים מסחר.‏</li></ul></div>
+<div class="card"><h3>מושגי מפתח</h3><div class="concepts"><span>יתרון השוואתי</span><span>חוקי הדגן</span><span>תעשיית ינוקא</span><span>כוחות יצרניים</span><span>פרוטקציוניזם</span></div></div></div>
+<figure><table><tr><th>שאלה</th><th>ריקרדו</th><th>ליסט</th></tr><tr><td>מהו עושר?‏</td><td>תוצרת וצריכה</td><td>כוחות יצרניים ומיומנויות</td></tr><tr><td>סחר חופשי</td><td>מועיל לשני הצדדים</td><td>מועיל לשווים, מסוכן למאחרים</td></tr><tr><td>הגנה</td><td>מייקרת ומעוותת</td><td>שכר לימוד זמני</td></tr></table><figcaption>מולטימדיה:‏ טבלת השוואה אינטראקטיבית לדיון בכיתה.‏</figcaption></figure>
+<h3>קריאה</h3><ul class="reading"><li>דוד ריקרדו, 1817, פרק הסחר החוץ.‏</li><li><a href="https://www.encyclopedia.com/social-sciences/applied-and-social-sciences-magazines/infant-industry">תעשיית ינוקא וליסט</a></li></ul>
+<h3>שאלות דיון</h3><ol><li>מתי הגנה על שבבים או מזון היא שכר לימוד, ומתי רנטה קבועה?‏</li><li>מי צריך לפצות מפסידי סחר, וכיצד?‏</li></ol>
+<details><summary>תרגיל:‏ יתרון השוואתי</summary><p>בנו טבלה שבה מדינה אחת יעילה יותר בשני מוצרים, ובדקו באיזה מוצר הפער היחסי קטן יותר.‏ שם נמצא היתרון ההשוואתי שלה.‏</p></details>
+</section>
+
+<section class="panel" dir="rtl" id="u7">
+<div class="kicker">יחידה 7</div><h2>הכפר הגלובלי:‏ שרשראות אספקה ונקודות חנק</h2>
+<p class="lead">מקלוהן וקהאן וניי תיארו תלות הדדית מורכבת.‏ שרשראות הערך הגלובליות הביאו יעילות עצומה, וגם ריכוזיות הניתנת להפיכה לנשק.‏</p>
+<div class="grid"><div class="card"><h3>מטרות למידה</h3><ul><li>למפות שרשרת אספקה של שבב או תרופה.‏</li><li>להבחין בין <bdi>just-in-time</bdi> לבין <bdi>just-in-case</bdi>.‏</li><li>להעריך <bdi>de-risking</bdi> ו־<bdi>friend-shoring</bdi> בלי ניתוק מלא.‏</li></ul></div>
+<div class="card"><h3>מושגי מפתח</h3><div class="concepts"><span>כפר גלובלי</span><span>תלות הדדית מורכבת</span><span><bdi>GVC</bdi></span><span>נקודת חנק</span><span><bdi>De-risking</bdi></span><span><bdi>Friend-shoring</bdi></span></div></div></div>
+<figure><svg viewBox="0 0 900 250" role="img" aria-label="שרשרת אספקה גלובלית"><rect width="900" height="250" rx="18" fill="#eef5f4"/><g font-family="Rubik" font-size="18" font-weight="700" text-anchor="middle"><g fill="#fff" stroke="#0f5f5c" stroke-width="3"><rect x="720" y="85" width="140" height="80" rx="14"/><rect x="515" y="85" width="140" height="80" rx="14"/><rect x="310" y="85" width="140" height="80" rx="14"/><rect x="65" y="85" width="180" height="80" rx="14"/></g><g fill="#173f3d"><text x="790" y="132">עיצוב</text><text x="585" y="132">ייצור</text><text x="380" y="132">הרכבה</text><text x="155" y="132">שוק</text></g><path d="M715 125H662M510 125H457M305 125H252" stroke="#b7791f" stroke-width="5"/><path d="M658 125l18-9v18zM453 125l18-9v18zM248 125l18-9v18z" fill="#b7791f"/><circle cx="380" cy="70" r="18" fill="#b3261e"/><text x="380" y="77" fill="#fff">!</text></g></svg><figcaption>מולטימדיה:‏ שרשרת ערך ונקודת כשל יחידה.‏ מספרי עלות פיצול הם תוצרי מודל ודורשים אימות מול מקור לפני ציטוט.‏</figcaption></figure>
+<h3>קריאה</h3><ul class="reading"><li><a href="https://universityofleeds.github.io/philtaylorpapers/pmt/exhibits/534/power.pdf">קהאן וניי על כוח ותלות הדדית</a></li><li><a href="https://www.cam.ac.uk/research/news/globalised-economy-making-water-energy-and-land-insecurity-worse-study">קיימברידג׳:‏ סחר וסיכון משאבי</a></li></ul>
+<h3>שאלות דיון</h3><ol><li>אילו מוצרים מצדיקים מלאי חירום יקר?‏</li><li>האם <bdi>friend-shoring</bdi> הוא ביטחון או מרקנטיליזם חדש?‏</li></ol>
+</section>
+
+<section class="panel" dir="rtl" id="u8">
+<div class="kicker">יחידה 8</div><h2>ריבונות מזון ואנרגיה, וישראל כמקרה בוחן</h2>
+<p class="lead">ריבונות מזון אינה קריאה לייצר הכול בבית, אלא זכות קהילות להחליט על אדמה, זרעים, מים ושווקים.‏ גם הקיבוץ וישראל מעולם לא היו אוטרקיים לגמרי.‏</p>
+<div class="grid"><div class="card"><h3>מטרות למידה</h3><ul><li>להבחין בין ביטחון מזון לריבונות מזון.‏</li><li>לנתח אנרגיה מבוזרת ושרשרת הציוד שמאחוריה.‏</li><li>לבחון את הקיבוץ ופתיחת ישראל ליבוא.‏</li></ul></div>
+<div class="card"><h3>מושגי מפתח</h3><div class="concepts"><span>ריבונות מזון</span><span>ריבונות אנרגיה</span><span>לה ויה קמפסינה</span><span>ניילני 2007</span><span>הפירמידה ההפוכה</span></div></div></div>
+<figure><svg viewBox="0 0 900 250" role="img" aria-label="ריבונות מול אוטרקיה"><rect width="900" height="250" rx="18" fill="#fff7e6"/><g font-family="Rubik" font-weight="700" text-anchor="middle"><rect x="490" y="55" width="340" height="140" rx="18" fill="#fff" stroke="#b7791f" stroke-width="3"/><text x="660" y="105" font-size="24" fill="#173f3d">אוטרקיה</text><text x="660" y="145" font-size="18" fill="#5b5548">לייצר הכול בתוך הגבול</text><rect x="70" y="55" width="340" height="140" rx="18" fill="#173f3d"/><text x="240" y="105" font-size="24" fill="#fff">ריבונות</text><text x="240" y="145" font-size="18" fill="#ffd98a">להחליט על המערכת ועל תלויותיה</text></g></svg><figcaption>מולטימדיה:‏ ההבחנה המרכזית של היחידה.‏</figcaption></figure>
+<h3>קריאה</h3><ul class="reading"><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3383747/">פאטל 2012:‏ ריבונות מזון</a></li><li><a href="https://www.envirosociety.org/wp-content/uploads/2017/06/ares020106.pdf">ויטמן 2011:‏ ריבונות מזון</a></li><li><a href="https://Www.Globes.Co.Il/news/article.aspx?did=1001521916&amp;nagish=1">גלובס 2025:‏ ישראל בין אוטרקיה למסחר גלובלי</a></li></ul>
+<h3>שאלות דיון</h3><ol><li>האם ריבונות מזון אפשרית בלי שליטה בקרקע ובזרעים?‏</li><li>מה לומדים מהקיבוץ על עצמאות מרצון?‏</li></ol>
+</section>
+
+<section class="panel" dir="rtl" id="u9">
+<div class="kicker">יחידה 9</div><h2>קהילה, פרפינג וליברטיאנים:‏ אוטרקיה מרצון</h2>
+<p class="lead">אקו־כפרים ופרפרים שואפים לעצמאות חלקית.‏ ליברטיאנים שואפים לעצמאות מהמדינה בכסף ובזהות, אך תלויים ברשת גלובלית של חשמל, חומרה ואינטרנט.‏</p>
+<div class="grid"><div class="card"><h3>מטרות למידה</h3><ul><li>להעריך ממצאי מחקר על אקו־כפרים ופרפינג.‏</li><li>להסביר בעלות עצמית, <bdi>Exit</bdi> מול <bdi>Voice</bdi> וביטקוין.‏</li><li>לזהות את פרדוקס העצמאות הדיגיטלית התלויה.‏</li></ul></div>
+<div class="card"><h3>מושגי מפתח</h3><div class="concepts"><span>אקו־כפר</span><span>פרפינג</span><span>הומסטדינג</span><span><bdi>Self-ownership</bdi></span><span><bdi>Exit</bdi> מול <bdi>Voice</bdi></span><span><bdi>Network state</bdi></span></div></div></div>
+<figure><details open><summary>מפת מושגים דינמית:‏ שלוש דרכי יציאה</summary><ul><li><strong>קהילה:‏</strong> שיתוף מזון, מים ואנרגיה, בלי אדון.‏</li><li><strong>משק בית:‏</strong> מלאי ומיומנויות הקונים זמן במשבר.‏</li><li><strong>פרט דיגיטלי:‏</strong> כסף וזהות בלי צד שלישי מהימן, בתלות ברשת עולמית.‏</li></ul></details><figcaption>מולטימדיה:‏ מפה מתרחבת.‏ פתחו כל ענף והשוו מה נשאר תלוי מבחוץ.‏</figcaption></figure>
+<h3>קריאה</h3><ul class="reading"><li><a href="https://allisoneford.com/files/Ford-2019-The-Self-Sufficient-Citizen.pdf">פורד 2019:‏ האזרח המסתפק בעצמו</a></li><li><a href="https://seop.illc.uva.nl/entries/libertarianism/">אנציקלופדיית סטנפורד:‏ ליברטיאניזם</a></li><li><a href="https://nakamotoinstitute.org/library/bitcoin/">נקאמוטו 2008:‏ ביטקוין</a></li></ul>
+<h3>שאלות דיון</h3><ol><li>האם פרפינג הוא חירות או פריבילגיה של בעלי אמצעים?‏</li><li>האם פרוטוקול יכול להיות אדון חדש?‏</li></ol>
+</section>
+
+<section class="panel" dir="rtl" id="u10">
+<div class="kicker">יחידה 10</div><h2>סינתזה:‏ ביטחון, תלות הדדית וחוסן</h2>
+<p class="lead">השאלה המעשית אינה עצמאי או גלובלי, אלא אילו תלויות הן הדדיות, מבוזרות וניתנות להחלפה, ואילו חד־צדדיות, מרוכזות וניתנות לחניקה.‏</p>
+<div class="grid"><div class="card"><h3>מטרות למידה</h3><ul><li>להשוות תזה ליברלית, ריאליסטית ותזת חוסן.‏</li><li>למפות פונקציות חיוניות ופרמיית ביטוח מודעת.‏</li><li>לכתוב נייר מדיניות קצר למדינה קטנה.‏</li></ul></div>
+<div class="card"><h3>מושגי מפתח</h3><div class="concepts"><span>חוסן</span><span>גיוון ספקים</span><span>מלאי חירום</span><span>יכולת רדומה</span><span>פרמיית ביטוח</span></div></div></div>
+<figure><table><tr><th>קריטריון</th><th>אוטרקיה והגנה</th><th>התמחות ותלות הדדית</th></tr><tr><td>רמת חיים</td><td>ביטחון אספקה שווה מחיר</td><td>תפוקה ושכר ריאלי גבוהים</td></tr><tr><td>ביטחון</td><td>מלאי וייצור מקומי כביטוח</td><td>מלחמה נעשית יקרה יותר</td></tr><tr><td>חירות</td><td>שליטה מקומית</td><td>שוק ויציאה מפזרים כוח</td></tr><tr><td>משבר</td><td>מלאי קונה זמן</td><td>גיוון גאוגרפי מגן מבצורת מקומית</td></tr></table><figcaption>מולטימדיה:‏ טבלת טיעונים לסמינר מסכם.‏</figcaption></figure>
+<h3>ציר זמן מסכם</h3>
+<table><tr><th>תקופה</th><th>יחידת העצמאות</th><th>מפתח</th></tr>
+<tr><td>כ־700 לפנה״ס</td><td>משק איכרי</td><td>הסיודוס</td></tr><tr><td>1188</td><td>עיר חופשית</td><td>אוויר העיר משחרר</td></tr><tr><td>1776</td><td>שוק</td><td>סמית וחלוקת עבודה</td></tr><tr><td>1846</td><td>אומה תעשייתית</td><td>ביטול חוקי הדגן</td></tr><tr><td>2001</td><td>שרשרת גלובלית</td><td>סין ב־<bdi>WTO</bdi></td></tr><tr><td>2008</td><td>פרט דיגיטלי</td><td>ביטקוין</td></tr><tr><td>2020–2023</td><td>חוסן</td><td>קורונה, אוקראינה, <bdi>de-risking</bdi></td></tr></table>
+<h3>קריאה</h3><ul class="reading"><li>דוח המחקר המלא, פרק הסינתזה והשאלות הפתוחות.‏</li><li>מקורות היחידות הקודמות לפי נושא נייר המדיניות.‏</li></ul>
+<h3>שאלות דיון ומטלת סיום</h3><ol><li>בחרו פונקציה חיונית אחת בישראל ומפו את תלויותיה.‏</li><li>הציעו מדיניות חוסן:‏ מה לייצר, מה לגוון, מה לאגור, ומה להשאיר לשוק?‏</li><li>ציינו במפורש מה אינו מאומת ומהו מחיר הביטוח.‏</li></ol>
+<div class="note"><strong>הערכת הקורס המוצעת:‏</strong> השתתפות בדיון, תרגיל יתרון השוואתי, מיפוי שרשרת אספקה, ונייר מדיניות מסכם.‏</div>
+</section>
+</main>
+<footer dir="rtl"><div class="wrap">מבוסס על דוח המחקר מ־1 בינואר 2027 · מספרי מודל מסומנים כדורשי אימות</div></footer>
+<a href="../" dir="rtl" style="position:fixed;bottom:14px;inset-inline-start:14px;z-index:4;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px 6px 10px;background:rgba(255,250,240,.94);border:1.5px solid #b7791f;border-radius:999px;font-family:Rubik,sans-serif;font-weight:700;color:#173f3d;text-decoration:none;box-shadow:0 3px 12px rgba(0,0,0,.22)"><img src="../logo.png" alt="" width="30" height="30" style="border-radius:50%">חזרה לאיששכולות</a>
+</body>
+</html>

@@ -51,6 +51,7 @@
     islam: './assets/logos/islam.svg',
     christianity: './assets/logos/christianity.svg',
     alberuni: './assets/logos/alberuni.svg',
+    economics: './assets/logos/economics.svg',
   };
 
   function logoGroupFor(group){

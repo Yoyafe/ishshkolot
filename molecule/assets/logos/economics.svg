@@ -1,0 +1,21 @@
+<svg width="256" height="256" viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="40%" r="65%">
+      <stop offset="0%" stop-color="#173f3d"/>
+      <stop offset="100%" stop-color="#0a2422"/>
+    </radialGradient>
+  </defs>
+  <circle cx="128" cy="128" r="128" fill="url(#bg)"/>
+  <!-- pendulum arc: the swing between autarky and the global village -->
+  <path d="M48 176 Q128 44 208 176" fill="none" stroke="#dfaa5b" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round"/>
+  <circle cx="48" cy="176" r="13" fill="#f2ece1"/>
+  <circle cx="208" cy="176" r="13" fill="#7cc4e8"/>
+  <!-- globe -->
+  <circle cx="128" cy="138" r="58" fill="none" stroke="#f2ece1" stroke-width="5"/>
+  <ellipse cx="128" cy="138" rx="26" ry="58" fill="none" stroke="#7cc4e8" stroke-width="3.5"/>
+  <path d="M74 116 Q128 134 182 116" fill="none" stroke="#7cc4e8" stroke-width="3.5"/>
+  <path d="M74 160 Q128 142 182 160" fill="none" stroke="#7cc4e8" stroke-width="3.5"/>
+  <!-- coin at the centre -->
+  <circle cx="128" cy="138" r="17" fill="#dfaa5b"/>
+  <circle cx="128" cy="138" r="11" fill="none" stroke="#8a5a12" stroke-width="2.5"/>
+</svg>

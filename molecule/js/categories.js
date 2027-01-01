@@ -5,7 +5,7 @@
 (function () {
   "use strict";
 
-  var CAT_ORDER = ["תנ\"ך", "גיאוגרפיה היסטורית", "אימון אישי", "דתות", "שונות"];
+  var CAT_ORDER = ["תנ\"ך", "גיאוגרפיה היסטורית", "אימון אישי", "דתות", "כלכלה", "שונות"];
 
   var catBody = document.getElementById("cat-body");
   var catFilter = document.getElementById("cat-filter");

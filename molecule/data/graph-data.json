@@ -418,6 +418,16 @@
       "url": "#",
       "desc": "צומת הדתות באיששכולות — שלוש אמונות, שלושה עולמות: כיתתתיסלאם, ראשית הנצרות, והודו של אל-בירוני.",
       "category": "דתות"
+    },
+    {
+      "id": "autarky",
+      "title": "משק אוטרקי מול כפר גלובלי",
+      "group": "economics",
+      "kind": "site",
+      "val": 12,
+      "url": "../autarky-course/",
+      "desc": "קורס אוניברסיטאי בן 10 יחידות: מהצמית הפיאודלי ועד לליברטיאנים — אוטרקיה, ריבונות מזון, שרשראות אספקה וחוסן.",
+      "category": "כלכלה"
     }
   ],
   "links": [
@@ -729,6 +739,11 @@
     {
       "source": "religions",
       "target": "alberuni",
+      "kind": "hierarchy"
+    },
+    {
+      "source": "sun",
+      "target": "autarky",
       "kind": "hierarchy"
     }
   ]
